@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EnergyLedger, DEFAULT_POOLS, POOL } from '../src/biology/ledger.ts';
 import { BIO, Metabolism, michaelisRemaining, DIGESTION_KM, DIGESTION_VMAX } from '../src/biology/metabolism.ts';
+import { CHEM } from '../src/biology/chemistry.ts';
 
 function create(): { energy: EnergyLedger; body: Metabolism } {
   const energy = new EnergyLedger(new Float64Array(11), new Float64Array(11), new Float64Array(8));
@@ -52,7 +53,7 @@ test('digestion and each chemical-cycle lesion alter active physiology', () => {
   }
   assert.equal(digestion.body.bio[BIO.UPTAKE_RATE], 0);
   assert.notEqual(intact.energy.value(POOL.GUT), digestion.energy.value(POOL.GUT));
-  for (const [lesion, index] of [['chemotonA', BIO.A], ['chemotonT', BIO.T], ['chemotonV', BIO.V]] as const) {
+  for (const [lesion, index] of [['chemotonA', CHEM.A], ['chemotonT', CHEM.T], ['chemotonV', CHEM.P8]] as const) {
     const mutant = create();
     mutant.body.setLesion(lesion, true);
     for (let i = 0; i < 1000; i++) mutant.body.step(0.05, true);

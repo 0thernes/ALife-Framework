@@ -1,0 +1,5528 @@
+{
+  "schema": "alife-evidence-run/v1",
+  "generatedAt": "2026-11-12T03:24:15.472Z",
+  "outcome": "measured",
+  "before": {
+    "sources": [
+      {
+        "path": "kernels/wasm-core/.cargo/config.toml",
+        "sha256": "50b6c64a0b6f7bbe9746b6fe702ac2ce46638f89bb5b5f3746dd9972ef599598"
+      },
+      {
+        "path": "kernels/wasm-core/.gitignore",
+        "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.lock",
+        "sha256": "173a7885d681b4965ea034b7726f72984656e39bd2d3b3d5f0d424aa9db0b11a"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.toml",
+        "sha256": "7631a3b01fcfe15f0e9570b5bde596fa848be8d324311a6aba1da9a3740e4b17"
+      },
+      {
+        "path": "kernels/wasm-core/rust-toolchain.toml",
+        "sha256": "850402ae19ed6e0b0dda29d0ef0ee7803c492203d4aa60cd567e5283f070a140"
+      },
+      {
+        "path": "kernels/wasm-core/src/lib.rs",
+        "sha256": "1ef70bc1b113a83c091c0a0f9b82d892b6585f9c910d7579c5f8d808614ede18"
+      },
+      {
+        "path": "kernels/wasm-core/src/state.rs",
+        "sha256": "da7c1470528aa54a8e64cab55c9319f18d093d924e58ac5843e207d86c3a8ef5"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "d3b80286536e7c2ea0352ff405bcc904901ceecc97e08d402e1cb0048405f054"
+      },
+      {
+        "path": "package.json",
+        "sha256": "7124acc3b7dbadd7364031f44b5331d484a708e17c07345a510943ff8e8390a8"
+      },
+      {
+        "path": "public/wasm/alife-core.build.json",
+        "sha256": "95674915d2138a0c50f9a34f88c9d4323aca2cb19eb94e3b05e273e2a4246516"
+      },
+      {
+        "path": "public/wasm/alife-core.wasm",
+        "sha256": "18b776a2d4c4dfeab363ec00e50dff47c4699fb6721774d83f6aa32d52a06f4d"
+      },
+      {
+        "path": "scripts/audit-formats.py",
+        "sha256": "6eabf86631a1141df8a1822f5405e966da222b726d0b665bf1274e135f78b437"
+      },
+      {
+        "path": "scripts/audit-scope.ts",
+        "sha256": "c093bf0c8a8f1679a4c210ae1f04df9a562f4412b284f18a101be20bffeed903"
+      },
+      {
+        "path": "scripts/benchmark-multirate.ts",
+        "sha256": "854e45e7cb65022c088a147092f2c7df148f4527b067ad01d145c6b299f303b8"
+      },
+      {
+        "path": "scripts/build-wasm.ts",
+        "sha256": "80ec55d0aec3693be836d09495f44744879cb1a976644441c5b65a8ddb83980c"
+      },
+      {
+        "path": "scripts/diagnose-integration.ts",
+        "sha256": "d683b88540a1d6cc1a1d9bae1244b3c6c2f2895ddf36344cc314efdbcb96701a"
+      },
+      {
+        "path": "scripts/evidence-run.ts",
+        "sha256": "f031e3853a4cd9bfc9824efdc2c42b01a5a0dd19b984f936ef49ab6c7f28ed48"
+      },
+      {
+        "path": "scripts/evidence-store.ts",
+        "sha256": "f6c980a77d00caf2297dfd0a98b85eb16f13ffd546ad381a192e03f26812ad7b"
+      },
+      {
+        "path": "scripts/headless.ts",
+        "sha256": "fbfea1f551a2afd562e42237e8681821defcbf02ea156907b9756b8b1d28416c"
+      },
+      {
+        "path": "scripts/import-spec.ts",
+        "sha256": "df1b07f492dfd665b2ae8207743f5e0c958c2796dfeed0b84c9de8e40d36e84a"
+      },
+      {
+        "path": "scripts/pilot-fission.ts",
+        "sha256": "90a08d981a4994ce8185587618fe6e4fbaa34f3c2ba7b64bcc3b711a1302a055"
+      },
+      {
+        "path": "scripts/pilot-physiology.ts",
+        "sha256": "7b8aaf38fa181496517b468781ed99a531d779dc08a1dce7a0ba0910f947aa17"
+      },
+      {
+        "path": "scripts/profile-allocations.ts",
+        "sha256": "af3386d675204fecdf2d84d64acd0cb871698aa0e7cabc6650540459ddb2ede5"
+      },
+      {
+        "path": "scripts/profile-browser-allocations.ts",
+        "sha256": "adea2163f5a35527fcf9372095bc467b8691b7060b30c0acad31d195616905cb"
+      },
+      {
+        "path": "scripts/scan.ts",
+        "sha256": "a205765902d3032673fea1e246bb809c2087498ac41e81f136dcb91fcf230ec7"
+      },
+      {
+        "path": "scripts/source-policy.ts",
+        "sha256": "c2318133c16a179808f00b8e2f174fb8f459db336b4c277e74cdc6dc69e278fc"
+      },
+      {
+        "path": "src/assays/convergence.ts",
+        "sha256": "e998703a971b656c4fbb0a838857714f75463d28111560436bbcdbd22609a2d1"
+      },
+      {
+        "path": "src/assays/integration-contract.ts",
+        "sha256": "70bcbfc02f31349e18bb6d1446e2f567006cc15d7a492fbb490586f630082738"
+      },
+      {
+        "path": "src/assays/multirate.ts",
+        "sha256": "1d8b72b9bfc9cfeb43f734746347b42867dc65513c850fa913c1bd28588a74da"
+      },
+      {
+        "path": "src/assays/physiology.ts",
+        "sha256": "1017fe19203f5086cce881f1694cd927b52d2140284a6693e1daf534ade55c87"
+      },
+      {
+        "path": "src/assays/seed-registry.ts",
+        "sha256": "981a8c1b8f57e2fd83de9f6e1803919ab703a0b39a9b05abc4e81d82d7e12a80"
+      },
+      {
+        "path": "src/assays/statistics.ts",
+        "sha256": "1affc14b3a9c81e003f3a32a5ce050b98b8de4310e74c9939915ff1fab3744f8"
+      },
+      {
+        "path": "src/biology/adapter.ts",
+        "sha256": "79ec138b5715842c4be2a2e51e9786182634ac9799a67d6af60ea494817e6d57"
+      },
+      {
+        "path": "src/biology/chemistry.ts",
+        "sha256": "8eda0b149d99054be279ab22dbe5f04f451c0d4e64791d9b59e41db65aadbb50"
+      },
+      {
+        "path": "src/biology/fission.ts",
+        "sha256": "f188f33885783e856978d0a52efa723c48c93c6c070a2b3a71b69bce3fb46386"
+      },
+      {
+        "path": "src/biology/integrator.ts",
+        "sha256": "ed2ed461a9cdc9360dd4572ae59d475ce575bcc0f64f993f89c5e678c8e5835e"
+      },
+      {
+        "path": "src/biology/ledger.ts",
+        "sha256": "912044db9368c4e29fb5f724a7c5792953b1f83e854a13b4650ab4726282904e"
+      },
+      {
+        "path": "src/biology/metabolism.ts",
+        "sha256": "8921825ed2d50748856aa6d628e0145a029632693d97ab9300cbf39aa9c809a3"
+      },
+      {
+        "path": "src/core/arena.ts",
+        "sha256": "b9e15691b1abd83c22614bbff121b787c9df3d1733e510c8949875191d925102"
+      },
+      {
+        "path": "src/core/capabilities.ts",
+        "sha256": "d1d0974facecb03940bd5ffbe4acdc5896dfdf029429a9f74342981aaf371e0f"
+      },
+      {
+        "path": "src/core/math.ts",
+        "sha256": "3f35a608abee77d37719c68846749e67ccff081abdbcc868d75e87b10da2214b"
+      },
+      {
+        "path": "src/core/philox.ts",
+        "sha256": "9969bd40f9ba9be11b7e5bdb7067850875ce449774bfe7aa7ab7d032252a833e"
+      },
+      {
+        "path": "src/core/quantum.ts",
+        "sha256": "f36da655ee632c9e45a5027cef53c034b1917faca23e7c6ca3e820ec6b7012f3"
+      },
+      {
+        "path": "src/core/scheduler.ts",
+        "sha256": "d19be9f5c55a8b4e7b562cfd8af264d4659e2962acd22de70fcca936702f5e3f"
+      },
+      {
+        "path": "src/core/seeds.ts",
+        "sha256": "6f5d12871ad06673e3a2d7e94c3950691cbad0fa1317ba10785b07ae506160ea"
+      },
+      {
+        "path": "src/core/snapshot.ts",
+        "sha256": "bd1cb6d06f9f6c05e353fda7063f0c943431ce14974f5bcb42d14aa8cae3230b"
+      },
+      {
+        "path": "src/core/telemetry-codec.ts",
+        "sha256": "12d7d7f119ce3d6c4e5b7f5591e10943e590ad4820437c2205091e3f03f01caa"
+      },
+      {
+        "path": "src/core/telemetry-transport.ts",
+        "sha256": "469f898eb051cf44c6fd76af2481e6b4a1e995f20fcc271d2af7ea263a111212"
+      },
+      {
+        "path": "src/core/wasm-memory.ts",
+        "sha256": "466ab13765e310e5bf9cee7b27ca86f91d66ccb8698696b7d92ea506801a8189"
+      },
+      {
+        "path": "src/core/wasm-runtime.ts",
+        "sha256": "745b3b5f19f8cc4cec54831936f61473d89b00001bd3a93cfdac4ccf94565f50"
+      },
+      {
+        "path": "src/protocol.ts",
+        "sha256": "9a493128c9ff1121d06bfef3973e2e6807d0ace63bdd08b95f240392363fcf44"
+      },
+      {
+        "path": "src/simulation.ts",
+        "sha256": "86395e143ee6016ebadac39333df6398be4a688b463428af924ebfa0611a6755"
+      },
+      {
+        "path": "src/spec/catalogue.json",
+        "sha256": "928717eda53de5155abb1a05f431d0af5470159e7d22df6aae2b3eb7cfacc353"
+      },
+      {
+        "path": "src/spec/scope.ts",
+        "sha256": "0980befcd87c368e3334b5f892f9f57940f5c9234182c7850a97ad2b865e5a60"
+      },
+      {
+        "path": "src/spec/status.ts",
+        "sha256": "6201aca0350a0d9a67bdf5638bbbae1f426d4268816a61fbf50365c8b4e3b0ba"
+      },
+      {
+        "path": "src/ui/app.ts",
+        "sha256": "8b0269c509fb4e02c09d07f940bf5c5ca05dfd7a49822cb28a6b89080198d464"
+      },
+      {
+        "path": "src/ui/styles.css",
+        "sha256": "e93dc7c6dd1f819096bf5cdbf2d48b886c8580d8500b7dddd1052f910114c506"
+      },
+      {
+        "path": "src/worker.ts",
+        "sha256": "b1ef8da0b63611182e0bf6e121c9037e61f3c46e271f77e05e48502e82d420f1"
+      }
+    ],
+    "sourceDigest": "184cd4016c0f3a4a129176ca0253e6d7b74776fbf6197efd7dc0bda09e23008b"
+  },
+  "after": {
+    "sources": [
+      {
+        "path": "kernels/wasm-core/.cargo/config.toml",
+        "sha256": "50b6c64a0b6f7bbe9746b6fe702ac2ce46638f89bb5b5f3746dd9972ef599598"
+      },
+      {
+        "path": "kernels/wasm-core/.gitignore",
+        "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.lock",
+        "sha256": "173a7885d681b4965ea034b7726f72984656e39bd2d3b3d5f0d424aa9db0b11a"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.toml",
+        "sha256": "7631a3b01fcfe15f0e9570b5bde596fa848be8d324311a6aba1da9a3740e4b17"
+      },
+      {
+        "path": "kernels/wasm-core/rust-toolchain.toml",
+        "sha256": "850402ae19ed6e0b0dda29d0ef0ee7803c492203d4aa60cd567e5283f070a140"
+      },
+      {
+        "path": "kernels/wasm-core/src/lib.rs",
+        "sha256": "1ef70bc1b113a83c091c0a0f9b82d892b6585f9c910d7579c5f8d808614ede18"
+      },
+      {
+        "path": "kernels/wasm-core/src/state.rs",
+        "sha256": "da7c1470528aa54a8e64cab55c9319f18d093d924e58ac5843e207d86c3a8ef5"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "d3b80286536e7c2ea0352ff405bcc904901ceecc97e08d402e1cb0048405f054"
+      },
+      {
+        "path": "package.json",
+        "sha256": "7124acc3b7dbadd7364031f44b5331d484a708e17c07345a510943ff8e8390a8"
+      },
+      {
+        "path": "public/wasm/alife-core.build.json",
+        "sha256": "95674915d2138a0c50f9a34f88c9d4323aca2cb19eb94e3b05e273e2a4246516"
+      },
+      {
+        "path": "public/wasm/alife-core.wasm",
+        "sha256": "18b776a2d4c4dfeab363ec00e50dff47c4699fb6721774d83f6aa32d52a06f4d"
+      },
+      {
+        "path": "scripts/audit-formats.py",
+        "sha256": "6eabf86631a1141df8a1822f5405e966da222b726d0b665bf1274e135f78b437"
+      },
+      {
+        "path": "scripts/audit-scope.ts",
+        "sha256": "c093bf0c8a8f1679a4c210ae1f04df9a562f4412b284f18a101be20bffeed903"
+      },
+      {
+        "path": "scripts/benchmark-multirate.ts",
+        "sha256": "854e45e7cb65022c088a147092f2c7df148f4527b067ad01d145c6b299f303b8"
+      },
+      {
+        "path": "scripts/build-wasm.ts",
+        "sha256": "80ec55d0aec3693be836d09495f44744879cb1a976644441c5b65a8ddb83980c"
+      },
+      {
+        "path": "scripts/diagnose-integration.ts",
+        "sha256": "d683b88540a1d6cc1a1d9bae1244b3c6c2f2895ddf36344cc314efdbcb96701a"
+      },
+      {
+        "path": "scripts/evidence-run.ts",
+        "sha256": "f031e3853a4cd9bfc9824efdc2c42b01a5a0dd19b984f936ef49ab6c7f28ed48"
+      },
+      {
+        "path": "scripts/evidence-store.ts",
+        "sha256": "f6c980a77d00caf2297dfd0a98b85eb16f13ffd546ad381a192e03f26812ad7b"
+      },
+      {
+        "path": "scripts/headless.ts",
+        "sha256": "fbfea1f551a2afd562e42237e8681821defcbf02ea156907b9756b8b1d28416c"
+      },
+      {
+        "path": "scripts/import-spec.ts",
+        "sha256": "df1b07f492dfd665b2ae8207743f5e0c958c2796dfeed0b84c9de8e40d36e84a"
+      },
+      {
+        "path": "scripts/pilot-fission.ts",
+        "sha256": "90a08d981a4994ce8185587618fe6e4fbaa34f3c2ba7b64bcc3b711a1302a055"
+      },
+      {
+        "path": "scripts/pilot-physiology.ts",
+        "sha256": "7b8aaf38fa181496517b468781ed99a531d779dc08a1dce7a0ba0910f947aa17"
+      },
+      {
+        "path": "scripts/profile-allocations.ts",
+        "sha256": "af3386d675204fecdf2d84d64acd0cb871698aa0e7cabc6650540459ddb2ede5"
+      },
+      {
+        "path": "scripts/profile-browser-allocations.ts",
+        "sha256": "adea2163f5a35527fcf9372095bc467b8691b7060b30c0acad31d195616905cb"
+      },
+      {
+        "path": "scripts/scan.ts",
+        "sha256": "a205765902d3032673fea1e246bb809c2087498ac41e81f136dcb91fcf230ec7"
+      },
+      {
+        "path": "scripts/source-policy.ts",
+        "sha256": "c2318133c16a179808f00b8e2f174fb8f459db336b4c277e74cdc6dc69e278fc"
+      },
+      {
+        "path": "src/assays/convergence.ts",
+        "sha256": "e998703a971b656c4fbb0a838857714f75463d28111560436bbcdbd22609a2d1"
+      },
+      {
+        "path": "src/assays/integration-contract.ts",
+        "sha256": "70bcbfc02f31349e18bb6d1446e2f567006cc15d7a492fbb490586f630082738"
+      },
+      {
+        "path": "src/assays/multirate.ts",
+        "sha256": "1d8b72b9bfc9cfeb43f734746347b42867dc65513c850fa913c1bd28588a74da"
+      },
+      {
+        "path": "src/assays/physiology.ts",
+        "sha256": "1017fe19203f5086cce881f1694cd927b52d2140284a6693e1daf534ade55c87"
+      },
+      {
+        "path": "src/assays/seed-registry.ts",
+        "sha256": "981a8c1b8f57e2fd83de9f6e1803919ab703a0b39a9b05abc4e81d82d7e12a80"
+      },
+      {
+        "path": "src/assays/statistics.ts",
+        "sha256": "1affc14b3a9c81e003f3a32a5ce050b98b8de4310e74c9939915ff1fab3744f8"
+      },
+      {
+        "path": "src/biology/adapter.ts",
+        "sha256": "79ec138b5715842c4be2a2e51e9786182634ac9799a67d6af60ea494817e6d57"
+      },
+      {
+        "path": "src/biology/chemistry.ts",
+        "sha256": "8eda0b149d99054be279ab22dbe5f04f451c0d4e64791d9b59e41db65aadbb50"
+      },
+      {
+        "path": "src/biology/fission.ts",
+        "sha256": "f188f33885783e856978d0a52efa723c48c93c6c070a2b3a71b69bce3fb46386"
+      },
+      {
+        "path": "src/biology/integrator.ts",
+        "sha256": "ed2ed461a9cdc9360dd4572ae59d475ce575bcc0f64f993f89c5e678c8e5835e"
+      },
+      {
+        "path": "src/biology/ledger.ts",
+        "sha256": "912044db9368c4e29fb5f724a7c5792953b1f83e854a13b4650ab4726282904e"
+      },
+      {
+        "path": "src/biology/metabolism.ts",
+        "sha256": "8921825ed2d50748856aa6d628e0145a029632693d97ab9300cbf39aa9c809a3"
+      },
+      {
+        "path": "src/core/arena.ts",
+        "sha256": "b9e15691b1abd83c22614bbff121b787c9df3d1733e510c8949875191d925102"
+      },
+      {
+        "path": "src/core/capabilities.ts",
+        "sha256": "d1d0974facecb03940bd5ffbe4acdc5896dfdf029429a9f74342981aaf371e0f"
+      },
+      {
+        "path": "src/core/math.ts",
+        "sha256": "3f35a608abee77d37719c68846749e67ccff081abdbcc868d75e87b10da2214b"
+      },
+      {
+        "path": "src/core/philox.ts",
+        "sha256": "9969bd40f9ba9be11b7e5bdb7067850875ce449774bfe7aa7ab7d032252a833e"
+      },
+      {
+        "path": "src/core/quantum.ts",
+        "sha256": "f36da655ee632c9e45a5027cef53c034b1917faca23e7c6ca3e820ec6b7012f3"
+      },
+      {
+        "path": "src/core/scheduler.ts",
+        "sha256": "d19be9f5c55a8b4e7b562cfd8af264d4659e2962acd22de70fcca936702f5e3f"
+      },
+      {
+        "path": "src/core/seeds.ts",
+        "sha256": "6f5d12871ad06673e3a2d7e94c3950691cbad0fa1317ba10785b07ae506160ea"
+      },
+      {
+        "path": "src/core/snapshot.ts",
+        "sha256": "bd1cb6d06f9f6c05e353fda7063f0c943431ce14974f5bcb42d14aa8cae3230b"
+      },
+      {
+        "path": "src/core/telemetry-codec.ts",
+        "sha256": "12d7d7f119ce3d6c4e5b7f5591e10943e590ad4820437c2205091e3f03f01caa"
+      },
+      {
+        "path": "src/core/telemetry-transport.ts",
+        "sha256": "469f898eb051cf44c6fd76af2481e6b4a1e995f20fcc271d2af7ea263a111212"
+      },
+      {
+        "path": "src/core/wasm-memory.ts",
+        "sha256": "466ab13765e310e5bf9cee7b27ca86f91d66ccb8698696b7d92ea506801a8189"
+      },
+      {
+        "path": "src/core/wasm-runtime.ts",
+        "sha256": "745b3b5f19f8cc4cec54831936f61473d89b00001bd3a93cfdac4ccf94565f50"
+      },
+      {
+        "path": "src/protocol.ts",
+        "sha256": "9a493128c9ff1121d06bfef3973e2e6807d0ace63bdd08b95f240392363fcf44"
+      },
+      {
+        "path": "src/simulation.ts",
+        "sha256": "86395e143ee6016ebadac39333df6398be4a688b463428af924ebfa0611a6755"
+      },
+      {
+        "path": "src/spec/catalogue.json",
+        "sha256": "928717eda53de5155abb1a05f431d0af5470159e7d22df6aae2b3eb7cfacc353"
+      },
+      {
+        "path": "src/spec/scope.ts",
+        "sha256": "0980befcd87c368e3334b5f892f9f57940f5c9234182c7850a97ad2b865e5a60"
+      },
+      {
+        "path": "src/spec/status.ts",
+        "sha256": "6201aca0350a0d9a67bdf5638bbbae1f426d4268816a61fbf50365c8b4e3b0ba"
+      },
+      {
+        "path": "src/ui/app.ts",
+        "sha256": "8b0269c509fb4e02c09d07f940bf5c5ca05dfd7a49822cb28a6b89080198d464"
+      },
+      {
+        "path": "src/ui/styles.css",
+        "sha256": "e93dc7c6dd1f819096bf5cdbf2d48b886c8580d8500b7dddd1052f910114c506"
+      },
+      {
+        "path": "src/worker.ts",
+        "sha256": "b1ef8da0b63611182e0bf6e121c9037e61f3c46e271f77e05e48502e82d420f1"
+      }
+    ],
+    "sourceDigest": "184cd4016c0f3a4a129176ca0253e6d7b74776fbf6197efd7dc0bda09e23008b"
+  },
+  "sourceStable": true,
+  "error": null,
+  "result": {
+    "protocol": {
+      "id": "foundation-physiology-pilot/v3",
+      "partition": "practice",
+      "dt": 0.05,
+      "integratorVersion": 1,
+      "maximumMicrostepSeconds": 0.01,
+      "loadRange": [
+        0.9,
+        1.1
+      ],
+      "clampWarmupSeconds": 120,
+      "clampEndSeconds": 300,
+      "clampWindowStartSeconds": 240,
+      "clampStepLoad": 1.25,
+      "clampRelativeErrorLimit": 0.01,
+      "fastingEndSeconds": 1500,
+      "proteinRetainedFraction": 0.9,
+      "proteinSparingRatioTarget": 1.6,
+      "satietyEndSeconds": 600,
+      "hypoglycemiaFractionLimit": 0.02,
+      "primaryContrasts": [
+        "M013: intact minus ketogenesis-lesioned protein-spared time",
+        "M014: P-only minus intact mean absolute glucose error",
+        "M015: TTC-lesioned minus intact dead-or-hypoglycemic time fraction"
+      ],
+      "assumptions": "Independent synthetic nuisance conditions keyed to each practice seed; paired arms share initial state and external contact stream. Signed-rank p-values additionally require a justified symmetric/sign-randomization null; reported diagnostics are not locked acceptance."
+    },
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123
+    ],
+    "cases": [
+      {
+        "seed": 100,
+        "fasting": {
+          "intact": {
+            "seed": 100,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.4383133333337475,
+            "aliveSeconds": 842.5299999993788,
+            "deathTime": 842.5299999993788,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 431.55,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09782555748276038,
+              0.4021744425172396,
+              0
+            ],
+            "basalMultiplier": 1.0305670285131783
+          },
+          "control": {
+            "seed": 100,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.4383133333337475,
+            "aliveSeconds": 842.5299999993788,
+            "deathTime": 842.5299999993788,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 222.4,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09782555748276038,
+              0.4021744425172396,
+              0
+            ],
+            "basalMultiplier": 1.0305670285131783
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 100,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0014016262316216472,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32690071769992374,
+              0.02060682613903756,
+              0.039713966449407466,
+              0.09930538221497356,
+              0.019994248646987355,
+              0.28228196345368045,
+              0,
+              0,
+              0.018706328403360263,
+              0.19249056699262954,
+              0
+            ],
+            "basalMultiplier": 1.0305670285131783
+          },
+          "control": {
+            "seed": 100,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.06374802761280907,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3272988430988147,
+              0.02045712684368671,
+              0.03759756348937232,
+              0.10117335907146863,
+              0.019994248646987355,
+              0.28228196345368045,
+              0,
+              0,
+              0.018706328403360263,
+              0.19249056699262954,
+              0
+            ],
+            "basalMultiplier": 1.0305670285131783
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 100,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13463126333538317,
+              0.023646472152949675,
+              0.03973716344996368,
+              0.0793249977989348,
+              0.019995094628307987,
+              0.3131044323663448,
+              0,
+              0,
+              0.04433466587934533,
+              0.34522591038877054,
+              0
+            ],
+            "basalMultiplier": 1.0305670285131783
+          },
+          "ttc": {
+            "seed": 100,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13463126333538317,
+              0.023646472152949675,
+              0.03973716344996368,
+              0.0793249977989348,
+              0.019995094628307987,
+              0.3131044323663448,
+              0,
+              0,
+              0.04433466587934533,
+              0.34522591038877054,
+              0
+            ],
+            "basalMultiplier": 1.0305670285131783
+          },
+          "satiation": {
+            "seed": 100,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0009707216736776681,
+              0.03998405283329453,
+              0.2999250826358304,
+              0.01999690829891446,
+              0.2823030622000728,
+              0,
+              0,
+              0.03430722119094263,
+              0.3225129511672675,
+              0
+            ],
+            "basalMultiplier": 1.0305670285131783
+          }
+        }
+      },
+      {
+        "seed": 101,
+        "fasting": {
+          "intact": {
+            "seed": 101,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.4042133333337785,
+            "aliveSeconds": 893.6799999993323,
+            "deathTime": 893.6799999993323,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 458,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09889017073889435,
+              0.40110982926110567,
+              0
+            ],
+            "basalMultiplier": 0.9690009410493076
+          },
+          "control": {
+            "seed": 101,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.4042133333337785,
+            "aliveSeconds": 893.6799999993323,
+            "deathTime": 893.6799999993323,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 238.35000000000002,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09889017073889435,
+              0.40110982926110567,
+              0
+            ],
+            "basalMultiplier": 0.9690009410493076
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 101,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0019645685916322843,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32865044300935076,
+              0.020329689774624654,
+              0.03998922620040643,
+              0.10791787351561391,
+              0.019994612477805117,
+              0.28201479166316057,
+              0,
+              0,
+              0.018616923123463063,
+              0.1824864402355755,
+              0
+            ],
+            "basalMultiplier": 0.9690009410493076
+          },
+          "control": {
+            "seed": 101,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.05492500113088872,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3289682999255664,
+              0.02020677725282127,
+              0.03757118561776593,
+              0.11014096970384211,
+              0.019994612477805117,
+              0.28201479166316057,
+              0,
+              0,
+              0.018616923123463063,
+              0.1824864402355755,
+              0
+            ],
+            "basalMultiplier": 0.9690009410493076
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 101,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1382275376164505,
+              0.02381325969810688,
+              0.03997486429934054,
+              0.09253788467391304,
+              0.019994890645264652,
+              0.3130659640945019,
+              0,
+              0,
+              0.04427120937620477,
+              0.32811438959621775,
+              0
+            ],
+            "basalMultiplier": 0.9690009410493076
+          },
+          "ttc": {
+            "seed": 101,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1382275376164505,
+              0.02381325969810688,
+              0.03997486429934054,
+              0.09253788467391304,
+              0.019994890645264652,
+              0.3130659640945019,
+              0,
+              0,
+              0.04427120937620477,
+              0.32811438959621775,
+              0
+            ],
+            "basalMultiplier": 0.9690009410493076
+          },
+          "satiation": {
+            "seed": 101,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0009985536194412525,
+              0.03998366016655865,
+              0.3169521557015552,
+              0.019997092997176853,
+              0.28233172619879393,
+              0,
+              0,
+              0.03427486789892011,
+              0.305461943417554,
+              0
+            ],
+            "basalMultiplier": 0.9690009410493076
+          }
+        }
+      },
+      {
+        "seed": 102,
+        "fasting": {
+          "intact": {
+            "seed": 102,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3909933333337905,
+            "aliveSeconds": 913.5099999993142,
+            "deathTime": 913.5099999993142,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 468.25,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09927959947964987,
+              0.40072040052035013,
+              0
+            ],
+            "basalMultiplier": 0.9470426397863776
+          },
+          "control": {
+            "seed": 102,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3909933333337905,
+            "aliveSeconds": 913.5099999993142,
+            "deathTime": 913.5099999993142,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 244.8,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09927959947964987,
+              0.40072040052035013,
+              0
+            ],
+            "basalMultiplier": 0.9470426397863776
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 102,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.00101326867532982,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32760356536281215,
+              0.022074562546832634,
+              0.0399935689196988,
+              0.11040501254167896,
+              0.019994356686125266,
+              0.28215755040716084,
+              0,
+              0,
+              0.018674211344750072,
+              0.17909717219094126,
+              0
+            ],
+            "basalMultiplier": 0.9470426397863776
+          },
+          "control": {
+            "seed": 102,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.059160424864619324,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32789350229982656,
+              0.021950721982378206,
+              0.0375258641889963,
+              0.1127066208998215,
+              0.019994356686125266,
+              0.28215755040716084,
+              0,
+              0,
+              0.018674211344750072,
+              0.17909717219094126,
+              0
+            ],
+            "basalMultiplier": 0.9470426397863776
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 102,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13541336390809044,
+              0.023704543822973607,
+              0.039761081796037566,
+              0.09803305929285498,
+              0.019994975450428807,
+              0.31472866951617684,
+              0,
+              0,
+              0.04499880345616233,
+              0.32336550275727544,
+              0
+            ],
+            "basalMultiplier": 0.9470426397863776
+          },
+          "ttc": {
+            "seed": 102,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13541336390809044,
+              0.023704543822973607,
+              0.039761081796037566,
+              0.09803305929285498,
+              0.019994975450428807,
+              0.31472866951617684,
+              0,
+              0,
+              0.04499880345616233,
+              0.32336550275727544,
+              0
+            ],
+            "basalMultiplier": 0.9470426397863776
+          },
+          "satiation": {
+            "seed": 102,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0009218808240210071,
+              0.039984761850791785,
+              0.3231796056697128,
+              0.01999715887208064,
+              0.2822388350013457,
+              0,
+              0,
+              0.03432212689235081,
+              0.29935563088969724,
+              0
+            ],
+            "basalMultiplier": 0.9470426397863776
+          }
+        }
+      },
+      {
+        "seed": 103,
+        "fasting": {
+          "intact": {
+            "seed": 103,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3886200000004593,
+            "aliveSeconds": 917.069999999311,
+            "deathTime": 917.069999999311,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 470.1,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09935222896769962,
+              0.40064777103230037,
+              0
+            ],
+            "basalMultiplier": 0.9431946792639793
+          },
+          "control": {
+            "seed": 103,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3886200000004593,
+            "aliveSeconds": 917.069999999311,
+            "deathTime": 917.069999999311,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 246,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09935222896769962,
+              0.40064777103230037,
+              0
+            ],
+            "basalMultiplier": 0.9431946792639793
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 103,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0032703329619748083,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32562326800170305,
+              0.019409214230795717,
+              0.03994568720006642,
+              0.11236485631243755,
+              0.019995183367360527,
+              0.28369889358169564,
+              0,
+              0,
+              0.019278704152604995,
+              0.1796841931533361,
+              0
+            ],
+            "basalMultiplier": 0.9431946792639793
+          },
+          "control": {
+            "seed": 103,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.05209647943773234,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.3259032298661557,
+              0.01930067586064541,
+              0.03768625155570108,
+              0.11445286846250055,
+              0.019995183367360527,
+              0.28369889358169564,
+              0,
+              0,
+              0.019278704152604995,
+              0.1796841931533361,
+              0
+            ],
+            "basalMultiplier": 0.9431946792639793
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 103,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.14225536763381283,
+              0.02118839872772061,
+              0.0401904696453091,
+              0.09857844341391964,
+              0.01999497359846204,
+              0.3124618552564845,
+              0,
+              0,
+              0.044544980738477,
+              0.32078551098581426,
+              0
+            ],
+            "basalMultiplier": 0.9431946792639793
+          },
+          "ttc": {
+            "seed": 103,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.14225536763381283,
+              0.02118839872772061,
+              0.0401904696453091,
+              0.09857844341391964,
+              0.01999497359846204,
+              0.3124618552564845,
+              0,
+              0,
+              0.044544980738477,
+              0.32078551098581426,
+              0
+            ],
+            "basalMultiplier": 0.9431946792639793
+          },
+          "satiation": {
+            "seed": 103,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0007484157729136598,
+              0.03998733192012429,
+              0.3245122377164489,
+              0.019997170415962207,
+              0.2820214049147812,
+              0,
+              0,
+              0.03447799217757546,
+              0.29825544708219426,
+              0
+            ],
+            "basalMultiplier": 0.9431946792639793
+          }
+        }
+      },
+      {
+        "seed": 104,
+        "fasting": {
+          "intact": {
+            "seed": 104,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.42075333333376347,
+            "aliveSeconds": 868.8699999993548,
+            "deathTime": 868.8699999993548,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 445.20000000000005,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.0983802622815081,
+              0.4016197377184919,
+              0
+            ],
+            "basalMultiplier": 0.9979417679831386
+          },
+          "control": {
+            "seed": 104,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.42075333333376347,
+            "aliveSeconds": 868.8699999993548,
+            "deathTime": 868.8699999993548,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 230.5,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.0983802622815081,
+              0.4016197377184919,
+              0
+            ],
+            "basalMultiplier": 0.9979417679831386
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 104,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0023778711324475526,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.32886417808157725,
+              0.020533133986179477,
+              0.039870901895289336,
+              0.10374797796894568,
+              0.019994257314494238,
+              0.28169089965617744,
+              0,
+              0,
+              0.0184667157869295,
+              0.18683193531040712,
+              0
+            ],
+            "basalMultiplier": 0.9979417679831386
+          },
+          "control": {
+            "seed": 104,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.057531685507278066,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32922104339347197,
+              0.02040093027129975,
+              0.0374608409392558,
+              0.10593337732796422,
+              0.019994257314494238,
+              0.28169089965617744,
+              0,
+              0,
+              0.0184667157869295,
+              0.18683193531040712,
+              0
+            ],
+            "basalMultiplier": 0.9979417679831386
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 104,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13994679122376374,
+              0.021439192096214255,
+              0.03988624722631284,
+              0.0869880396789784,
+              0.019995350432733337,
+              0.31221376528293904,
+              0,
+              0,
+              0.04401471886964992,
+              0.33551589518940844,
+              0
+            ],
+            "basalMultiplier": 0.9979417679831386
+          },
+          "ttc": {
+            "seed": 104,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13994679122376374,
+              0.021439192096214255,
+              0.03988624722631284,
+              0.0869880396789784,
+              0.019995350432733337,
+              0.31221376528293904,
+              0,
+              0,
+              0.04401471886964992,
+              0.33551589518940844,
+              0
+            ],
+            "basalMultiplier": 0.9979417679831386
+          },
+          "satiation": {
+            "seed": 104,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0011117685836035352,
+              0.03998209278240878,
+              0.3087353145619269,
+              0.019997006174696054,
+              0.2824212689009874,
+              0,
+              0,
+              0.03424364090830199,
+              0.31350890808807536,
+              0
+            ],
+            "basalMultiplier": 0.9979417679831386
+          }
+        }
+      },
+      {
+        "seed": 105,
+        "fasting": {
+          "intact": {
+            "seed": 105,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.459360000000395,
+            "aliveSeconds": 810.9599999994075,
+            "deathTime": 810.9599999994075,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 415.20000000000005,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09713468455604812,
+              0.4028653154439519,
+              0
+            ],
+            "basalMultiplier": 1.0725321554113179
+          },
+          "control": {
+            "seed": 105,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.459360000000395,
+            "aliveSeconds": 810.9599999994075,
+            "deathTime": 810.9599999994075,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 213,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09713468455604812,
+              0.4028653154439519,
+              0
+            ],
+            "basalMultiplier": 1.0725321554113179
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 105,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0009533753736023165,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3215707892587749,
+              0.02285905714082399,
+              0.04004136435637695,
+              0.09237054458499731,
+              0.01999392970876976,
+              0.28374604268508785,
+              0,
+              0,
+              0.019174798110435983,
+              0.20024347415473326,
+              0
+            ],
+            "basalMultiplier": 1.0725321554113179
+          },
+          "control": {
+            "seed": 105,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.06915377147987023,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32203864453860476,
+              0.022678813259836752,
+              0.037232340341520655,
+              0.094891957201011,
+              0.01999392970876976,
+              0.28374604268508785,
+              0,
+              0,
+              0.019174798110435983,
+              0.20024347415473326,
+              0
+            ],
+            "basalMultiplier": 1.0725321554113179
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 105,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1278796474270619,
+              0.024136334323469545,
+              0.03993204744347892,
+              0.07022319868011342,
+              0.01999459323530454,
+              0.3145080722521802,
+              0,
+              0,
+              0.04521251318528139,
+              0.35811359345311006,
+              0
+            ],
+            "basalMultiplier": 1.0725321554113179
+          },
+          "ttc": {
+            "seed": 105,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1278796474270619,
+              0.024136334323469545,
+              0.03993204744347892,
+              0.07022319868011342,
+              0.01999459323530454,
+              0.3145080722521802,
+              0,
+              0,
+              0.04521251318528139,
+              0.35811359345311006,
+              0
+            ],
+            "basalMultiplier": 1.0725321554113179
+          },
+          "satiation": {
+            "seed": 105,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0008100021151091322,
+              0.039986408399005365,
+              0.288553850759622,
+              0.019996782403533767,
+              0.2821013350073585,
+              0,
+              0,
+              0.034450470646556895,
+              0.33410115066881435,
+              0
+            ],
+            "basalMultiplier": 1.0725321554113179
+          }
+        }
+      },
+      {
+        "seed": 106,
+        "fasting": {
+          "intact": {
+            "seed": 106,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3800933333338004,
+            "aliveSeconds": 929.8599999992994,
+            "deathTime": 929.8599999992994,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 476.75,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09959929171594266,
+              0.4004007082840573,
+              0
+            ],
+            "basalMultiplier": 0.9296455320902169
+          },
+          "control": {
+            "seed": 106,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3800933333338004,
+            "aliveSeconds": 929.8599999992994,
+            "deathTime": 929.8599999992994,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 250.25,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09959929171594266,
+              0.4004007082840573,
+              0
+            ],
+            "basalMultiplier": 0.9296455320902169
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 106,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0014894551729859964,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.33066718104049797,
+              0.02009236031176382,
+              0.039972644700162506,
+              0.1135397962415044,
+              0.01999493128483171,
+              0.28149854087624926,
+              0,
+              0,
+              0.01841476648467112,
+              0.1758197790603192,
+              0
+            ],
+            "basalMultiplier": 0.9296455320902169
+          },
+          "control": {
+            "seed": 106,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.05367086330500064,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3309373572215746,
+              0.0199807456539233,
+              0.037858758584030525,
+              0.11549512083440029,
+              0.01999493128483171,
+              0.28149854087624926,
+              0,
+              0,
+              0.01841476648467112,
+              0.1758197790603192,
+              0
+            ],
+            "basalMultiplier": 0.9296455320902169
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 106,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1434379095074708,
+              0.023186293770596732,
+              0.04001296800160463,
+              0.10116023669689532,
+              0.019995012205699783,
+              0.3120513627433088,
+              0,
+              0,
+              0.04377925824595041,
+              0.3163769588284735,
+              0
+            ],
+            "basalMultiplier": 0.9296455320902169
+          },
+          "ttc": {
+            "seed": 106,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1434379095074708,
+              0.023186293770596732,
+              0.04001296800160463,
+              0.10116023669689532,
+              0.019995012205699783,
+              0.3120513627433088,
+              0,
+              0,
+              0.04377925824595041,
+              0.3163769588284735,
+              0
+            ],
+            "basalMultiplier": 0.9296455320902169
+          },
+          "satiation": {
+            "seed": 106,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0011110279556702143,
+              0.0399821057278878,
+              0.3276905424490749,
+              0.019997211063403728,
+              0.2824284244096743,
+              0,
+              0,
+              0.03420951839676888,
+              0.2945811699975202,
+              0
+            ],
+            "basalMultiplier": 0.9296455320902169
+          }
+        }
+      },
+      {
+        "seed": 107,
+        "fasting": {
+          "intact": {
+            "seed": 107,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.45780000000039645,
+            "aliveSeconds": 813.2999999994054,
+            "deathTime": 813.2999999994054,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 416.40000000000003,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09718281984339658,
+              0.40281718015660345,
+              0
+            ],
+            "basalMultiplier": 1.0693180528469384
+          },
+          "control": {
+            "seed": 107,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.45780000000039645,
+            "aliveSeconds": 813.2999999994054,
+            "deathTime": 813.2999999994054,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 213.65,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09718281984339658,
+              0.40281718015660345,
+              0
+            ],
+            "basalMultiplier": 1.0693180528469384
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 107,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0012573487257112608,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32664276200415016,
+              0.02092351668946406,
+              0.04012836925939617,
+              0.09275125433568157,
+              0.019994478860245857,
+              0.2822314174851045,
+              0,
+              0,
+              0.018700682166147568,
+              0.19862751919981012,
+              0
+            ],
+            "basalMultiplier": 1.0693180528469384
+          },
+          "control": {
+            "seed": 107,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.07129585757754878,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3270839456950966,
+              0.02075947654744187,
+              0.03734249458879213,
+              0.09525998545736136,
+              0.019994478860245857,
+              0.2822314174851045,
+              0,
+              0,
+              0.018700682166147568,
+              0.19862751919981012,
+              0
+            ],
+            "basalMultiplier": 1.0693180528469384
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 107,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13099669779895406,
+              0.02554671937197537,
+              0.04007672844100112,
+              0.06969839381727762,
+              0.01999490111746111,
+              0.31326291985253013,
+              0,
+              0,
+              0.044365635548398265,
+              0.3560580040524023,
+              0
+            ],
+            "basalMultiplier": 1.0693180528469384
+          },
+          "ttc": {
+            "seed": 107,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13099669779895406,
+              0.02554671937197537,
+              0.04007672844100112,
+              0.06969839381727762,
+              0.01999490111746111,
+              0.31326291985253013,
+              0,
+              0,
+              0.044365635548398265,
+              0.3560580040524023,
+              0
+            ],
+            "basalMultiplier": 1.0693180528469384
+          },
+          "satiation": {
+            "seed": 107,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0009726145959539876,
+              0.0399840389643545,
+              0.2892119977645674,
+              0.019996792045841462,
+              0.28230382158839507,
+              0,
+              0,
+              0.03429384727341084,
+              0.33323688776747673,
+              0
+            ],
+            "basalMultiplier": 1.0693180528469384
+          }
+        }
+      },
+      {
+        "seed": 108,
+        "fasting": {
+          "intact": {
+            "seed": 108,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.4332666666670854,
+            "aliveSeconds": 850.0999999993719,
+            "deathTime": 850.0999999993719,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 435.45000000000005,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09798520420152507,
+              0.40201479579847493,
+              0
+            ],
+            "basalMultiplier": 1.020983065245673
+          },
+          "control": {
+            "seed": 108,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.4332666666670854,
+            "aliveSeconds": 850.0999999993719,
+            "deathTime": 850.0999999993719,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 224.70000000000002,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09798520420152507,
+              0.40201479579847493,
+              0
+            ],
+            "basalMultiplier": 1.020983065245673
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 108,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0008814573063926694,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3257266484818874,
+              0.022307046724855444,
+              0.039952146503426635,
+              0.09981145537468589,
+              0.019994161445607457,
+              0.2824608923765435,
+              0,
+              0,
+              0.01869488983616007,
+              0.19105275925683357,
+              0
+            ],
+            "basalMultiplier": 1.020983065245673
+          },
+          "control": {
+            "seed": 108,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.06432298052214114,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3261253063380135,
+              0.02214856490181902,
+              0.03748587427706876,
+              0.10203755156795412,
+              0.019994161445607457,
+              0.2824608923765435,
+              0,
+              0,
+              0.01869488983616007,
+              0.19105275925683357,
+              0
+            ],
+            "basalMultiplier": 1.020983065245673
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 108,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13725806357376544,
+              0.023488081674938946,
+              0.040078809366217195,
+              0.08053510029981907,
+              0.019996055945099362,
+              0.3124622693409107,
+              0,
+              0,
+              0.04410154745720633,
+              0.34208007234204296,
+              0
+            ],
+            "basalMultiplier": 1.020983065245673
+          },
+          "ttc": {
+            "seed": 108,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13725806357376544,
+              0.023488081674938946,
+              0.040078809366217195,
+              0.08053510029981907,
+              0.019996055945099362,
+              0.3124622693409107,
+              0,
+              0,
+              0.04410154745720633,
+              0.34208007234204296,
+              0
+            ],
+            "basalMultiplier": 1.020983065245673
+          },
+          "satiation": {
+            "seed": 108,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0010131928972909204,
+              0.039983471730527416,
+              0.3024957545815181,
+              0.019996937050804263,
+              0.282335301853009,
+              0,
+              0,
+              0.03430154337377678,
+              0.3198737985130735,
+              0
+            ],
+            "basalMultiplier": 1.020983065245673
+          }
+        }
+      },
+      {
+        "seed": 109,
+        "fasting": {
+          "intact": {
+            "seed": 109,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.430740000000421,
+            "aliveSeconds": 853.8899999993685,
+            "deathTime": 853.8899999993685,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 437.40000000000003,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09806599730694003,
+              0.40193400269305996,
+              0
+            ],
+            "basalMultiplier": 1.0162463964428752
+          },
+          "control": {
+            "seed": 109,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.430740000000421,
+            "aliveSeconds": 853.8899999993685,
+            "deathTime": 853.8899999993685,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 225.85000000000002,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09806599730694003,
+              0.40193400269305996,
+              0
+            ],
+            "basalMultiplier": 1.0162463964428752
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 109,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0013524618058374832,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32097133378239395,
+              0.022379001926113508,
+              0.0400248233876127,
+              0.10082531153430296,
+              0.019994289506545117,
+              0.2844667458849327,
+              0,
+              0,
+              0.019484422996513834,
+              0.1918540709815852,
+              0
+            ],
+            "basalMultiplier": 1.0162463964428752
+          },
+          "control": {
+            "seed": 109,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.06248025725397901,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32136224108877803,
+              0.022224315149827936,
+              0.03741332694093595,
+              0.10320058745088122,
+              0.019994289506545117,
+              0.2844667458849327,
+              0,
+              0,
+              0.019484422996513834,
+              0.1918540709815852,
+              0
+            ],
+            "basalMultiplier": 1.0162463964428752
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 109,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.12925825065834365,
+              0.024105943133026747,
+              0.040129621456419885,
+              0.08217995174321975,
+              0.01999521870096727,
+              0.3154101147728443,
+              0,
+              0,
+              0.04564980892021414,
+              0.3432710906149642,
+              0
+            ],
+            "basalMultiplier": 1.0162463964428752
+          },
+          "ttc": {
+            "seed": 109,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.12925825065834365,
+              0.024105943133026747,
+              0.040129621456419885,
+              0.08217995174321975,
+              0.01999521870096727,
+              0.3154101147728443,
+              0,
+              0,
+              0.04564980892021414,
+              0.3432710906149642,
+              0
+            ],
+            "basalMultiplier": 1.0162463964428752
+          },
+          "satiation": {
+            "seed": 109,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0006949357574354512,
+              0.03998815217734938,
+              0.30438127241557517,
+              0.01999695126081067,
+              0.2819365146982984,
+              0,
+              0,
+              0.03453356484990322,
+              0.3184686088406277,
+              0
+            ],
+            "basalMultiplier": 1.0162463964428752
+          }
+        }
+      },
+      {
+        "seed": 110,
+        "fasting": {
+          "intact": {
+            "seed": 110,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.46276666666705857,
+            "aliveSeconds": 805.8499999994121,
+            "deathTime": 805.8499999994121,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 412.55,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09701636685147076,
+              0.40298363314852925,
+              0
+            ],
+            "basalMultiplier": 1.0796513702254742
+          },
+          "control": {
+            "seed": 110,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.46276666666705857,
+            "aliveSeconds": 805.8499999994121,
+            "deathTime": 805.8499999994121,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 211.5,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09701636685147076,
+              0.40298363314852925,
+              0
+            ],
+            "basalMultiplier": 1.0796513702254742
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 110,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0011975166623188344,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3188404426518203,
+              0.0243778362088138,
+              0.040030037215999195,
+              0.09089819565650842,
+              0.019993848594059165,
+              0.28452687045663044,
+              0,
+              0,
+              0.019399763564186875,
+              0.20193300565198177,
+              0
+            ],
+            "basalMultiplier": 1.0796513702254742
+          },
+          "control": {
+            "seed": 110,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0713418005429874,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3193308653213694,
+              0.024180956078176927,
+              0.03711643498891171,
+              0.09351825534468369,
+              0.019993848594059165,
+              0.28452687045663044,
+              0,
+              0,
+              0.019399763564186875,
+              0.20193300565198177,
+              0
+            ],
+            "basalMultiplier": 1.0796513702254742
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 110,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.12516502429297888,
+              0.025088134162809535,
+              0.03993395326781121,
+              0.0682711486542884,
+              0.01999463767786018,
+              0.31523525197098773,
+              0,
+              0,
+              0.04560498660420235,
+              0.36070686336906166,
+              0
+            ],
+            "basalMultiplier": 1.0796513702254742
+          },
+          "ttc": {
+            "seed": 110,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.12516502429297888,
+              0.025088134162809535,
+              0.03993395326781121,
+              0.0682711486542884,
+              0.01999463767786018,
+              0.31523525197098773,
+              0,
+              0,
+              0.04560498660420235,
+              0.36070686336906166,
+              0
+            ],
+            "basalMultiplier": 1.0796513702254742
+          },
+          "satiation": {
+            "seed": 110,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0007774541580747981,
+              0.03998689411615773,
+              0.28662232485352973,
+              0.019996761045889325,
+              0.28204753023267415,
+              0,
+              0,
+              0.034499278632862215,
+              0.3360697569608121,
+              0
+            ],
+            "basalMultiplier": 1.0796513702254742
+          }
+        }
+      },
+      {
+        "seed": 111,
+        "fasting": {
+          "intact": {
+            "seed": 111,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3913533333337902,
+            "aliveSeconds": 912.9699999993147,
+            "deathTime": 912.9699999993147,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 468,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09927076687748902,
+              0.40072923312251096,
+              0
+            ],
+            "basalMultiplier": 0.9476237567607314
+          },
+          "control": {
+            "seed": 111,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3913533333337902,
+            "aliveSeconds": 912.9699999993147,
+            "deathTime": 912.9699999993147,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 244.65,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09927076687748902,
+              0.40072923312251096,
+              0
+            ],
+            "basalMultiplier": 0.9476237567607314
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 111,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0007970063877684574,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32677136869019735,
+              0.021150878733308034,
+              0.04002749426106453,
+              0.11076218176075935,
+              0.01999477776636932,
+              0.2827748059863631,
+              0,
+              0,
+              0.018872907061497433,
+              0.1796455857404409,
+              0
+            ],
+            "basalMultiplier": 0.9476237567607314
+          },
+          "control": {
+            "seed": 111,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.055396474267116434,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32706866473264157,
+              0.02102764989155824,
+              0.037675233746738424,
+              0.11294037507439098,
+              0.01999477776636932,
+              0.2827748059863631,
+              0,
+              0,
+              0.018872907061497433,
+              0.1796455857404409,
+              0
+            ],
+            "basalMultiplier": 0.9476237567607314
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 111,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13685271790587283,
+              0.023144746575581607,
+              0.0399155837084778,
+              0.09769709991445263,
+              0.01999547122765202,
+              0.31427872596460993,
+              0,
+              0,
+              0.044895607916375806,
+              0.32322004678697736,
+              0
+            ],
+            "basalMultiplier": 0.9476237567607314
+          },
+          "ttc": {
+            "seed": 111,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13685271790587283,
+              0.023144746575581607,
+              0.0399155837084778,
+              0.09769709991445263,
+              0.01999547122765202,
+              0.31427872596460993,
+              0,
+              0,
+              0.044895607916375806,
+              0.32322004678697736,
+              0
+            ],
+            "basalMultiplier": 0.9476237567607314
+          },
+          "satiation": {
+            "seed": 111,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0008784452430842589,
+              0.039985393750849633,
+              0.3230751726972637,
+              0.01999715712872972,
+              0.2821983678675507,
+              0,
+              0,
+              0.0343538161536797,
+              0.29951164715884226,
+              0
+            ],
+            "basalMultiplier": 0.9476237567607314
+          }
+        }
+      },
+      {
+        "seed": 112,
+        "fasting": {
+          "intact": {
+            "seed": 112,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3998266666671158,
+            "aliveSeconds": 900.2599999993263,
+            "deathTime": 900.2599999993263,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 461.40000000000003,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09901977557605036,
+              0.40098022442394965,
+              0
+            ],
+            "basalMultiplier": 0.9616065632551909
+          },
+          "control": {
+            "seed": 112,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3998266666671158,
+            "aliveSeconds": 900.2599999993263,
+            "deathTime": 900.2599999993263,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 240.5,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09901977557605036,
+              0.40098022442394965,
+              0
+            ],
+            "basalMultiplier": 0.9616065632551909
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 112,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0013563182250290776,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32436622641317325,
+              0.021895527412132625,
+              0.04010454812710085,
+              0.10863879034435645,
+              0.01999454601481766,
+              0.28348492437908074,
+              0,
+              0,
+              0.019114478207812712,
+              0.18240095910152576,
+              0
+            ],
+            "basalMultiplier": 0.9616065632551909
+          },
+          "control": {
+            "seed": 112,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.05636335359652274,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3246853198437771,
+              0.021763038724534813,
+              0.03763876892316089,
+              0.11091796480529037,
+              0.01999454601481766,
+              0.28348492437908074,
+              0,
+              0,
+              0.019114478207812712,
+              0.18240095910152576,
+              0
+            ],
+            "basalMultiplier": 0.9616065632551909
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 112,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1325176075957271,
+              0.02413560863853355,
+              0.039827431889371795,
+              0.09470473490122164,
+              0.019994929073546153,
+              0.31538256685776317,
+              0,
+              0,
+              0.04543291080719661,
+              0.32800421023664,
+              0
+            ],
+            "basalMultiplier": 0.9616065632551909
+          },
+          "ttc": {
+            "seed": 112,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1325176075957271,
+              0.02413560863853355,
+              0.039827431889371795,
+              0.09470473490122164,
+              0.019994929073546153,
+              0.31538256685776317,
+              0,
+              0,
+              0.04543291080719661,
+              0.32800421023664,
+              0
+            ],
+            "basalMultiplier": 0.9616065632551909
+          },
+          "satiation": {
+            "seed": 112,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0008164492817877701,
+              0.03998630980282759,
+              0.3192700281119721,
+              0.019997115180310235,
+              0.282105593255118,
+              0,
+              0,
+              0.03444290023845918,
+              0.3033816041295251,
+              0
+            ],
+            "basalMultiplier": 0.9616065632551909
+          }
+        }
+      },
+      {
+        "seed": 113,
+        "fasting": {
+          "intact": {
+            "seed": 113,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3953800000004532,
+            "aliveSeconds": 906.9299999993202,
+            "deathTime": 906.9299999993202,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 464.85,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09915357538489891,
+              0.40084642461510106,
+              0
+            ],
+            "basalMultiplier": 0.9542147675994784
+          },
+          "control": {
+            "seed": 113,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3953800000004532,
+            "aliveSeconds": 906.9299999993202,
+            "deathTime": 906.9299999993202,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 242.65,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09915357538489891,
+              0.40084642461510106,
+              0
+            ],
+            "basalMultiplier": 0.9542147675994784
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 113,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0008946790416286795,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3270223904711421,
+              0.021192408329650733,
+              0.040097266759997946,
+              0.10948062591485339,
+              0.019994655203356474,
+              0.2826735796733615,
+              0,
+              0,
+              0.018890416925448992,
+              0.18064865672218886,
+              0
+            ],
+            "basalMultiplier": 0.9542147675994784
+          },
+          "control": {
+            "seed": 113,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.05776173952645846,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3273206221191969,
+              0.021069288702150527,
+              0.03761942194379393,
+              0.11178335871050286,
+              0.019994655203356474,
+              0.2826735796733615,
+              0,
+              0,
+              0.018890416925448992,
+              0.18064865672218886,
+              0
+            ],
+            "basalMultiplier": 0.9542147675994784
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 113,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.133750000977643,
+              0.02443629215267714,
+              0.039949141455010787,
+              0.09586940693544684,
+              0.019994920016351028,
+              0.31509586539522405,
+              0,
+              0,
+              0.045224731997503105,
+              0.3256796410701441,
+              0
+            ],
+            "basalMultiplier": 0.9542147675994784
+          },
+          "ttc": {
+            "seed": 113,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.133750000977643,
+              0.02443629215267714,
+              0.039949141455010787,
+              0.09586940693544684,
+              0.019994920016351028,
+              0.31509586539522405,
+              0,
+              0,
+              0.045224731997503105,
+              0.3256796410701441,
+              0
+            ],
+            "basalMultiplier": 0.9542147675994784
+          },
+          "satiation": {
+            "seed": 113,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0008300224096133808,
+              0.03998610202487558,
+              0.3213647328241522,
+              0.019997137355697202,
+              0.2821300390376727,
+              0,
+              0,
+              0.03437919117278927,
+              0.3013127751751997,
+              0
+            ],
+            "basalMultiplier": 0.9542147675994784
+          }
+        }
+      },
+      {
+        "seed": 114,
+        "fasting": {
+          "intact": {
+            "seed": 114,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3697200000004765,
+            "aliveSeconds": 945.4199999992852,
+            "deathTime": 945.4199999992852,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 484.75,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09989515125347398,
+              0.400104848746526,
+              0
+            ],
+            "basalMultiplier": 0.9136670575477183
+          },
+          "control": {
+            "seed": 114,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.3697200000004765,
+            "aliveSeconds": 945.4199999992852,
+            "deathTime": 945.4199999992852,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 255.5,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09989515125347398,
+              0.400104848746526,
+              0
+            ],
+            "basalMultiplier": 0.9136670575477183
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 114,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0012634255715685235,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3281396548392758,
+              0.020549546040927968,
+              0.03999341909202988,
+              0.11612327470622183,
+              0.01999503578379826,
+              0.2825000783095367,
+              0,
+              0,
+              0.018704983323948574,
+              0.17399400790426095,
+              0
+            ],
+            "basalMultiplier": 0.9136670575477183
+          },
+          "control": {
+            "seed": 114,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.049530139002234456,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32840622882491427,
+              0.02043515183908093,
+              0.038178383097194124,
+              0.11778613091726618,
+              0.01999503578379826,
+              0.2825000783095367,
+              0,
+              0,
+              0.018704983323948574,
+              0.17399400790426095,
+              0
+            ],
+            "basalMultiplier": 0.9136670575477183
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 114,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1414414720844646,
+              0.022598476460959152,
+              0.03992646352330272,
+              0.10520526449756128,
+              0.019995650118794582,
+              0.3133528649232142,
+              0,
+              0,
+              0.0444344320561197,
+              0.3130453763355838,
+              0
+            ],
+            "basalMultiplier": 0.9136670575477183
+          },
+          "ttc": {
+            "seed": 114,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1414414720844646,
+              0.022598476460959152,
+              0.03992646352330272,
+              0.10520526449756128,
+              0.019995650118794582,
+              0.3133528649232142,
+              0,
+              0,
+              0.0444344320561197,
+              0.3130453763355838,
+              0
+            ],
+            "basalMultiplier": 0.9136670575477183
+          },
+          "satiation": {
+            "seed": 114,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0010691416198697417,
+              0.039982695905918936,
+              0.332092119429005,
+              0.019997258998827358,
+              0.2823727862817522,
+              0,
+              0,
+              0.03430655672337846,
+              0.29017944104124826,
+              0
+            ],
+            "basalMultiplier": 0.9136670575477183
+          }
+        }
+      },
+      {
+        "seed": 115,
+        "fasting": {
+          "intact": {
+            "seed": 115,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.41825333333376574,
+            "aliveSeconds": 872.6199999993514,
+            "deathTime": 872.6199999993514,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 447.1,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09846038104548696,
+              0.401539618954513,
+              0
+            ],
+            "basalMultiplier": 0.9934542614035309
+          },
+          "control": {
+            "seed": 115,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.41825333333376574,
+            "aliveSeconds": 872.6199999993514,
+            "deathTime": 872.6199999993514,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 231.70000000000002,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09846038104548696,
+              0.401539618954513,
+              0
+            ],
+            "basalMultiplier": 0.9934542614035309
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 115,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0008205813351612974,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3280856582509909,
+              0.021472336222702875,
+              0.040041703053646314,
+              0.1036847039744515,
+              0.01999449641899087,
+              0.28190634194934094,
+              0,
+              0,
+              0.01854029935966589,
+              0.1862744607702107,
+              0
+            ],
+            "basalMultiplier": 0.9934542614035309
+          },
+          "control": {
+            "seed": 115,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.06198397735017391,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32843587083498105,
+              0.021333375393827538,
+              0.037435325822089374,
+              0.10607982945089364,
+              0.01999449641899087,
+              0.28190634194934094,
+              0,
+              0,
+              0.01854029935966589,
+              0.1862744607702107,
+              0
+            ],
+            "basalMultiplier": 0.9934542614035309
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 115,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13964467625331026,
+              0.02337725209699818,
+              0.04002300780248457,
+              0.08689030730200777,
+              0.01999528395833089,
+              0.3120881031046973,
+              0,
+              0,
+              0.04386499712042241,
+              0.33411637236174857,
+              0
+            ],
+            "basalMultiplier": 0.9934542614035309
+          },
+          "ttc": {
+            "seed": 115,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13964467625331026,
+              0.02337725209699818,
+              0.04002300780248457,
+              0.08689030730200777,
+              0.01999528395833089,
+              0.3120881031046973,
+              0,
+              0,
+              0.04386499712042241,
+              0.33411637236174857,
+              0
+            ],
+            "basalMultiplier": 0.9934542614035309
+          },
+          "satiation": {
+            "seed": 115,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0010705365693296348,
+              0.039982661474856226,
+              0.31005761343560173,
+              0.019997019637215792,
+              0.28238898096655574,
+              0,
+              0,
+              0.03425094938495508,
+              0.3122522385314858,
+              0
+            ],
+            "basalMultiplier": 0.9934542614035309
+          }
+        }
+      },
+      {
+        "seed": 116,
+        "fasting": {
+          "intact": {
+            "seed": 116,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.40280000000044647,
+            "aliveSeconds": 895.7999999993303,
+            "deathTime": 895.7999999993303,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 459.1,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09893010568537798,
+              0.40106989431462203,
+              0
+            ],
+            "basalMultiplier": 0.9666111039463431
+          },
+          "control": {
+            "seed": 116,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.40280000000044647,
+            "aliveSeconds": 895.7999999993303,
+            "deathTime": 895.7999999993303,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 239.05,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09893010568537798,
+              0.40106989431462203,
+              0
+            ],
+            "basalMultiplier": 0.9666111039463431
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 116,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.002142021780167517,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32393302620036657,
+              0.02106296006515542,
+              0.039868898671168856,
+              0.10864435932990074,
+              0.0199943519352317,
+              0.2837538538509788,
+              0,
+              0,
+              0.019292609398755014,
+              0.18344994054844294,
+              0
+            ],
+            "basalMultiplier": 0.9666111039463431
+          },
+          "control": {
+            "seed": 116,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.05586757494069059,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32424882376562564,
+              0.020937346784556964,
+              0.03761036258067617,
+              0.11071271113573283,
+              0.0199943519352317,
+              0.2837538538509788,
+              0,
+              0,
+              0.019292609398755014,
+              0.18344994054844294,
+              0
+            ],
+            "basalMultiplier": 0.9666111039463431
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 116,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13709377075740484,
+              0.022434017430028576,
+              0.04010001287750394,
+              0.09326961081146856,
+              0.01999529579493421,
+              0.31378672168095106,
+              0,
+              0,
+              0.04503628984367693,
+              0.32828428080403194,
+              0
+            ],
+            "basalMultiplier": 0.9666111039463431
+          },
+          "ttc": {
+            "seed": 116,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13709377075740484,
+              0.022434017430028576,
+              0.04010001287750394,
+              0.09326961081146856,
+              0.01999529579493421,
+              0.31378672168095106,
+              0,
+              0,
+              0.04503628984367693,
+              0.32828428080403194,
+              0
+            ],
+            "basalMultiplier": 0.9666111039463431
+          },
+          "satiation": {
+            "seed": 116,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.000707985935749944,
+              0.039987949845626314,
+              0.3181368250359546,
+              0.019997100166688164,
+              0.2819542518875137,
+              0,
+              0,
+              0.03450076030189668,
+              0.3047151268265706,
+              0
+            ],
+            "basalMultiplier": 0.9666111039463431
+          }
+        }
+      },
+      {
+        "seed": 117,
+        "fasting": {
+          "intact": {
+            "seed": 117,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.4263066666670917,
+            "aliveSeconds": 860.5399999993624,
+            "deathTime": 860.5399999993624,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 440.85,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09820709055708012,
+              0.4017929094429199,
+              0
+            ],
+            "basalMultiplier": 1.0080378653947264
+          },
+          "control": {
+            "seed": 117,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.4263066666670917,
+            "aliveSeconds": 860.5399999993624,
+            "deathTime": 860.5399999993624,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 227.9,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09820709055708012,
+              0.4017929094429199,
+              0
+            ],
+            "basalMultiplier": 1.0080378653947264
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 117,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0022846977753935302,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32893206951624027,
+              0.01930832065208716,
+              0.04005795740738082,
+              0.102076369285233,
+              0.019995101586119987,
+              0.282102711723085,
+              0,
+              0,
+              0.01871744576931123,
+              0.1888100240605425,
+              0
+            ],
+            "basalMultiplier": 1.0080378653947264
+          },
+          "control": {
+            "seed": 117,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.061902886599635436,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3292891910396433,
+              0.01917680384428312,
+              0.03765514453775329,
+              0.10425357743926154,
+              0.019995101586119987,
+              0.282102711723085,
+              0,
+              0,
+              0.01871744576931123,
+              0.1888100240605425,
+              0
+            ],
+            "basalMultiplier": 1.0080378653947264
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 117,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13562841798678715,
+              0.024970241353688173,
+              0.040149503410788795,
+              0.0830980397240653,
+              0.019994765498252024,
+              0.31300060084280007,
+              0,
+              0,
+              0.044271356183531854,
+              0.3388870750000866,
+              0
+            ],
+            "basalMultiplier": 1.0080378653947264
+          },
+          "ttc": {
+            "seed": 117,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13562841798678715,
+              0.024970241353688173,
+              0.040149503410788795,
+              0.0830980397240653,
+              0.019994765498252024,
+              0.31300060084280007,
+              0,
+              0,
+              0.044271356183531854,
+              0.3388870750000866,
+              0
+            ],
+            "basalMultiplier": 1.0080378653947264
+          },
+          "satiation": {
+            "seed": 117,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0009245005118406576,
+              0.03998471651451167,
+              0.3062993958477967,
+              0.019996975886403815,
+              0.2822479716536051,
+              0,
+              0,
+              0.034304581396517084,
+              0.316241858189325,
+              0
+            ],
+            "basalMultiplier": 1.0080378653947264
+          }
+        }
+      },
+      {
+        "seed": 118,
+        "fasting": {
+          "intact": {
+            "seed": 118,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.36550666666714704,
+            "aliveSeconds": 951.7399999992795,
+            "deathTime": 951.7399999992795,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 488.05,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.1000144332593989,
+              0.3999855667406011,
+              0
+            ],
+            "basalMultiplier": 0.9073283071164042
+          },
+          "control": {
+            "seed": 118,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.36550666666714704,
+            "aliveSeconds": 951.7399999992795,
+            "deathTime": 951.7399999992795,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 257.7,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.1000144332593989,
+              0.3999855667406011,
+              0
+            ],
+            "basalMultiplier": 0.9073283071164042
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 118,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0008224013700922523,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.327978551874619,
+              0.02132831629278406,
+              0.0399989307854417,
+              0.11682337284787479,
+              0.019994676903958532,
+              0.2823420206280975,
+              0,
+              0,
+              0.018662753551989403,
+              0.172871377115235,
+              0
+            ],
+            "basalMultiplier": 0.9073283071164042
+          },
+          "control": {
+            "seed": 118,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.05043086868835895,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3282331030075122,
+              0.021216890876147525,
+              0.03797733571599609,
+              0.11870184220106376,
+              0.019994676903958532,
+              0.2823420206280975,
+              0,
+              0,
+              0.018662753551989403,
+              0.172871377115235,
+              0
+            ],
+            "basalMultiplier": 0.9073283071164042
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 118,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.14579130943673935,
+              0.0204298722307823,
+              0.03976183444363277,
+              0.10753397361663503,
+              0.019995248031025346,
+              0.31205485055090604,
+              0,
+              0,
+              0.044066090620852205,
+              0.3103668210694269,
+              0
+            ],
+            "basalMultiplier": 0.9073283071164042
+          },
+          "ttc": {
+            "seed": 118,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.14579130943673935,
+              0.0204298722307823,
+              0.03976183444363277,
+              0.10753397361663503,
+              0.019995248031025346,
+              0.31205485055090604,
+              0,
+              0,
+              0.044066090620852205,
+              0.3103668210694269,
+              0
+            ],
+            "basalMultiplier": 0.9073283071164042
+          },
+          "satiation": {
+            "seed": 118,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.001034055356746754,
+              0.03998318049168336,
+              0.33393514928301776,
+              0.01999727801507865,
+              0.2823498320463015,
+              0,
+              0,
+              0.03429543424907631,
+              0.28840507055809567,
+              0
+            ],
+            "basalMultiplier": 0.9073283071164042
+          }
+        }
+      },
+      {
+        "seed": 119,
+        "fasting": {
+          "intact": {
+            "seed": 119,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.42542000000042585,
+            "aliveSeconds": 861.8699999993612,
+            "deathTime": 861.8699999993612,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 441.55,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09823355349960078,
+              0.4017664465003992,
+              0
+            ],
+            "basalMultiplier": 1.006415773415938
+          },
+          "control": {
+            "seed": 119,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.42542000000042585,
+            "aliveSeconds": 861.8699999993612,
+            "deathTime": 861.8699999993612,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 228.3,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09823355349960078,
+              0.4017664465003992,
+              0
+            ],
+            "basalMultiplier": 1.006415773415938
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 119,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0014123957185919681,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3235413724972913,
+              0.02142513015661306,
+              0.04000477610822848,
+              0.10250570235052181,
+              0.019994424728998966,
+              0.2836673120769932,
+              0,
+              0,
+              0.0191830729487339,
+              0.18967820913261924,
+              0
+            ],
+            "basalMultiplier": 1.006415773415938
+          },
+          "control": {
+            "seed": 119,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.061524595062791364,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3239154682597562,
+              0.021280825721342142,
+              0.03755309567107686,
+              0.1047275914604795,
+              0.019994424728998966,
+              0.2836673120769932,
+              0,
+              0,
+              0.0191830729487339,
+              0.18967820913261924,
+              0
+            ],
+            "basalMultiplier": 1.006415773415938
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 119,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13017679306104976,
+              0.024396368167921186,
+              0.040059560504225,
+              0.08445483406848865,
+              0.019994768873856327,
+              0.3151423497899992,
+              0,
+              0,
+              0.045474165719537,
+              0.3403011598149228,
+              0
+            ],
+            "basalMultiplier": 1.006415773415938
+          },
+          "ttc": {
+            "seed": 119,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13017679306104976,
+              0.024396368167921186,
+              0.040059560504225,
+              0.08445483406848865,
+              0.019994768873856327,
+              0.3151423497899992,
+              0,
+              0,
+              0.045474165719537,
+              0.3403011598149228,
+              0
+            ],
+            "basalMultiplier": 1.006415773415938
+          },
+          "satiation": {
+            "seed": 119,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0008084820248856516,
+              0.0399864293760962,
+              0.306838832847793,
+              0.019996980752679753,
+              0.28209057356714373,
+              0,
+              0,
+              0.034477532333067724,
+              0.31580116909833394,
+              0
+            ],
+            "basalMultiplier": 1.006415773415938
+          }
+        }
+      },
+      {
+        "seed": 120,
+        "fasting": {
+          "intact": {
+            "seed": 120,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.392280000000456,
+            "aliveSeconds": 911.579999999316,
+            "deathTime": 911.579999999316,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 467.25,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09924211080703425,
+              0.40075788919296573,
+              0
+            ],
+            "basalMultiplier": 0.9491368334740401
+          },
+          "control": {
+            "seed": 120,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.392280000000456,
+            "aliveSeconds": 911.579999999316,
+            "deathTime": 911.579999999316,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 244.15,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09924211080703425,
+              0.40075788919296573,
+              0
+            ],
+            "basalMultiplier": 0.9491368334740401
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 120,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.00156183811645708,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32088328267677624,
+              0.02272433105665717,
+              0.03991176017039985,
+              0.11074194444619131,
+              0.019994405942468683,
+              0.2848122212268057,
+              0,
+              0,
+              0.019541145585984243,
+              0.18139090889471673,
+              0
+            ],
+            "basalMultiplier": 0.9491368334740401
+          },
+          "control": {
+            "seed": 120,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.05380496763847681,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.32120077025507193,
+              0.02258812187275765,
+              0.03780350364888229,
+              0.1126689225733127,
+              0.019994405942468683,
+              0.2848122212268057,
+              0,
+              0,
+              0.019541145585984243,
+              0.18139090889471673,
+              0
+            ],
+            "basalMultiplier": 0.9491368334740401
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 120,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1310576093739412,
+              0.024603900633958245,
+              0.04004795408865516,
+              0.09692818548727414,
+              0.01999493212491771,
+              0.3161701459134802,
+              0,
+              0,
+              0.04593216623953585,
+              0.3252651061382375,
+              0
+            ],
+            "basalMultiplier": 0.9491368334740401
+          },
+          "ttc": {
+            "seed": 120,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.1310576093739412,
+              0.024603900633958245,
+              0.04004795408865516,
+              0.09692818548727414,
+              0.01999493212491771,
+              0.3161701459134802,
+              0,
+              0,
+              0.04593216623953585,
+              0.3252651061382375,
+              0
+            ],
+            "basalMultiplier": 0.9491368334740401
+          },
+          "satiation": {
+            "seed": 120,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0007230744853419588,
+              0.039987714197618984,
+              0.32286167975337776,
+              0.01999715258949958,
+              0.2819676652634846,
+              0,
+              0,
+              0.034551022658637257,
+              0.29991169105203985,
+              0
+            ],
+            "basalMultiplier": 0.9491368334740401
+          }
+        }
+      },
+      {
+        "seed": 121,
+        "fasting": {
+          "intact": {
+            "seed": 121,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.46607333333372225,
+            "aliveSeconds": 800.8899999994167,
+            "deathTime": 800.8899999994167,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 409.95000000000005,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09690505583857334,
+              0.40309494416142666,
+              0
+            ],
+            "basalMultiplier": 1.08663893295452
+          },
+          "control": {
+            "seed": 121,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.46607333333372225,
+            "aliveSeconds": 800.8899999994167,
+            "deathTime": 800.8899999994167,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 210.05,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09690505583857334,
+              0.40309494416142666,
+              0
+            ],
+            "basalMultiplier": 1.08663893295452
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 121,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0014797661604122546,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3316352199210066,
+              0.019562209422987056,
+              0.03991342425068915,
+              0.09026185500425757,
+              0.019994495029597402,
+              0.2804711008211117,
+              0,
+              0,
+              0.01809211804267263,
+              0.20006957750767795,
+              0
+            ],
+            "basalMultiplier": 1.08663893295452
+          },
+          "control": {
+            "seed": 121,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.07127688393437748,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.33207939845781587,
+              0.019409945332584402,
+              0.0371342333345277,
+              0.09274913147401238,
+              0.019994495029597402,
+              0.2804711008211117,
+              0,
+              0,
+              0.01809211804267263,
+              0.20006957750767795,
+              0
+            ],
+            "basalMultiplier": 1.08663893295452
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 121,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13341133185750484,
+              0.025143546437139334,
+              0.040242845020778156,
+              0.06569880348058678,
+              0.019994847177377224,
+              0.3120651245909806,
+              0,
+              0,
+              0.04365318227854108,
+              0.359790319157092,
+              0
+            ],
+            "basalMultiplier": 1.08663893295452
+          },
+          "ttc": {
+            "seed": 121,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13341133185750484,
+              0.025143546437139334,
+              0.040242845020778156,
+              0.06569880348058678,
+              0.019994847177377224,
+              0.3120651245909806,
+              0,
+              0,
+              0.04365318227854108,
+              0.359790319157092,
+              0
+            ],
+            "basalMultiplier": 1.08663893295452
+          },
+          "satiation": {
+            "seed": 121,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0012616396179543105,
+              0.039980114891857016,
+              0.2840334747705481,
+              0.019996740083201136,
+              0.28254521534264465,
+              0,
+              0,
+              0.0341145310803831,
+              0.3380682842134117,
+              0
+            ],
+            "basalMultiplier": 1.08663893295452
+          }
+        }
+      },
+      {
+        "seed": 122,
+        "fasting": {
+          "intact": {
+            "seed": 122,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.4058666666671103,
+            "aliveSeconds": 891.1999999993345,
+            "deathTime": 891.1999999993345,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 456.75,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09883994406891004,
+              0.40116005593108994,
+              0
+            ],
+            "basalMultiplier": 0.9718195638619364
+          },
+          "control": {
+            "seed": 122,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.4058666666671103,
+            "aliveSeconds": 891.1999999993345,
+            "deathTime": 891.1999999993345,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 237.55,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09883994406891004,
+              0.40116005593108994,
+              0
+            ],
+            "basalMultiplier": 0.9718195638619364
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 122,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0012867166244328531,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3300642958394458,
+              0.021466709829935426,
+              0.04004203568416867,
+              0.10651483020594148,
+              0.01999447193665594,
+              0.2812727414302142,
+              0,
+              0,
+              0.018301209434898047,
+              0.18234370563874047,
+              0
+            ],
+            "basalMultiplier": 0.9718195638619364
+          },
+          "control": {
+            "seed": 122,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.058365347182635745,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3303933641353797,
+              0.02133436229105172,
+              0.037565073868467136,
+              0.10879507126459281,
+              0.01999447193665594,
+              0.2812727414302142,
+              0,
+              0,
+              0.018301209434898047,
+              0.18234370563874047,
+              0
+            ],
+            "basalMultiplier": 0.9718195638619364
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 122,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.14039552683439277,
+              0.02303724044771109,
+              0.039997494352733295,
+              0.09191957230527932,
+              0.019995017944162974,
+              0.312362916477596,
+              0,
+              0,
+              0.04396073208570515,
+              0.3283314995524194,
+              0
+            ],
+            "basalMultiplier": 0.9718195638619364
+          },
+          "ttc": {
+            "seed": 122,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.14039552683439277,
+              0.02303724044771109,
+              0.039997494352733295,
+              0.09191957230527932,
+              0.019995017944162974,
+              0.312362916477596,
+              0,
+              0,
+              0.04396073208570515,
+              0.3283314995524194,
+              0
+            ],
+            "basalMultiplier": 0.9718195638619364
+          },
+          "satiation": {
+            "seed": 122,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0011553589956567493,
+              0.039981514525836225,
+              0.31596526243281886,
+              0.019997084541308417,
+              0.2824458470602135,
+              0,
+              0,
+              0.03419385825178766,
+              0.3062610741923786,
+              0
+            ],
+            "basalMultiplier": 0.9718195638619364
+          }
+        }
+      },
+      {
+        "seed": 123,
+        "fasting": {
+          "intact": {
+            "seed": 123,
+            "lesion": "intact",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.364466666667148,
+            "aliveSeconds": 953.299999999278,
+            "deathTime": 953.299999999278,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 488.85,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.10004155658504969,
+              0.3999584434149503,
+              0
+            ],
+            "basalMultiplier": 0.9057818843983114
+          },
+          "control": {
+            "seed": 123,
+            "lesion": "ketogenesis",
+            "alive": false,
+            "finalPhase": "dead",
+            "hypoglycemicFraction": 0.364466666667148,
+            "aliveSeconds": 953.299999999278,
+            "deathTime": 953.299999999278,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": 258.25,
+            "censored": false,
+            "maxEnergyResidual": 0,
+            "finalPools": [
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.10004155658504969,
+              0.3999584434149503,
+              0
+            ],
+            "basalMultiplier": 0.9057818843983114
+          }
+        },
+        "clamp": {
+          "intact": {
+            "seed": 123,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.0012143523011855291,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3262560755674173,
+              0.02065139734986994,
+              0.03988060771338029,
+              0.1177659859121684,
+              0.019994680636408916,
+              0.2831613427435689,
+              0,
+              0,
+              0.01901136125054459,
+              0.1732785488266416,
+              0
+            ],
+            "basalMultiplier": 0.9057818843983114
+          },
+          "control": {
+            "seed": 123,
+            "lesion": "controller",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 4.2613616339319077e-13,
+            "aliveSeconds": 299.99999999987216,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0.04863189851777789,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.3265070851069012,
+              0.020541924255673163,
+              0.03819633096276904,
+              0.11930872621749254,
+              0.019994680636408916,
+              0.2831613427435689,
+              0,
+              0,
+              0.01901136125054459,
+              0.1732785488266416,
+              0
+            ],
+            "basalMultiplier": 0.9057818843983114
+          }
+        },
+        "satiation": {
+          "intact": {
+            "seed": 123,
+            "lesion": "intact",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13796455260622592,
+              0.02261853764002856,
+              0.0398959188851186,
+              0.10747716071047037,
+              0.019995168976789112,
+              0.3148063592650437,
+              0,
+              0,
+              0.045165305724763447,
+              0.3120769961915603,
+              0
+            ],
+            "basalMultiplier": 0.9057818843983114
+          },
+          "ttc": {
+            "seed": 123,
+            "lesion": "ttc",
+            "alive": true,
+            "finalPhase": "fed",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0.13796455260622592,
+              0.02261853764002856,
+              0.0398959188851186,
+              0.10747716071047037,
+              0.019995168976789112,
+              0.3148063592650437,
+              0,
+              0,
+              0.045165305724763447,
+              0.3120769961915603,
+              0
+            ],
+            "basalMultiplier": 0.9057818843983114
+          },
+          "satiation": {
+            "seed": 123,
+            "lesion": "satiation",
+            "alive": true,
+            "finalPhase": "glycogen",
+            "hypoglycemicFraction": 6.677206935516248e-13,
+            "aliveSeconds": 599.9999999995994,
+            "deathTime": null,
+            "liveHypoglycemicFraction": 0,
+            "meanClampError": 0,
+            "proteinSparedSeconds": null,
+            "censored": true,
+            "maxEnergyResidual": 1.1102230246251565e-16,
+            "finalPools": [
+              0,
+              0.0008546558389537865,
+              0.03998574166550352,
+              0.33465896546347,
+              0.019997282654346804,
+              0.28216751480006336,
+              0,
+              0,
+              0.03440166312998459,
+              0.2879341764476779,
+              0
+            ],
+            "basalMultiplier": 0.9057818843983114
+          }
+        }
+      }
+    ],
+    "diagnosticStatistics": [
+      {
+        "id": "M013",
+        "pairs": 24,
+        "censored": false,
+        "pRaw": 5.960464477539063e-8,
+        "pHolm": 1.7881393432617188e-7,
+        "dominance": 1,
+        "medianLowerBound": {
+          "estimate": 219.42499999999998,
+          "lowerBound": 212.95000000000002,
+          "confidence": 0.95,
+          "guaranteedCoverage": 0.9680426716804504,
+          "orderStatistic": 8,
+          "finiteBound": true,
+          "pairs": 24,
+          "method": "exact-binomial-order-statistic"
+        }
+      },
+      {
+        "id": "M014",
+        "pairs": 24,
+        "censored": false,
+        "pRaw": 5.960464477539063e-8,
+        "pHolm": 1.7881393432617188e-7,
+        "dominance": 1,
+        "medianLowerBound": {
+          "estimate": 0.05697284552151634,
+          "lowerBound": 0.053725553160523076,
+          "confidence": 0.95,
+          "guaranteedCoverage": 0.9680426716804504,
+          "orderStatistic": 8,
+          "finiteBound": true,
+          "pairs": 24,
+          "method": "exact-binomial-order-statistic"
+        }
+      },
+      {
+        "id": "M015",
+        "pairs": 24,
+        "censored": false,
+        "pRaw": 1,
+        "pHolm": 1,
+        "dominance": 0,
+        "medianLowerBound": {
+          "estimate": 0,
+          "lowerBound": 0,
+          "confidence": 0.95,
+          "guaranteedCoverage": 0.9680426716804504,
+          "orderStatistic": 8,
+          "finiteBound": true,
+          "pairs": 24,
+          "method": "exact-binomial-order-statistic"
+        }
+      }
+    ],
+    "targets": {
+      "M013": true,
+      "M014": true,
+      "M015": true
+    },
+    "acceptance": "unqualified-practice-pilot",
+    "limits": [
+      "No locked held-out seed was consumed.",
+      "No power claim is inferred from sample count.",
+      "M015 intake model has no spatial body or foraging yet.",
+      "Fasting protein-spared time means time to 10% structural tissue energy loss; censored times are not imputed.",
+      "Median bounds are for median differences, not mean differences."
+    ]
+  },
+  "durability": "File contents are fsynced before atomic publication. Directory sync is best effort where supported; this is not a trusted external archive."
+}

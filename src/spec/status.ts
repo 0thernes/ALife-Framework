@@ -2,21 +2,21 @@ import catalogue from './catalogue.json' with { type: 'json' };
 
 export type MilestoneStatus = { id: string; title: string; status: 'implemented' | 'partial' | 'planned'; note: string };
 const notes: Record<string, string> = {
-  M001: 'Fixed contiguous SoA arena; allocation-free source discipline. Engine allocation profiling and WASM qualification pending.',
-  M002: 'Philox4x32-10 known-answer and address-isolation tests; cross-engine certification pending.',
-  M003: 'Practice/tuning partitions, source fingerprints and AST checks. Held-out promotion and burn-on-fail registry not enabled.',
-  M004: 'Compensated 11-pool energy transfers, irreversible sinks and gross/subtle leak tests. Chemical mass stoichiometry pending.',
-  M005: 'Integer 5-gear clock with held inputs. Full coupled-system step-halving and 5x measured speed target pending.',
+  M001: 'Fixed arenas and compiled WASM numerical kernel; allocation profiles distinguish JS allocations from zero sampled WASM-compute runtime bytes. Complete capacity/structural qualification remains open.',
+  M002: 'Philox known answers, domain isolation, independent Rust/JS comparisons and browser continuation tested. Full platform qualification remains open.',
+  M003: 'Standalone Git, seed partitions, AST policy and durable burn-on-fail registry with crash/reuse tests. Protected promotion runner integration remains open.',
+  M004: 'Compensated 11-pool energy and explicit conserved-moiety reaction ledger; leak and second-law guards tested. Whole organism elemental mass accounting remains open.',
+  M005: 'Bounded10ms integration repairs observed false survival and yields measured19.6x median speed gain. Full-state chemical and near-death convergence still fails; experimental solver work remains separate.',
   M006: 'Versioned binary snapshots and replay with sparse XOR fallback. Cross-OS deterministic-math certification pending.',
-  M007: 'Guarded optional 0–10-qubit state allocation. Quantum organ and matched classical control experiment pending.',
+  M007: 'Guarded0–10-qubit register, gate/measurement operations and dephased classical control tested. Energetic organ coupling, canonical snapshot integration and qualified control experiment remain open.',
   M008: 'Unit-tagged ports and finite-state guards; full multi-organ integration and edit permissions pending.',
-  M009: 'Paired perturbation checks for the prototype. Whole-organism causal scope and registered ecological regimes pending.',
+  M009: 'Captured-source8-part causal sweep catches a disconnected mutant;7 mechanisms affect downstream pools, TTC has no witness in6 tested trials. All-parts gate and future-organ scope remain open.',
   M010: 'Source scanner and negative-control tests. Host isolation and originality review cannot be established by a scanner.',
-  M011: 'Energy-funded coupled A/T/V chemistry prototype. Polymer stoichiometry, division and preregistered three-cycle assay pending.',
+  M011: '20-species/32-reaction coupled chemistry and actual conservative two-arena fission. 24 practice pairs show three-cycle dependence; protected assays and interactive colony integration remain open.',
   M012: 'Bounded implicit Michaelis uptake with ATP inhibition and shock checks; physiological calibration pending.',
-  M013: 'Three-phase reserve use and ketone-sparing prototype. Required 1.6x controlled effect not qualified.',
-  M014: 'Nonnegative antithetic rails controlling blood reserve flux. Specified steady-state load assay not qualified.',
-  M015: 'TTC, stretch, CCK and leptin drive resource intake. Embodied foraging and paired hypoglycemia assay pending.',
+  M013: 'Three-phase reserve use with practice paired protein-sparing measurements. Protected power-sized acceptance remains open.',
+  M014: 'Nonnegative antithetic rails with a +25% basal-load practice comparison against P-only control. Protected acceptance and seasonal rheostasis remain open.',
+  M015: 'TTC and three satiety signals affect intake; nutrient-rich practice assay gives no TTC causal lift. Active scarcity and embodied-foraging evidence remain open.',
 };
 
 export const milestones: MilestoneStatus[] = catalogue.milestones.map(m => ({

@@ -1,0 +1,18 @@
+[package]
+name = "alife-wasm-core"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Allocation-free stateless numerical helpers for ALife Genesis Lab"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dependencies]

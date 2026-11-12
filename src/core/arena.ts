@@ -1,4 +1,8 @@
+import { createFixedWasmMemory } from './wasm-memory.ts';
+import type { FixedWasmMemory } from './wasm-memory.ts';
+
 /** One fixed, aligned structure-of-arrays allocation. Allocation occurs only at setup/load. */
+export type MemoryBackend = 'js' | 'wasm';
 export interface ArenaCounts { units: number; synapses: number; vertices: number }
 export interface Arena {
   buffer: ArrayBuffer;
@@ -16,6 +20,10 @@ export interface Arena {
   lesionMask: Uint8Array;
   counts: Readonly<ArenaCounts>;
   byteLength: number;
+  readonly allocatedByteLength: number;
+  readonly byteOffset: number;
+  readonly memoryBackend: MemoryBackend;
+  readonly wasmMemory?: FixedWasmMemory;
 }
 
 export const DEFAULT_COUNTS: Readonly<ArenaCounts> = Object.freeze({ units: 256, synapses: 1024, vertices: 24 });
@@ -33,11 +41,31 @@ export function arenaByteLength(counts: ArenaCounts): number {
   return bytes;
 }
 
-export function createArena(options: Partial<ArenaCounts> = {}): Arena {
+export function createArena(options: Partial<ArenaCounts> = {}, memoryBackend: MemoryBackend = 'js'): Arena {
+  if (memoryBackend !== 'js' && memoryBackend !== 'wasm') throw new RangeError('Unknown arena memory backend');
   const counts = Object.freeze({ ...DEFAULT_COUNTS, ...options });
   const byteLength = arenaByteLength(counts);
-  const buffer = new ArrayBuffer(byteLength);
-  let offset = 0;
+  const wasmMemory = memoryBackend === 'wasm' ? createFixedWasmMemory(byteLength) : undefined;
+  const buffer = wasmMemory?.buffer ?? new ArrayBuffer(byteLength);
+  const arena = bindArena(buffer, counts, { memoryBackend, wasmMemory });
+  arena.structuralMask.fill(1);
+  arena.lesionMask.fill(1);
+  return arena;
+}
+
+/** Overlay compiler-owned fixed memory without touching authoritative state. Setup/load only. */
+export function bindArena(buffer: ArrayBuffer, counts: ArenaCounts, options: {
+  byteOffset?: number; memoryBackend?: MemoryBackend; wasmMemory?: FixedWasmMemory;
+} = {}): Arena {
+  const byteLength = arenaByteLength(counts);
+  const byteOffset = options.byteOffset ?? 0;
+  const memoryBackend = options.memoryBackend ?? 'js';
+  if (!Number.isSafeInteger(byteOffset) || byteOffset < 0 || byteOffset % 8 !== 0 || byteOffset + byteLength > buffer.byteLength) {
+    throw new RangeError('Invalid arena base offset or buffer capacity');
+  }
+  if (memoryBackend !== 'js' && memoryBackend !== 'wasm') throw new RangeError('Unknown arena memory backend');
+  if (options.wasmMemory && options.wasmMemory.buffer !== buffer) throw new Error('Arena backing wrapper does not match buffer');
+  let offset = byteOffset;
   function f64(length: number): Float64Array {
     const view = new Float64Array(buffer, offset, length);
     offset += length * 8;
@@ -58,10 +86,9 @@ export function createArena(options: Partial<ArenaCounts> = {}): Arena {
   const structuralMask = new Uint8Array(buffer, offset, counts.synapses);
   offset += counts.synapses;
   const lesionMask = new Uint8Array(buffer, offset, counts.synapses);
-  structuralMask.fill(1);
-  lesionMask.fill(1);
   return { buffer, pools, compensation, bio, ledgerState, world, voltages, weights, pre, post, vertices,
-    structuralMask, lesionMask, counts, byteLength };
+    structuralMask, lesionMask, counts: Object.freeze({ ...counts }), byteLength, byteOffset,
+    allocatedByteLength: buffer.byteLength, memoryBackend, wasmMemory: options.wasmMemory };
 }
 
 /** Setup/serialization helper; do not call inside a simulation tick. */

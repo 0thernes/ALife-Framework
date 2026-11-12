@@ -1,0 +1,63 @@
+{
+  "schema": "alife-development-checkpoint/v1",
+  "createdAt": "2026-11-12T03:47:56.736Z",
+  "validation": {
+    "nodeTestsPassed": 168,
+    "nodeTestsSkipped": 1,
+    "browserTestsPassed": 5,
+    "typecheck": true,
+    "sourcePolicy": true,
+    "productionBuild": true,
+    "sourceOriginalHashes": "17/17 unchanged",
+    "scope": "2340 JSON records,27864 leaves,3 supplemental diagram records; semantic package coverage incomplete"
+  },
+  "receipts": [
+    {
+      "file": "foundation-run.json",
+      "sha256": "710e1db23672e7cad514ff0e5d25a0ab6dde66eda30ea8a7a8755fe7fabf867c",
+      "bytes": 17036
+    },
+    {
+      "file": "fission-pilot.json",
+      "sha256": "bb1f3ad8e1c2c0d6026234cac7c58d7d622fe470926d618796159790e41c7052",
+      "bytes": 102515
+    },
+    {
+      "file": "causal-sweep.json",
+      "sha256": "5f8e0c0bada42b6cfd3e42d304311ca3505dabbd6fe25cf4d89490d016652c43",
+      "bytes": 38830
+    },
+    {
+      "file": "physiology-pilot.json",
+      "sha256": "5f44505aee2691e81a857eee326675cad843b67dfc604c8680c3d7322adb14c2",
+      "bytes": 173759
+    },
+    {
+      "file": "format-audit.json",
+      "sha256": "9c86c781bb94efb35060f3899b9c64c610b36c29f5c4319e16d49d83214fbaad",
+      "bytes": 93671
+    },
+    {
+      "file": "browser-results.json",
+      "sha256": "29a62d0e75c3602f38849c05298d1301056a8bb5895c5b35a8287be0cdd1f88a",
+      "bytes": 8306
+    }
+  ],
+  "multirate": {
+    "medianSpeedRatio": 19.574219273147886,
+    "maxHalvingError": 98.51851048404065,
+    "maxSingleError": 194.97169871592976,
+    "regimesMatch": true,
+    "componentBudgetsMet": false,
+    "strictRelativeDiagnosticMet": false,
+    "proposedNumericalAndSpeedBudgetsMet": false,
+    "localTargetMet": false,
+    "milestoneQualified": false
+  },
+  "formalQualification": false,
+  "notes": [
+    "Original full receipts and immutable histories remain under artifacts. The large numerical receipt is indexed by digest here.",
+    "Receipts apply to their own captured sources; engineering tests do not qualify825 source checks.",
+    "Active full-framework goal remains incomplete."
+  ]
+}

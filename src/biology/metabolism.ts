@@ -1,4 +1,5 @@
 import { EnergyLedger, POOL } from './ledger.ts';
+import { Chemistry } from './chemistry.ts';
 
 /** All mutable physiology lives in the caller's serializable 64-slot arena. */
 export const BIO = Object.freeze({
@@ -34,17 +35,18 @@ export function michaelisRemaining(old: number, dt: number, vmax: number, km: nu
 export class Metabolism {
   readonly ledger: EnergyLedger;
   readonly bio: Float64Array;
+  readonly chemistry: Chemistry;
 
   constructor(ledger: EnergyLedger, bio: Float64Array) {
     if (bio.length !== 64) throw new RangeError('Metabolism requires 64 arena slots');
     this.ledger = ledger;
     this.bio = bio;
+    this.chemistry = new Chemistry(ledger, bio);
   }
 
   initialize(): void {
     this.bio.fill(0);
-    this.bio[BIO.A] = this.bio[BIO.T] = this.bio[BIO.V] = 0.01;
-    if (this.ledger.value(POOL.TISSUE) < 0.03) throw new RangeError('Initial tissue must fund all three chemical inventories');
+    this.chemistry.initialize();
     this.bio[BIO.Z1] = this.bio[BIO.Z2] = 0.1;
     this.bio[BIO.ALIVE] = 1;
     this.bio[BIO.TTC] = 1e6;
@@ -98,6 +100,7 @@ export class Metabolism {
         throw new Error('Dead physiology retains active inventories or fluxes');
       }
     }
+    this.chemistry.assertValid();
   }
 
   setLesion(name: LesionName, enabled: boolean): void {
@@ -109,14 +112,6 @@ export class Metabolism {
 
   private lesioned(bit: number): boolean { return (this.bio[BIO.LESION_BITS] & (2 ** bit)) !== 0; }
 
-  /** Coupled reduced chemistry, not a validated full Ganti reaction network. */
-  private chemicalCycle(index: number, synthesis: number, dt: number): void {
-    const old = this.bio[index];
-    const degraded = old - old / (1 + 0.0006 * dt);
-    this.bio[index] -= this.ledger.transfer(POOL.TISSUE, POOL.DETRITUS, degraded);
-    this.bio[index] += this.ledger.transfer(POOL.ATP, POOL.TISSUE, Math.max(0, synthesis) * dt);
-  }
-
   private die(): void {
     this.bio[BIO.ALIVE] = 0;
     this.bio[BIO.INTAKE_RATE] = 0;
@@ -124,6 +119,7 @@ export class Metabolism {
     this.bio[BIO.FORAGING] = 0;
     this.bio[BIO.BASAL_RATE] = 0;
     this.bio[BIO.PROTEOLYSIS_RATE] = 0;
+    this.chemistry.deactivate();
     for (let pool = POOL.GUT; pool <= POOL.ELASTIC; pool++) {
       this.ledger.transfer(pool, POOL.DETRITUS, this.ledger.value(pool));
     }
@@ -198,18 +194,13 @@ export class Metabolism {
     ledger.transfer(POOL.BLOOD, POOL.HEAT, fuel * 0.35);
     b[BIO.BASAL_RATE] = ledger.transfer(POOL.ATP, POOL.HEAT, 0.0003 * b[BIO.BASAL_MULTIPLIER] * dt) / dt;
 
-    // A/T/V are real energetic subinventories of TISSUE, not extra energy pools.
-    const a = b[BIO.A] / (b[BIO.A] + 0.005);
-    const t = b[BIO.T] / (b[BIO.T] + 0.005);
-    const v = b[BIO.V] / (b[BIO.V] + 0.005);
-    this.chemicalCycle(BIO.A, this.lesioned(1) ? 0 : 0.000025 * a * t * v, dt);
-    this.chemicalCycle(BIO.T, this.lesioned(2) ? 0 : 0.000017 * a * v, dt);
-    this.chemicalCycle(BIO.V, this.lesioned(3) ? 0 : 0.000017 * a * t, dt);
+    // Explicit conserved-moiety network; uptake contacts enable finite precursor transport.
+    this.chemistry.step(dt, intake > 0);
 
     const hypoglycemic = ledger.value(POOL.BLOOD) < 0.008;
     if (hypoglycemic) b[BIO.HYPOGLYCEMIA_TIME] += dt;
     if (ledger.value(POOL.ATP) < 1e-6 || ledger.value(POOL.BLOOD) < 0.00005 ||
-        Math.min(b[BIO.A], b[BIO.T], b[BIO.V]) < 0.001 || ledger.value(POOL.TISSUE) < 0.031) {
+        !this.chemistry.viable || ledger.value(POOL.TISSUE) < 0.031) {
       b[BIO.DAMAGE] += dt;
     } else b[BIO.DAMAGE] = Math.max(0, b[BIO.DAMAGE] - dt * 0.1);
     if (b[BIO.DAMAGE] >= 15) this.die();

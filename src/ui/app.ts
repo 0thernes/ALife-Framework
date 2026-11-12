@@ -1,5 +1,8 @@
 import './styles.css';
 import type { Telemetry, WorkerOutput as WorkerEvent } from '../protocol.ts';
+import { decodeTelemetry } from '../core/telemetry-codec.ts';
+import type { TelemetrySchema } from '../core/telemetry-codec.ts';
+import { SharedTelemetryReader } from '../core/telemetry-transport.ts';
 
 type Milestone = { id: string; title: string; status: 'implemented' | 'partial' | 'planned'; note: string };
 type Sample = { t: number; blood: number; stores: number; atp: number };
@@ -69,6 +72,11 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getEl
 const setText = (id: string, value: string) => { $(id).textContent = value; };
 const worker = new Worker(new URL('../worker.ts', import.meta.url), { type: 'module' });
 let current: Telemetry | undefined;
+let telemetrySchema: TelemetrySchema | undefined;
+let telemetryReader: SharedTelemetryReader | undefined;
+let telemetryPayload: Float64Array | undefined;
+let renderedSequence = 0;
+let lastSharedPoll = 0;
 let milestones: Milestone[] = [];
 const samples: Sample[] = [];
 const events: { time: string; message: string }[] = [];
@@ -274,8 +282,35 @@ function drawChart() {
 
 worker.addEventListener('message', (event: MessageEvent<WorkerEvent>) => {
   const message = event.data;
-  if (message.type === 'telemetry') receiveTelemetry(message.data);
+  if (message.type === 'telemetry-init') {
+    telemetrySchema = message.schema;
+    telemetryPayload = new Float64Array(message.schema.length);
+    if (message.sharedBuffer) telemetryReader = new SharedTelemetryReader(message.sharedBuffer, message.schema.length);
+    addEvent(message.sharedBuffer ? 'Shared telemetry connected; each read is limited to three attempts.' : 'Two-buffer telemetry connected; slow observations can be skipped.');
+  }
+  else if (message.type === 'telemetry-frame') {
+    const frame = message.frame;
+    try {
+      if (!telemetrySchema) throw new Error('Telemetry arrived before its schema');
+      receiveTelemetry(decodeTelemetry(new Float64Array(frame.buffer), telemetrySchema));
+      showTransportGaps(frame.gapCount, 0);
+    } catch (e) { error(e instanceof Error ? e.message : String(e)); }
+    finally { worker.postMessage({ type: 'telemetry-return', slot: frame.slot, sequence: frame.sequence, buffer: frame.buffer }, [frame.buffer]); }
+  }
   else if (message.type === 'milestones') { milestones = message.data; renderMilestones(); }
+  else if (message.type === 'backend-status') addEvent(`JavaScript reference fallback: ${message.reason}`);
+  else if (message.type === 'capabilities') {
+    let value = document.getElementById('capability-summary');
+    if (!value) {
+      const row = document.createElement('div');
+      const label = document.createElement('dt'); label.textContent = 'Backend probes';
+      value = document.createElement('dd'); value.id = 'capability-summary';
+      row.append(label, value); document.querySelector('.run-metadata')?.append(row);
+    }
+    const c = message.data;
+    value.textContent = `WASM ${c.webAssembly ? 'available' : 'unavailable'} · isolation ${c.crossOriginIsolated ? 'on' : 'off'} · WebGPU ${c.webGpu} · shader-f16 ${c.shaderF16 ? 'available' : 'unavailable'} · transport: ${c.selectedTransport}`;
+    addEvent('Backend capability probes completed. GPU features do not change the canonical CPU simulation.');
+  }
   else if (message.type === 'error') error(message.message);
   else if (message.type === 'snapshot') {
     const copy = new Uint8Array(message.bytes.length); copy.set(message.bytes);
@@ -286,6 +321,30 @@ worker.addEventListener('message', (event: MessageEvent<WorkerEvent>) => {
     addEvent(`Saved ${message.bytes.byteLength.toLocaleString()}-byte checkpoint at tick ${message.tick}.`);
   }
 });
+function showTransportGaps(gaps: number, retries: number): void {
+  let value = document.getElementById('telemetry-gaps');
+  if (!value) {
+    const row = document.createElement('div'), label = document.createElement('dt');
+    label.textContent = 'Observer gaps'; value = document.createElement('dd'); value.id = 'telemetry-gaps';
+    row.append(label, value); document.querySelector('.run-metadata')?.append(row);
+  }
+  value.textContent = `${gaps} skipped frames · ${retries} bounded read misses`;
+}
+function pollSharedTelemetry(now: number): void {
+  // No per-frame messages are queued for SAB. A hidden/slow UI leaves the worker free to run.
+  if (telemetryReader && telemetryPayload && telemetrySchema && now - lastSharedPoll >= 50) {
+    lastSharedPoll = now;
+    try {
+      if (telemetryReader.readInto(telemetryPayload) && renderedSequence !== telemetryReader.lastSequence) {
+        renderedSequence = telemetryReader.lastSequence;
+        receiveTelemetry(decodeTelemetry(telemetryPayload, telemetrySchema));
+      }
+      showTransportGaps(telemetryReader.gapCount, telemetryReader.retryMisses);
+    } catch (e) { error(e instanceof Error ? e.message : String(e)); }
+  }
+  requestAnimationFrame(pollSharedTelemetry);
+}
+requestAnimationFrame(pollSharedTelemetry);
 worker.addEventListener('error', event => { error(`Simulation worker failed: ${event.message}`); setText('run-status', 'Worker error'); });
 new ResizeObserver(() => { if (selectedView === 'overview') drawChart(); }).observe(chart.parentElement!);
 window.addEventListener('beforeunload', () => worker.terminate());

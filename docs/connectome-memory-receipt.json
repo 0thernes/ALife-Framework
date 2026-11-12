@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-12T03:41:00.168Z",
+  "node": "v25.8.2",
+  "platform": "win32",
+  "arch": "x64",
+  "fixture": {
+    "units": 8192,
+    "storedEdges": 500000,
+    "blocks": 15625,
+    "density": 0.007450580596923828,
+    "topology": "source-row CSR of 32 contiguous targets, no disabled padding; same endpoints and delays in all five formats"
+  },
+  "scope": "Actual unique retained ArrayBuffer.byteLength sums, not estimates from process heap or theoretical ratios",
+  "excluded": [
+    "JavaScript object/view headers and module code",
+    "caller-owned input arrays",
+    "temporary construction workspace and peak RSS",
+    "GPU allocation",
+    "event queues",
+    "eligibility ring",
+    "structural overlay",
+    "organ state"
+  ],
+  "sharedCodecScratchBytes": 8,
+  "declaredUnimplementedBudgets": {
+    "eligibilityRingMaxBytes": 200000,
+    "structuralOverlayMaxBytes": 16000000
+  },
+  "sourceHashes": {
+    "src/connectome/common.ts": "40e118eb0f9b66fdcf2562d98b1836f78750d09613c7506030aeb32851c6d275",
+    "src/connectome/float16.ts": "fd1d176cf966189b54fe1f73c3f6f2e4f588aa8da80137cae566aecc0df31a7b",
+    "src/connectome/csr.ts": "b9be1334f1d321d671bc3b6633d88b7df511133225320842f90ea8bfe125c9a1",
+    "src/connectome/packed.ts": "99842e5e0f61f9fa62d1e95270f997b06980d7084fcc91e50006f9a492a7a6e1",
+    "src/connectome/block-graph.ts": "4b2e48a586e58cedc69eddcf8ea6a378fce79369c34be2b4c99b8ec58ecc3882",
+    "src/connectome/norm-guard.ts": "32aa078e085ab1543a76c34524d36faf3ed9477e48259fd6fbe00bf8cb07ced2",
+    "tests/connectome-memory-receipt.ts": "e449e1d05b6a3e657d66281cfab5404797abb5357ee67fb00db10f9bddfbae4e"
+  },
+  "sourcesStable": true,
+  "measurements": [
+    {
+      "sourceBudgetId": "MEM-3",
+      "receipt": {
+        "format": "fp32-csr",
+        "storedEdges": 500000,
+        "allocatedBytes": 4657804,
+        "bytesPerStoredEdge": 9.315608,
+        "components": {
+          "metadata": 32,
+          "rowPointers": 32772,
+          "targets": 2000000,
+          "weights": 2000000,
+          "delays": 500000,
+          "structuralMasks": 62500,
+          "lesionMasks": 62500
+        },
+        "scope": "retained-array-buffers-only"
+      },
+      "actualUniqueBufferBytes": 4657804,
+      "bufferByteLengths": [
+        4657804
+      ],
+      "sourcePayloadBytes": 4625000,
+      "maxAbsoluteWeightError": 2.956765843276088e-8,
+      "allTargetsDelaysAndMasksMatch": true,
+      "normWorkspace": {
+        "format": "norm-workspace",
+        "storedEdges": 0,
+        "allocatedBytes": 393224,
+        "bytesPerStoredEdge": null,
+        "components": {
+          "compensatedAbsSums": 131072,
+          "compensation": 131072,
+          "directedUpperSums": 131072,
+          "roundingScratch": 8
+        },
+        "scope": "retained-array-buffers-only"
+      },
+      "graphPlusNormWorkspaceBytes": 5051028,
+      "conservativeNormBound": 42.27799489132314
+    },
+    {
+      "sourceBudgetId": "MEM-4",
+      "receipt": {
+        "format": "fp16-tiled-csr",
+        "storedEdges": 500000,
+        "allocatedBytes": 2723348,
+        "bytesPerStoredEdge": 5.446696,
+        "components": {
+          "metadata": 32,
+          "rowTilePointers": 32772,
+          "segmentEdges": 32772,
+          "segmentTiles": 32768,
+          "tileBases": 4,
+          "targets": 1000000,
+          "weights": 1000000,
+          "delays": 500000,
+          "structuralMasks": 62500,
+          "lesionMasks": 62500
+        },
+        "scope": "retained-array-buffers-only"
+      },
+      "actualUniqueBufferBytes": 2723348,
+      "bufferByteLengths": [
+        2723348
+      ],
+      "sourcePayloadBytes": 2625000,
+      "maxAbsoluteWeightError": 0.00024221825787396067,
+      "allTargetsDelaysAndMasksMatch": true,
+      "normWorkspace": {
+        "format": "norm-workspace",
+        "storedEdges": 0,
+        "allocatedBytes": 393224,
+        "bytesPerStoredEdge": null,
+        "components": {
+          "compensatedAbsSums": 131072,
+          "compensation": 131072,
+          "directedUpperSums": 131072,
+          "roundingScratch": 8
+        },
+        "scope": "retained-array-buffers-only"
+      },
+      "graphPlusNormWorkspaceBytes": 3116572,
+      "conservativeNormBound": 42.2772849198057
+    },
+    {
+      "sourceBudgetId": "MEM-5",
+      "receipt": {
+        "format": "int8-block-graph",
+        "storedEdges": 500000,
+        "allocatedBytes": 752578,
+        "bytesPerStoredEdge": 1.505156,
+        "components": {
+          "metadata": 32,
+          "quantizedWeights": 500000,
+          "fp16Scales": 31250,
+          "tileIds": 31250,
+          "structuralMasks": 62500,
+          "lesionMasks": 62500,
+          "sharedDelays": 31250,
+          "sourceBlockPointers": 32772,
+          "targetBaseTable": 1024
+        },
+        "scope": "retained-array-buffers-only"
+      },
+      "actualUniqueBufferBytes": 752578,
+      "bufferByteLengths": [
+        718750,
+        32,
+        33796
+      ],
+      "sourcePayloadBytes": 718750,
+      "maxAbsoluteWeightError": 0.0038605937807578705,
+      "allTargetsDelaysAndMasksMatch": true,
+      "normWorkspace": {
+        "format": "norm-workspace",
+        "storedEdges": 0,
+        "allocatedBytes": 393224,
+        "bytesPerStoredEdge": null,
+        "components": {
+          "compensatedAbsSums": 131072,
+          "compensation": 131072,
+          "directedUpperSums": 131072,
+          "roundingScratch": 8
+        },
+        "scope": "retained-array-buffers-only"
+      },
+      "graphPlusNormWorkspaceBytes": 1145802,
+      "conservativeNormBound": 42.321333425855784
+    },
+    {
+      "sourceBudgetId": "MEM-6",
+      "receipt": {
+        "format": "int4-block-graph",
+        "storedEdges": 500000,
+        "allocatedBytes": 502578,
+        "bytesPerStoredEdge": 1.005156,
+        "components": {
+          "metadata": 32,
+          "quantizedWeights": 250000,
+          "fp16Scales": 31250,
+          "tileIds": 31250,
+          "structuralMasks": 62500,
+          "lesionMasks": 62500,
+          "sharedDelays": 31250,
+          "sourceBlockPointers": 32772,
+          "targetBaseTable": 1024
+        },
+        "scope": "retained-array-buffers-only"
+      },
+      "actualUniqueBufferBytes": 502578,
+      "bufferByteLengths": [
+        437500,
+        32,
+        33796,
+        31250
+      ],
+      "sourcePayloadBytes": 437500,
+      "maxAbsoluteWeightError": 0.07146784264271655,
+      "allTargetsDelaysAndMasksMatch": true,
+      "normWorkspace": {
+        "format": "norm-workspace",
+        "storedEdges": 0,
+        "allocatedBytes": 393224,
+        "bytesPerStoredEdge": null,
+        "components": {
+          "compensatedAbsSums": 131072,
+          "compensation": 131072,
+          "directedUpperSums": 131072,
+          "roundingScratch": 8
+        },
+        "scope": "retained-array-buffers-only"
+      },
+      "graphPlusNormWorkspaceBytes": 895802,
+      "conservativeNormBound": 42.89749130548248
+    },
+    {
+      "sourceBudgetId": "MEM-7",
+      "receipt": {
+        "format": "ternary-block-graph",
+        "storedEdges": 500000,
+        "allocatedBytes": 361953,
+        "bytesPerStoredEdge": 0.723906,
+        "components": {
+          "metadata": 32,
+          "quantizedWeights": 109375,
+          "fp16Scales": 31250,
+          "tileIds": 31250,
+          "structuralMasks": 62500,
+          "lesionMasks": 62500,
+          "sharedDelays": 31250,
+          "sourceBlockPointers": 32772,
+          "targetBaseTable": 1024
+        },
+        "scope": "retained-array-buffers-only"
+      },
+      "actualUniqueBufferBytes": 361953,
+      "bufferByteLengths": [
+        296875,
+        32,
+        33796,
+        31250
+      ],
+      "sourcePayloadBytes": 296875,
+      "maxAbsoluteWeightError": 0.24455201156496065,
+      "allTargetsDelaysAndMasksMatch": true,
+      "normWorkspace": {
+        "format": "norm-workspace",
+        "storedEdges": 0,
+        "allocatedBytes": 393224,
+        "bytesPerStoredEdge": null,
+        "components": {
+          "compensatedAbsSums": 131072,
+          "compensation": 131072,
+          "directedUpperSums": 131072,
+          "roundingScratch": 8
+        },
+        "scope": "retained-array-buffers-only"
+      },
+      "graphPlusNormWorkspaceBytes": 755177,
+      "conservativeNormBound": 49.065167124957405
+    }
+  ]
+}

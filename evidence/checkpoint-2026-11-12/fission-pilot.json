@@ -1,0 +1,2715 @@
+{
+  "schema": "alife-evidence-run/v1",
+  "generatedAt": "2026-11-12T03:35:11.553Z",
+  "outcome": "measured",
+  "before": {
+    "sources": [
+      {
+        "path": "kernels/wasm-core/.cargo/config.toml",
+        "sha256": "50b6c64a0b6f7bbe9746b6fe702ac2ce46638f89bb5b5f3746dd9972ef599598"
+      },
+      {
+        "path": "kernels/wasm-core/.gitignore",
+        "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.lock",
+        "sha256": "173a7885d681b4965ea034b7726f72984656e39bd2d3b3d5f0d424aa9db0b11a"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.toml",
+        "sha256": "7631a3b01fcfe15f0e9570b5bde596fa848be8d324311a6aba1da9a3740e4b17"
+      },
+      {
+        "path": "kernels/wasm-core/rust-toolchain.toml",
+        "sha256": "850402ae19ed6e0b0dda29d0ef0ee7803c492203d4aa60cd567e5283f070a140"
+      },
+      {
+        "path": "kernels/wasm-core/src/lib.rs",
+        "sha256": "1ef70bc1b113a83c091c0a0f9b82d892b6585f9c910d7579c5f8d808614ede18"
+      },
+      {
+        "path": "kernels/wasm-core/src/state.rs",
+        "sha256": "da7c1470528aa54a8e64cab55c9319f18d093d924e58ac5843e207d86c3a8ef5"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "d3b80286536e7c2ea0352ff405bcc904901ceecc97e08d402e1cb0048405f054"
+      },
+      {
+        "path": "package.json",
+        "sha256": "8154fd1cc8e61a087ff3320e1b46ccdfa06851f33326fe6326914d8ea258a764"
+      },
+      {
+        "path": "public/wasm/alife-core.build.json",
+        "sha256": "95674915d2138a0c50f9a34f88c9d4323aca2cb19eb94e3b05e273e2a4246516"
+      },
+      {
+        "path": "public/wasm/alife-core.wasm",
+        "sha256": "18b776a2d4c4dfeab363ec00e50dff47c4699fb6721774d83f6aa32d52a06f4d"
+      },
+      {
+        "path": "scripts/audit-formats.py",
+        "sha256": "1ef8888b60d5afa75aad858b9ad9f3c01398370da9b55f57cd5421b5d8c74f56"
+      },
+      {
+        "path": "scripts/audit-scope.ts",
+        "sha256": "fa30d2ea0a0e3119a3d01b034689bb39fb3f7d4b9bab93a4bbee2d4fcb09e68c"
+      },
+      {
+        "path": "scripts/benchmark-multirate.ts",
+        "sha256": "854e45e7cb65022c088a147092f2c7df148f4527b067ad01d145c6b299f303b8"
+      },
+      {
+        "path": "scripts/build-wasm.ts",
+        "sha256": "80ec55d0aec3693be836d09495f44744879cb1a976644441c5b65a8ddb83980c"
+      },
+      {
+        "path": "scripts/causal-sweep.ts",
+        "sha256": "07bf09f5c35a5809c7f32b92b4cdc8c18b76402c8b440f00fd7dfbb19a678252"
+      },
+      {
+        "path": "scripts/diagnose-integration.ts",
+        "sha256": "d683b88540a1d6cc1a1d9bae1244b3c6c2f2895ddf36344cc314efdbcb96701a"
+      },
+      {
+        "path": "scripts/evidence-run.ts",
+        "sha256": "f031e3853a4cd9bfc9824efdc2c42b01a5a0dd19b984f936ef49ab6c7f28ed48"
+      },
+      {
+        "path": "scripts/evidence-store.ts",
+        "sha256": "f6c980a77d00caf2297dfd0a98b85eb16f13ffd546ad381a192e03f26812ad7b"
+      },
+      {
+        "path": "scripts/experiment-integration.ts",
+        "sha256": "1dbac7567d1e9fd77a1dd1c36773133b4b18e810a56c125d3ea9b57dbeff0b60"
+      },
+      {
+        "path": "scripts/experiments/midpoint-chemistry.ts",
+        "sha256": "d23878e70a1e8f51a26f25354929a1fd20e6ae7d224a387fd16e1d8df40468f8"
+      },
+      {
+        "path": "scripts/frozen-experiment.ts",
+        "sha256": "04e8c2bc208be8a46c1e2d3ee6c2f2e21b739e8a0eced89eac90229b39181558"
+      },
+      {
+        "path": "scripts/headless.ts",
+        "sha256": "fbfea1f551a2afd562e42237e8681821defcbf02ea156907b9756b8b1d28416c"
+      },
+      {
+        "path": "scripts/import-spec.ts",
+        "sha256": "df1b07f492dfd665b2ae8207743f5e0c958c2796dfeed0b84c9de8e40d36e84a"
+      },
+      {
+        "path": "scripts/pilot-fission.ts",
+        "sha256": "a58a4e7e38ca80ff808c3319d2ffc78c3836368c86b1487a0dff303e25f22ada"
+      },
+      {
+        "path": "scripts/pilot-physiology.ts",
+        "sha256": "7b8aaf38fa181496517b468781ed99a531d779dc08a1dce7a0ba0910f947aa17"
+      },
+      {
+        "path": "scripts/profile-allocations.ts",
+        "sha256": "af3386d675204fecdf2d84d64acd0cb871698aa0e7cabc6650540459ddb2ede5"
+      },
+      {
+        "path": "scripts/profile-browser-allocations.ts",
+        "sha256": "adea2163f5a35527fcf9372095bc467b8691b7060b30c0acad31d195616905cb"
+      },
+      {
+        "path": "scripts/run-frozen.ts",
+        "sha256": "6f723630887e1137fc144266cea576d2f0f01dab80dc9642ad54771e80e2e857"
+      },
+      {
+        "path": "scripts/scan.ts",
+        "sha256": "a205765902d3032673fea1e246bb809c2087498ac41e81f136dcb91fcf230ec7"
+      },
+      {
+        "path": "scripts/source-policy.ts",
+        "sha256": "c2318133c16a179808f00b8e2f174fb8f459db336b4c277e74cdc6dc69e278fc"
+      },
+      {
+        "path": "src/assays/causal-sweep.ts",
+        "sha256": "424467f89248ad5023d3263dd145872e44e0f3949adfc8eb38d028946225f121"
+      },
+      {
+        "path": "src/assays/convergence.ts",
+        "sha256": "e998703a971b656c4fbb0a838857714f75463d28111560436bbcdbd22609a2d1"
+      },
+      {
+        "path": "src/assays/integration-contract.ts",
+        "sha256": "70bcbfc02f31349e18bb6d1446e2f567006cc15d7a492fbb490586f630082738"
+      },
+      {
+        "path": "src/assays/multirate.ts",
+        "sha256": "1d8b72b9bfc9cfeb43f734746347b42867dc65513c850fa913c1bd28588a74da"
+      },
+      {
+        "path": "src/assays/physiology.ts",
+        "sha256": "1017fe19203f5086cce881f1694cd927b52d2140284a6693e1daf534ade55c87"
+      },
+      {
+        "path": "src/assays/seed-registry.ts",
+        "sha256": "981a8c1b8f57e2fd83de9f6e1803919ab703a0b39a9b05abc4e81d82d7e12a80"
+      },
+      {
+        "path": "src/assays/statistics.ts",
+        "sha256": "1affc14b3a9c81e003f3a32a5ce050b98b8de4310e74c9939915ff1fab3744f8"
+      },
+      {
+        "path": "src/biology/adapter.ts",
+        "sha256": "79ec138b5715842c4be2a2e51e9786182634ac9799a67d6af60ea494817e6d57"
+      },
+      {
+        "path": "src/biology/chemistry.ts",
+        "sha256": "8eda0b149d99054be279ab22dbe5f04f451c0d4e64791d9b59e41db65aadbb50"
+      },
+      {
+        "path": "src/biology/fission.ts",
+        "sha256": "f188f33885783e856978d0a52efa723c48c93c6c070a2b3a71b69bce3fb46386"
+      },
+      {
+        "path": "src/biology/integrator.ts",
+        "sha256": "ed2ed461a9cdc9360dd4572ae59d475ce575bcc0f64f993f89c5e678c8e5835e"
+      },
+      {
+        "path": "src/biology/ledger.ts",
+        "sha256": "912044db9368c4e29fb5f724a7c5792953b1f83e854a13b4650ab4726282904e"
+      },
+      {
+        "path": "src/biology/metabolism.ts",
+        "sha256": "8921825ed2d50748856aa6d628e0145a029632693d97ab9300cbf39aa9c809a3"
+      },
+      {
+        "path": "src/connectome/block-graph.ts",
+        "sha256": "4b2e48a586e58cedc69eddcf8ea6a378fce79369c34be2b4c99b8ec58ecc3882"
+      },
+      {
+        "path": "src/connectome/common.ts",
+        "sha256": "40e118eb0f9b66fdcf2562d98b1836f78750d09613c7506030aeb32851c6d275"
+      },
+      {
+        "path": "src/connectome/csr.ts",
+        "sha256": "b9be1334f1d321d671bc3b6633d88b7df511133225320842f90ea8bfe125c9a1"
+      },
+      {
+        "path": "src/connectome/float16.ts",
+        "sha256": "fd1d176cf966189b54fe1f73c3f6f2e4f588aa8da80137cae566aecc0df31a7b"
+      },
+      {
+        "path": "src/connectome/packed.ts",
+        "sha256": "99842e5e0f61f9fa62d1e95270f997b06980d7084fcc91e50006f9a492a7a6e1"
+      },
+      {
+        "path": "src/core/arena.ts",
+        "sha256": "b9e15691b1abd83c22614bbff121b787c9df3d1733e510c8949875191d925102"
+      },
+      {
+        "path": "src/core/capabilities.ts",
+        "sha256": "d1d0974facecb03940bd5ffbe4acdc5896dfdf029429a9f74342981aaf371e0f"
+      },
+      {
+        "path": "src/core/math.ts",
+        "sha256": "3f35a608abee77d37719c68846749e67ccff081abdbcc868d75e87b10da2214b"
+      },
+      {
+        "path": "src/core/philox.ts",
+        "sha256": "9969bd40f9ba9be11b7e5bdb7067850875ce449774bfe7aa7ab7d032252a833e"
+      },
+      {
+        "path": "src/core/quantum.ts",
+        "sha256": "f36da655ee632c9e45a5027cef53c034b1917faca23e7c6ca3e820ec6b7012f3"
+      },
+      {
+        "path": "src/core/scheduler.ts",
+        "sha256": "d19be9f5c55a8b4e7b562cfd8af264d4659e2962acd22de70fcca936702f5e3f"
+      },
+      {
+        "path": "src/core/seeds.ts",
+        "sha256": "6f5d12871ad06673e3a2d7e94c3950691cbad0fa1317ba10785b07ae506160ea"
+      },
+      {
+        "path": "src/core/snapshot.ts",
+        "sha256": "bd1cb6d06f9f6c05e353fda7063f0c943431ce14974f5bcb42d14aa8cae3230b"
+      },
+      {
+        "path": "src/core/telemetry-codec.ts",
+        "sha256": "12d7d7f119ce3d6c4e5b7f5591e10943e590ad4820437c2205091e3f03f01caa"
+      },
+      {
+        "path": "src/core/telemetry-transport.ts",
+        "sha256": "469f898eb051cf44c6fd76af2481e6b4a1e995f20fcc271d2af7ea263a111212"
+      },
+      {
+        "path": "src/core/wasm-memory.ts",
+        "sha256": "466ab13765e310e5bf9cee7b27ca86f91d66ccb8698696b7d92ea506801a8189"
+      },
+      {
+        "path": "src/core/wasm-runtime.ts",
+        "sha256": "745b3b5f19f8cc4cec54831936f61473d89b00001bd3a93cfdac4ccf94565f50"
+      },
+      {
+        "path": "src/protocol.ts",
+        "sha256": "9a493128c9ff1121d06bfef3973e2e6807d0ace63bdd08b95f240392363fcf44"
+      },
+      {
+        "path": "src/simulation.ts",
+        "sha256": "86395e143ee6016ebadac39333df6398be4a688b463428af924ebfa0611a6755"
+      },
+      {
+        "path": "src/spec/catalogue.json",
+        "sha256": "928717eda53de5155abb1a05f431d0af5470159e7d22df6aae2b3eb7cfacc353"
+      },
+      {
+        "path": "src/spec/scope.ts",
+        "sha256": "0980befcd87c368e3334b5f892f9f57940f5c9234182c7850a97ad2b865e5a60"
+      },
+      {
+        "path": "src/spec/status.ts",
+        "sha256": "6201aca0350a0d9a67bdf5638bbbae1f426d4268816a61fbf50365c8b4e3b0ba"
+      },
+      {
+        "path": "src/ui/app.ts",
+        "sha256": "8b0269c509fb4e02c09d07f940bf5c5ca05dfd7a49822cb28a6b89080198d464"
+      },
+      {
+        "path": "src/ui/styles.css",
+        "sha256": "e93dc7c6dd1f819096bf5cdbf2d48b886c8580d8500b7dddd1052f910114c506"
+      },
+      {
+        "path": "src/worker.ts",
+        "sha256": "b1ef8da0b63611182e0bf6e121c9037e61f3c46e271f77e05e48502e82d420f1"
+      }
+    ],
+    "sourceDigest": "2fa3b83a27560273dac01c4cbf02412d96e8b1d966db330213fc24f6c41d9c69"
+  },
+  "after": {
+    "sources": [
+      {
+        "path": "kernels/wasm-core/.cargo/config.toml",
+        "sha256": "50b6c64a0b6f7bbe9746b6fe702ac2ce46638f89bb5b5f3746dd9972ef599598"
+      },
+      {
+        "path": "kernels/wasm-core/.gitignore",
+        "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.lock",
+        "sha256": "173a7885d681b4965ea034b7726f72984656e39bd2d3b3d5f0d424aa9db0b11a"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.toml",
+        "sha256": "7631a3b01fcfe15f0e9570b5bde596fa848be8d324311a6aba1da9a3740e4b17"
+      },
+      {
+        "path": "kernels/wasm-core/rust-toolchain.toml",
+        "sha256": "850402ae19ed6e0b0dda29d0ef0ee7803c492203d4aa60cd567e5283f070a140"
+      },
+      {
+        "path": "kernels/wasm-core/src/lib.rs",
+        "sha256": "1ef70bc1b113a83c091c0a0f9b82d892b6585f9c910d7579c5f8d808614ede18"
+      },
+      {
+        "path": "kernels/wasm-core/src/state.rs",
+        "sha256": "da7c1470528aa54a8e64cab55c9319f18d093d924e58ac5843e207d86c3a8ef5"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "d3b80286536e7c2ea0352ff405bcc904901ceecc97e08d402e1cb0048405f054"
+      },
+      {
+        "path": "package.json",
+        "sha256": "8154fd1cc8e61a087ff3320e1b46ccdfa06851f33326fe6326914d8ea258a764"
+      },
+      {
+        "path": "public/wasm/alife-core.build.json",
+        "sha256": "95674915d2138a0c50f9a34f88c9d4323aca2cb19eb94e3b05e273e2a4246516"
+      },
+      {
+        "path": "public/wasm/alife-core.wasm",
+        "sha256": "18b776a2d4c4dfeab363ec00e50dff47c4699fb6721774d83f6aa32d52a06f4d"
+      },
+      {
+        "path": "scripts/audit-formats.py",
+        "sha256": "1ef8888b60d5afa75aad858b9ad9f3c01398370da9b55f57cd5421b5d8c74f56"
+      },
+      {
+        "path": "scripts/audit-scope.ts",
+        "sha256": "fa30d2ea0a0e3119a3d01b034689bb39fb3f7d4b9bab93a4bbee2d4fcb09e68c"
+      },
+      {
+        "path": "scripts/benchmark-multirate.ts",
+        "sha256": "854e45e7cb65022c088a147092f2c7df148f4527b067ad01d145c6b299f303b8"
+      },
+      {
+        "path": "scripts/build-wasm.ts",
+        "sha256": "80ec55d0aec3693be836d09495f44744879cb1a976644441c5b65a8ddb83980c"
+      },
+      {
+        "path": "scripts/causal-sweep.ts",
+        "sha256": "07bf09f5c35a5809c7f32b92b4cdc8c18b76402c8b440f00fd7dfbb19a678252"
+      },
+      {
+        "path": "scripts/diagnose-integration.ts",
+        "sha256": "d683b88540a1d6cc1a1d9bae1244b3c6c2f2895ddf36344cc314efdbcb96701a"
+      },
+      {
+        "path": "scripts/evidence-run.ts",
+        "sha256": "f031e3853a4cd9bfc9824efdc2c42b01a5a0dd19b984f936ef49ab6c7f28ed48"
+      },
+      {
+        "path": "scripts/evidence-store.ts",
+        "sha256": "f6c980a77d00caf2297dfd0a98b85eb16f13ffd546ad381a192e03f26812ad7b"
+      },
+      {
+        "path": "scripts/experiment-integration.ts",
+        "sha256": "1dbac7567d1e9fd77a1dd1c36773133b4b18e810a56c125d3ea9b57dbeff0b60"
+      },
+      {
+        "path": "scripts/experiments/midpoint-chemistry.ts",
+        "sha256": "d23878e70a1e8f51a26f25354929a1fd20e6ae7d224a387fd16e1d8df40468f8"
+      },
+      {
+        "path": "scripts/frozen-experiment.ts",
+        "sha256": "04e8c2bc208be8a46c1e2d3ee6c2f2e21b739e8a0eced89eac90229b39181558"
+      },
+      {
+        "path": "scripts/headless.ts",
+        "sha256": "fbfea1f551a2afd562e42237e8681821defcbf02ea156907b9756b8b1d28416c"
+      },
+      {
+        "path": "scripts/import-spec.ts",
+        "sha256": "df1b07f492dfd665b2ae8207743f5e0c958c2796dfeed0b84c9de8e40d36e84a"
+      },
+      {
+        "path": "scripts/pilot-fission.ts",
+        "sha256": "a58a4e7e38ca80ff808c3319d2ffc78c3836368c86b1487a0dff303e25f22ada"
+      },
+      {
+        "path": "scripts/pilot-physiology.ts",
+        "sha256": "7b8aaf38fa181496517b468781ed99a531d779dc08a1dce7a0ba0910f947aa17"
+      },
+      {
+        "path": "scripts/profile-allocations.ts",
+        "sha256": "af3386d675204fecdf2d84d64acd0cb871698aa0e7cabc6650540459ddb2ede5"
+      },
+      {
+        "path": "scripts/profile-browser-allocations.ts",
+        "sha256": "adea2163f5a35527fcf9372095bc467b8691b7060b30c0acad31d195616905cb"
+      },
+      {
+        "path": "scripts/run-frozen.ts",
+        "sha256": "6f723630887e1137fc144266cea576d2f0f01dab80dc9642ad54771e80e2e857"
+      },
+      {
+        "path": "scripts/scan.ts",
+        "sha256": "a205765902d3032673fea1e246bb809c2087498ac41e81f136dcb91fcf230ec7"
+      },
+      {
+        "path": "scripts/source-policy.ts",
+        "sha256": "c2318133c16a179808f00b8e2f174fb8f459db336b4c277e74cdc6dc69e278fc"
+      },
+      {
+        "path": "src/assays/causal-sweep.ts",
+        "sha256": "424467f89248ad5023d3263dd145872e44e0f3949adfc8eb38d028946225f121"
+      },
+      {
+        "path": "src/assays/convergence.ts",
+        "sha256": "e998703a971b656c4fbb0a838857714f75463d28111560436bbcdbd22609a2d1"
+      },
+      {
+        "path": "src/assays/integration-contract.ts",
+        "sha256": "70bcbfc02f31349e18bb6d1446e2f567006cc15d7a492fbb490586f630082738"
+      },
+      {
+        "path": "src/assays/multirate.ts",
+        "sha256": "1d8b72b9bfc9cfeb43f734746347b42867dc65513c850fa913c1bd28588a74da"
+      },
+      {
+        "path": "src/assays/physiology.ts",
+        "sha256": "1017fe19203f5086cce881f1694cd927b52d2140284a6693e1daf534ade55c87"
+      },
+      {
+        "path": "src/assays/seed-registry.ts",
+        "sha256": "981a8c1b8f57e2fd83de9f6e1803919ab703a0b39a9b05abc4e81d82d7e12a80"
+      },
+      {
+        "path": "src/assays/statistics.ts",
+        "sha256": "1affc14b3a9c81e003f3a32a5ce050b98b8de4310e74c9939915ff1fab3744f8"
+      },
+      {
+        "path": "src/biology/adapter.ts",
+        "sha256": "79ec138b5715842c4be2a2e51e9786182634ac9799a67d6af60ea494817e6d57"
+      },
+      {
+        "path": "src/biology/chemistry.ts",
+        "sha256": "8eda0b149d99054be279ab22dbe5f04f451c0d4e64791d9b59e41db65aadbb50"
+      },
+      {
+        "path": "src/biology/fission.ts",
+        "sha256": "f188f33885783e856978d0a52efa723c48c93c6c070a2b3a71b69bce3fb46386"
+      },
+      {
+        "path": "src/biology/integrator.ts",
+        "sha256": "ed2ed461a9cdc9360dd4572ae59d475ce575bcc0f64f993f89c5e678c8e5835e"
+      },
+      {
+        "path": "src/biology/ledger.ts",
+        "sha256": "912044db9368c4e29fb5f724a7c5792953b1f83e854a13b4650ab4726282904e"
+      },
+      {
+        "path": "src/biology/metabolism.ts",
+        "sha256": "8921825ed2d50748856aa6d628e0145a029632693d97ab9300cbf39aa9c809a3"
+      },
+      {
+        "path": "src/connectome/block-graph.ts",
+        "sha256": "4b2e48a586e58cedc69eddcf8ea6a378fce79369c34be2b4c99b8ec58ecc3882"
+      },
+      {
+        "path": "src/connectome/common.ts",
+        "sha256": "40e118eb0f9b66fdcf2562d98b1836f78750d09613c7506030aeb32851c6d275"
+      },
+      {
+        "path": "src/connectome/csr.ts",
+        "sha256": "b9be1334f1d321d671bc3b6633d88b7df511133225320842f90ea8bfe125c9a1"
+      },
+      {
+        "path": "src/connectome/float16.ts",
+        "sha256": "fd1d176cf966189b54fe1f73c3f6f2e4f588aa8da80137cae566aecc0df31a7b"
+      },
+      {
+        "path": "src/connectome/packed.ts",
+        "sha256": "99842e5e0f61f9fa62d1e95270f997b06980d7084fcc91e50006f9a492a7a6e1"
+      },
+      {
+        "path": "src/core/arena.ts",
+        "sha256": "b9e15691b1abd83c22614bbff121b787c9df3d1733e510c8949875191d925102"
+      },
+      {
+        "path": "src/core/capabilities.ts",
+        "sha256": "d1d0974facecb03940bd5ffbe4acdc5896dfdf029429a9f74342981aaf371e0f"
+      },
+      {
+        "path": "src/core/math.ts",
+        "sha256": "3f35a608abee77d37719c68846749e67ccff081abdbcc868d75e87b10da2214b"
+      },
+      {
+        "path": "src/core/philox.ts",
+        "sha256": "9969bd40f9ba9be11b7e5bdb7067850875ce449774bfe7aa7ab7d032252a833e"
+      },
+      {
+        "path": "src/core/quantum.ts",
+        "sha256": "f36da655ee632c9e45a5027cef53c034b1917faca23e7c6ca3e820ec6b7012f3"
+      },
+      {
+        "path": "src/core/scheduler.ts",
+        "sha256": "d19be9f5c55a8b4e7b562cfd8af264d4659e2962acd22de70fcca936702f5e3f"
+      },
+      {
+        "path": "src/core/seeds.ts",
+        "sha256": "6f5d12871ad06673e3a2d7e94c3950691cbad0fa1317ba10785b07ae506160ea"
+      },
+      {
+        "path": "src/core/snapshot.ts",
+        "sha256": "bd1cb6d06f9f6c05e353fda7063f0c943431ce14974f5bcb42d14aa8cae3230b"
+      },
+      {
+        "path": "src/core/telemetry-codec.ts",
+        "sha256": "12d7d7f119ce3d6c4e5b7f5591e10943e590ad4820437c2205091e3f03f01caa"
+      },
+      {
+        "path": "src/core/telemetry-transport.ts",
+        "sha256": "469f898eb051cf44c6fd76af2481e6b4a1e995f20fcc271d2af7ea263a111212"
+      },
+      {
+        "path": "src/core/wasm-memory.ts",
+        "sha256": "466ab13765e310e5bf9cee7b27ca86f91d66ccb8698696b7d92ea506801a8189"
+      },
+      {
+        "path": "src/core/wasm-runtime.ts",
+        "sha256": "745b3b5f19f8cc4cec54831936f61473d89b00001bd3a93cfdac4ccf94565f50"
+      },
+      {
+        "path": "src/protocol.ts",
+        "sha256": "9a493128c9ff1121d06bfef3973e2e6807d0ace63bdd08b95f240392363fcf44"
+      },
+      {
+        "path": "src/simulation.ts",
+        "sha256": "86395e143ee6016ebadac39333df6398be4a688b463428af924ebfa0611a6755"
+      },
+      {
+        "path": "src/spec/catalogue.json",
+        "sha256": "928717eda53de5155abb1a05f431d0af5470159e7d22df6aae2b3eb7cfacc353"
+      },
+      {
+        "path": "src/spec/scope.ts",
+        "sha256": "0980befcd87c368e3334b5f892f9f57940f5c9234182c7850a97ad2b865e5a60"
+      },
+      {
+        "path": "src/spec/status.ts",
+        "sha256": "6201aca0350a0d9a67bdf5638bbbae1f426d4268816a61fbf50365c8b4e3b0ba"
+      },
+      {
+        "path": "src/ui/app.ts",
+        "sha256": "8b0269c509fb4e02c09d07f940bf5c5ca05dfd7a49822cb28a6b89080198d464"
+      },
+      {
+        "path": "src/ui/styles.css",
+        "sha256": "e93dc7c6dd1f819096bf5cdbf2d48b886c8580d8500b7dddd1052f910114c506"
+      },
+      {
+        "path": "src/worker.ts",
+        "sha256": "b1ef8da0b63611182e0bf6e121c9037e61f3c46e271f77e05e48502e82d420f1"
+      }
+    ],
+    "sourceDigest": "2fa3b83a27560273dac01c4cbf02412d96e8b1d966db330213fc24f6c41d9c69"
+  },
+  "sourceStable": true,
+  "error": null,
+  "result": {
+    "protocol": {
+      "id": "chemoton-first-fission-practice/v2",
+      "partition": "practice",
+      "dt": 0.05,
+      "integratorVersion": 1,
+      "microstepSeconds": 0.01,
+      "horizonSeconds": 2000,
+      "daughterObservationSeconds": 50,
+      "basalMultiplierRange": [
+        0.9,
+        1.1
+      ],
+      "contactProbability": 0.88,
+      "contactUpdateSeconds": 1,
+      "decision": "Attempt exactly one fission at the first chemistry-ready boundary; any rejected attempt is retained as failure.",
+      "outcome": "One completed energy/moiety-conserving fission followed by 50 seconds of daughter survival from transferred reserves.",
+      "contrasts": [
+        "intact minus chemotonA knockout",
+        "intact minus chemotonT knockout",
+        "intact minus chemotonV knockout"
+      ],
+      "environment": "Finite initial patch and precursor; no imports/refills. Paired arms share keyed basal load and contact stream. Daughter receives no copied external resource and is observed without food contact."
+    },
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123
+    ],
+    "cases": [
+      {
+        "seed": 100,
+        "intact": {
+          "seed": 100,
+          "arm": "intact",
+          "basalMultiplier": 1.0305670285131783,
+          "durationSeconds": 460.85,
+          "fissionAtSeconds": 410.85,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.163691074566212e-16,
+          "maxMassResidual": 6.773398041825254e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 6.773398041825254e-15,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.2385132637197147,
+            "moietiesTransferred": 3.8100961808408695,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.499999999999716,
+            "moietiesAfter": 53.49999999999972
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 100,
+          "arm": "chemotonA",
+          "basalMultiplier": 1.0305670285131783,
+          "durationSeconds": 1880.0500000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.0890561557444526e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.0890561557444526e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 100,
+          "arm": "chemotonT",
+          "basalMultiplier": 1.0305670285131783,
+          "durationSeconds": 1649.0500000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 6.481212243942596e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 6.481212243942596e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 100,
+          "arm": "chemotonV",
+          "basalMultiplier": 1.0305670285131783,
+          "durationSeconds": 1650.4,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.925770031499337e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.925770031499337e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 101,
+        "intact": {
+          "seed": 101,
+          "arm": "intact",
+          "basalMultiplier": 0.9690009410493076,
+          "durationSeconds": 460.45000000000005,
+          "fissionAtSeconds": 410.45000000000005,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1386284281975954e-16,
+          "maxMassResidual": 1.1554620188996021e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.1421808462685722e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24376324117925735,
+            "moietiesTransferred": 3.8163942648788876,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.49999999999943,
+            "moietiesAfter": 53.499999999999424
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 101,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9690009410493076,
+          "durationSeconds": 1996.95,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 2.7093592167301016e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 2.7093592167301016e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 101,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9690009410493076,
+          "durationSeconds": 1749.5,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 8.553075174383262e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 8.553075174383262e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 101,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9690009410493076,
+          "durationSeconds": 1750.9,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 4.157007033512362e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 4.157007033512362e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 102,
+        "intact": {
+          "seed": 102,
+          "arm": "intact",
+          "basalMultiplier": 0.9470426397863776,
+          "durationSeconds": 448.70000000000005,
+          "fissionAtSeconds": 398.70000000000005,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1251452953637365e-16,
+          "maxMassResidual": 1.6468654062477087e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.6468654062477087e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24668436805449295,
+            "moietiesTransferred": 3.82370080631764,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.49999999999939,
+            "moietiesAfter": 53.49999999999939
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 102,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9470426397863776,
+          "durationSeconds": 2000,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.792958305189038e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.792958305189038e-14,
+          "transaction": null,
+          "status": "no-fission-by-horizon"
+        },
+        "chemotonT": {
+          "seed": 102,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9470426397863776,
+          "durationSeconds": 1781.15,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 7.22495791128027e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 7.22495791128027e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 102,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9470426397863776,
+          "durationSeconds": 1782.65,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 4.024195307202063e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 4.024195307202063e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 103,
+        "intact": {
+          "seed": 103,
+          "arm": "intact",
+          "basalMultiplier": 0.9431946792639793,
+          "durationSeconds": 448.70000000000005,
+          "fissionAtSeconds": 398.70000000000005,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1255472027933788e-16,
+          "maxMassResidual": 6.906209768135553e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 6.906209768135553e-15,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24659628265029873,
+            "moietiesTransferred": 3.8210539192410753,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.49999999999976,
+            "moietiesAfter": 53.49999999999975
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 103,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9431946792639793,
+          "durationSeconds": 2000,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.8062394778200676e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.8062394778200676e-14,
+          "transaction": null,
+          "status": "no-fission-by-horizon"
+        },
+        "chemotonT": {
+          "seed": 103,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9431946792639793,
+          "durationSeconds": 1791.15,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 4.5421610398122294e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 4.5421610398122294e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 103,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9431946792639793,
+          "durationSeconds": 1792.65,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.912488858868307e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.912488858868307e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 104,
+        "intact": {
+          "seed": 104,
+          "arm": "intact",
+          "basalMultiplier": 0.9979417679831386,
+          "durationSeconds": 458.8,
+          "fissionAtSeconds": 408.8,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.14644514668196e-16,
+          "maxMassResidual": 1.885926513606247e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.885926513606247e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.2421012090806007,
+            "moietiesTransferred": 3.8307338980926935,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.499999999999865,
+            "moietiesAfter": 53.499999999999865
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 104,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9979417679831386,
+          "durationSeconds": 1940.2,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 9.296820841720936e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 9.296820841720936e-15,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 104,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9979417679831386,
+          "durationSeconds": 1702.5500000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 8.061671787035155e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 8.061671787035155e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 104,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9979417679831386,
+          "durationSeconds": 1703.95,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.885926513606247e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.885926513606247e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 105,
+        "intact": {
+          "seed": 105,
+          "arm": "intact",
+          "basalMultiplier": 1.0725321554113179,
+          "durationSeconds": 437.55,
+          "fissionAtSeconds": 387.55,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.168871210836141e-16,
+          "maxMassResidual": 1.1554620188996021e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.1421808462685722e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.2374562343423124,
+            "moietiesTransferred": 3.8059450237449144,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.49999999999945,
+            "moietiesAfter": 53.49999999999946
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 105,
+          "arm": "chemotonA",
+          "basalMultiplier": 1.0725321554113179,
+          "durationSeconds": 1808.0500000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.168743191530632e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.168743191530632e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 105,
+          "arm": "chemotonT",
+          "basalMultiplier": 1.0725321554113179,
+          "durationSeconds": 1583.3000000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 3.917945926153824e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 3.917945926153824e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 105,
+          "arm": "chemotonV",
+          "basalMultiplier": 1.0725321554113179,
+          "durationSeconds": 1584.5500000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.7796771325580078e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.7796771325580078e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 106,
+        "intact": {
+          "seed": 106,
+          "arm": "intact",
+          "basalMultiplier": 0.9296455320902169,
+          "durationSeconds": 464.45000000000005,
+          "fissionAtSeconds": 414.45000000000005,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1256452725164265e-16,
+          "maxMassResidual": 1.7265524420338882e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.7265524420338882e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24657479841389263,
+            "moietiesTransferred": 3.813102014357935,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.50000000000046,
+            "moietiesAfter": 53.50000000000047
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 106,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9296455320902169,
+          "durationSeconds": 2000,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 7.437456673376749e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 7.437456673376749e-15,
+          "transaction": null,
+          "status": "no-fission-by-horizon"
+        },
+        "chemotonT": {
+          "seed": 106,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9296455320902169,
+          "durationSeconds": 1820.75,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 6.560899279728776e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 6.560899279728776e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 106,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9296455320902169,
+          "durationSeconds": 1822.2,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.5671783704615292e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.5671783704615292e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 107,
+        "intact": {
+          "seed": 107,
+          "arm": "intact",
+          "basalMultiplier": 1.0693180528469384,
+          "durationSeconds": 457.55,
+          "fissionAtSeconds": 407.55,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.174668146278854e-16,
+          "maxMassResidual": 9.296820841720936e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 9.296820841720936e-15,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.23628439830903553,
+            "moietiesTransferred": 3.8226705142405883,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.499999999999694,
+            "moietiesAfter": 53.49999999999969
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 107,
+          "arm": "chemotonA",
+          "basalMultiplier": 1.0693180528469384,
+          "durationSeconds": 1813.3500000000001,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.0492126378513629e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.0492126378513629e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 107,
+          "arm": "chemotonT",
+          "basalMultiplier": 1.0693180528469384,
+          "durationSeconds": 1592.25,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 4.7945033198017976e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 4.7945033198017976e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 107,
+          "arm": "chemotonV",
+          "basalMultiplier": 1.0693180528469384,
+          "durationSeconds": 1593.5500000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 2.9882638419817296e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 2.9882638419817296e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 108,
+        "intact": {
+          "seed": 108,
+          "arm": "intact",
+          "basalMultiplier": 1.020983065245673,
+          "durationSeconds": 455.35,
+          "fissionAtSeconds": 405.35,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1594589767563413e-16,
+          "maxMassResidual": 7.437456673376749e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 7.437456673376749e-15,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.23938385205552393,
+            "moietiesTransferred": 3.794963455267666,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.50000000000017,
+            "moietiesAfter": 53.50000000000016
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 108,
+          "arm": "chemotonA",
+          "basalMultiplier": 1.020983065245673,
+          "durationSeconds": 1897.3000000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.5538971978304995e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.5538971978304995e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 108,
+          "arm": "chemotonT",
+          "basalMultiplier": 1.020983065245673,
+          "durationSeconds": 1663.95,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 5.777310094498011e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 5.777310094498011e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 108,
+          "arm": "chemotonV",
+          "basalMultiplier": 1.020983065245673,
+          "durationSeconds": 1665.3000000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.607021888354619e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.607021888354619e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 109,
+        "intact": {
+          "seed": 109,
+          "arm": "intact",
+          "basalMultiplier": 1.0162463964428752,
+          "durationSeconds": 433.85,
+          "fissionAtSeconds": 383.85,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1500130536212421e-16,
+          "maxMassResidual": 1.8062394778200676e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.792958305189038e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.2413500918813939,
+            "moietiesTransferred": 3.789360718859527,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.49999999999911,
+            "moietiesAfter": 53.49999999999911
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 109,
+          "arm": "chemotonA",
+          "basalMultiplier": 1.0162463964428752,
+          "durationSeconds": 1906,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 7.570268399687048e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 7.570268399687048e-15,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 109,
+          "arm": "chemotonT",
+          "basalMultiplier": 1.0162463964428752,
+          "durationSeconds": 1665.5500000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 6.614023970252895e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 6.614023970252895e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 109,
+          "arm": "chemotonV",
+          "basalMultiplier": 1.0162463964428752,
+          "durationSeconds": 1666.9,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 2.7093592167301016e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 2.7093592167301016e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 110,
+        "intact": {
+          "seed": 110,
+          "arm": "intact",
+          "basalMultiplier": 1.0796513702254742,
+          "durationSeconds": 430.5,
+          "fissionAtSeconds": 380.5,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.167656997502618e-16,
+          "maxMassResidual": 7.835891852307646e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 7.835891852307646e-15,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.23770315833324746,
+            "moietiesTransferred": 3.808698572838811,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.49999999999979,
+            "moietiesAfter": 53.49999999999979
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 110,
+          "arm": "chemotonA",
+          "basalMultiplier": 1.0796513702254742,
+          "durationSeconds": 1796.3500000000001,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 2.7624839072542213e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 2.7624839072542213e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 110,
+          "arm": "chemotonT",
+          "basalMultiplier": 1.0796513702254742,
+          "durationSeconds": 1572.8000000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 6.255432309215088e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 6.255432309215088e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 110,
+          "arm": "chemotonV",
+          "basalMultiplier": 1.0796513702254742,
+          "durationSeconds": 1574.0500000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 4.2366940692985416e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 4.2366940692985416e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 111,
+        "intact": {
+          "seed": 111,
+          "arm": "intact",
+          "basalMultiplier": 0.9476237567607314,
+          "durationSeconds": 448.20000000000005,
+          "fissionAtSeconds": 398.20000000000005,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.124970629058936e-16,
+          "maxMassResidual": 3.094513223029969e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 3.081232050398939e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.2467226690073419,
+            "moietiesTransferred": 3.826052209649312,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.49999999999878,
+            "moietiesAfter": 53.49999999999878
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 111,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9476237567607314,
+          "durationSeconds": 2000,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.1554620188996021e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.1554620188996021e-14,
+          "transaction": null,
+          "status": "no-fission-by-horizon"
+        },
+        "chemotonT": {
+          "seed": 111,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9476237567607314,
+          "durationSeconds": 1781.2,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 8.141358822821335e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 8.141358822821335e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 111,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9476237567607314,
+          "durationSeconds": 1782.7,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 2.93513915145761e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 2.93513915145761e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 112,
+        "intact": {
+          "seed": 112,
+          "arm": "intact",
+          "basalMultiplier": 0.9616065632551909,
+          "durationSeconds": 439.3,
+          "fissionAtSeconds": 389.3,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1305599998601062e-16,
+          "maxMassResidual": 1.0624938104823928e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.0624938104823928e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.2455028978476449,
+            "moietiesTransferred": 3.8000103252578263,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.49999999999966,
+            "moietiesAfter": 53.49999999999965
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 112,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9616065632551909,
+          "durationSeconds": 2000,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 9.695256020651834e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 9.695256020651834e-15,
+          "transaction": null,
+          "status": "no-fission-by-horizon"
+        },
+        "chemotonT": {
+          "seed": 112,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9616065632551909,
+          "durationSeconds": 1754.4,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 8.048390614404126e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 8.048390614404126e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 112,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9616065632551909,
+          "durationSeconds": 1755.8500000000001,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 2.364048728323324e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 2.364048728323324e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 113,
+        "intact": {
+          "seed": 113,
+          "arm": "intact",
+          "basalMultiplier": 0.9542147675994784,
+          "durationSeconds": 446.20000000000005,
+          "fissionAtSeconds": 396.20000000000005,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.127866852053308e-16,
+          "maxMassResidual": 1.022650292589303e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.022650292589303e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24608911561767458,
+            "moietiesTransferred": 3.819829342652847,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.49999999999949,
+            "moietiesAfter": 53.49999999999949
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 113,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9542147675994784,
+          "durationSeconds": 2000,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.633584233616679e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.633584233616679e-14,
+          "transaction": null,
+          "status": "no-fission-by-horizon"
+        },
+        "chemotonT": {
+          "seed": 113,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9542147675994784,
+          "durationSeconds": 1768.45,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 8.592918692276352e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 8.592918692276352e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 113,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9542147675994784,
+          "durationSeconds": 1769.9,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 2.6163910083128924e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 2.6163910083128924e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 114,
+        "intact": {
+          "seed": 114,
+          "arm": "intact",
+          "basalMultiplier": 0.9136670575477183,
+          "durationSeconds": 451.45000000000005,
+          "fissionAtSeconds": 401.45000000000005,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.113982501891946e-16,
+          "maxMassResidual": 1.8195206504510977e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.8195206504510977e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24915629795342284,
+            "moietiesTransferred": 3.8244389351042956,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.499999999999424,
+            "moietiesAfter": 53.499999999999424
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 114,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9136670575477183,
+          "durationSeconds": 2000,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.753114787295948e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.753114787295948e-14,
+          "transaction": null,
+          "status": "no-fission-by-horizon"
+        },
+        "chemotonT": {
+          "seed": 114,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9136670575477183,
+          "durationSeconds": 1848.25,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 7.955422405986916e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 7.955422405986916e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 114,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9136670575477183,
+          "durationSeconds": 1849.75,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 3.174200258816149e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 3.174200258816149e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 115,
+        "intact": {
+          "seed": 115,
+          "arm": "intact",
+          "basalMultiplier": 0.9934542614035309,
+          "durationSeconds": 460.20000000000005,
+          "fissionAtSeconds": 410.20000000000005,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1522609583067782e-16,
+          "maxMassResidual": 9.695256020651834e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 9.695256020651834e-15,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.2408792506205809,
+            "moietiesTransferred": 3.784130024507699,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.50000000000014,
+            "moietiesAfter": 53.50000000000014
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 115,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9934542614035309,
+          "durationSeconds": 1948.8000000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.4476478167822602e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.4476478167822602e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 115,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9934542614035309,
+          "durationSeconds": 1709.2,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 6.162464100797878e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 6.162464100797878e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 115,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9934542614035309,
+          "durationSeconds": 1710.6000000000001,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 2.085144103071696e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 2.085144103071696e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 116,
+        "intact": {
+          "seed": 116,
+          "arm": "intact",
+          "basalMultiplier": 0.9666111039463431,
+          "durationSeconds": 440.25,
+          "fissionAtSeconds": 390.25,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.133854833883444e-16,
+          "maxMassResidual": 1.4476478167822602e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.4476478167822602e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24478949849837728,
+            "moietiesTransferred": 3.7975682779677005,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.50000000000048,
+            "moietiesAfter": 53.50000000000048
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 116,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9666111039463431,
+          "durationSeconds": 2000,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.46092898941329e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.46092898941329e-14,
+          "transaction": null,
+          "status": "no-fission-by-horizon"
+        },
+        "chemotonT": {
+          "seed": 116,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9666111039463431,
+          "durationSeconds": 1749.95,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 8.566356347014292e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 8.566356347014292e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 116,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9666111039463431,
+          "durationSeconds": 1751.4,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 3.214043776709238e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 3.214043776709238e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 117,
+        "intact": {
+          "seed": 117,
+          "arm": "intact",
+          "basalMultiplier": 1.0080378653947264,
+          "durationSeconds": 460.55,
+          "fissionAtSeconds": 410.55,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1542489756915987e-16,
+          "maxMassResidual": 1.0093691199582731e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.0093691199582731e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24046437293997536,
+            "moietiesTransferred": 3.814614982511535,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.50000000000029,
+            "moietiesAfter": 53.50000000000029
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 117,
+          "arm": "chemotonA",
+          "basalMultiplier": 1.0080378653947264,
+          "durationSeconds": 1921.2,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.5406160251994694e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.5406160251994694e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 117,
+          "arm": "chemotonT",
+          "basalMultiplier": 1.0080378653947264,
+          "durationSeconds": 1682.3000000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 6.733554523932165e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 6.733554523932165e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 117,
+          "arm": "chemotonV",
+          "basalMultiplier": 1.0080378653947264,
+          "durationSeconds": 1683.65,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 2.0187382399165462e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 2.0187382399165462e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 118,
+        "intact": {
+          "seed": 118,
+          "arm": "intact",
+          "basalMultiplier": 0.9073283071164042,
+          "durationSeconds": 450.45000000000005,
+          "fissionAtSeconds": 400.45000000000005,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1111080692507033e-16,
+          "maxMassResidual": 1.022650292589303e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.022650292589303e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.2498008644140836,
+            "moietiesTransferred": 3.8251059671509946,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.4999999999998,
+            "moietiesAfter": 53.49999999999981
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 118,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9073283071164042,
+          "durationSeconds": 2000,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.0624938104823928e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.0624938104823928e-14,
+          "transaction": null,
+          "status": "no-fission-by-horizon"
+        },
+        "chemotonT": {
+          "seed": 118,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9073283071164042,
+          "durationSeconds": 1860.8500000000001,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 6.521055761835686e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 6.521055761835686e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 118,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9073283071164042,
+          "durationSeconds": 1862.4,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.5671783704615292e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.5671783704615292e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 119,
+        "intact": {
+          "seed": 119,
+          "arm": "intact",
+          "basalMultiplier": 1.006415773415938,
+          "durationSeconds": 432.75,
+          "fissionAtSeconds": 382.75,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1434451454235196e-16,
+          "maxMassResidual": 1.1023373283754825e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.1023373283754825e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24273639821478754,
+            "moietiesTransferred": 3.7999165097328813,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.50000000000043,
+            "moietiesAfter": 53.50000000000043
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 119,
+          "arm": "chemotonA",
+          "basalMultiplier": 1.006415773415938,
+          "durationSeconds": 1924.2,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.1554620188996021e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.1554620188996021e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 119,
+          "arm": "chemotonT",
+          "basalMultiplier": 1.006415773415938,
+          "durationSeconds": 1681.15,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 7.26480142917336e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 7.26480142917336e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 119,
+          "arm": "chemotonV",
+          "basalMultiplier": 1.006415773415938,
+          "durationSeconds": 1682.5,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 3.413261366174687e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 3.413261366174687e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 120,
+        "intact": {
+          "seed": 120,
+          "arm": "intact",
+          "basalMultiplier": 0.9491368334740401,
+          "durationSeconds": 425.70000000000005,
+          "fissionAtSeconds": 375.70000000000005,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1215179261730372e-16,
+          "maxMassResidual": 1.3945231262581405e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.3945231262581405e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24748222893181426,
+            "moietiesTransferred": 3.8004755847203353,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.499999999999574,
+            "moietiesAfter": 53.499999999999574
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 120,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9491368334740401,
+          "durationSeconds": 2000,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.9788947220234567e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.9788947220234567e-14,
+          "transaction": null,
+          "status": "no-fission-by-horizon"
+        },
+        "chemotonT": {
+          "seed": 120,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9491368334740401,
+          "durationSeconds": 1772.75,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 7.875735370200737e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 7.875735370200737e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 120,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9491368334740401,
+          "durationSeconds": 1774.25,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 3.346855503019537e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 3.346855503019537e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 121,
+        "intact": {
+          "seed": 121,
+          "arm": "intact",
+          "basalMultiplier": 1.08663893295452,
+          "durationSeconds": 470.35,
+          "fissionAtSeconds": 420.35,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1847517294134984e-16,
+          "maxMassResidual": 1.753114787295948e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.766395959926978e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.23427334965249708,
+            "moietiesTransferred": 3.8384102140102208,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.49999999999912,
+            "moietiesAfter": 53.499999999999126
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 121,
+          "arm": "chemotonA",
+          "basalMultiplier": 1.08663893295452,
+          "durationSeconds": 1785.0500000000002,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 6.773398041825254e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 6.773398041825254e-15,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 121,
+          "arm": "chemotonT",
+          "basalMultiplier": 1.08663893295452,
+          "durationSeconds": 1571.25,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 4.117163515619272e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 4.117163515619272e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 121,
+          "arm": "chemotonV",
+          "basalMultiplier": 1.08663893295452,
+          "durationSeconds": 1572.45,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.3015549178409312e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.3015549178409312e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 122,
+        "intact": {
+          "seed": 122,
+          "arm": "intact",
+          "basalMultiplier": 0.9718195638619364,
+          "durationSeconds": 454.65000000000003,
+          "fissionAtSeconds": 404.65000000000003,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1351532641382018e-16,
+          "maxMassResidual": 1.4078042988891705e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.4078042988891705e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24450949922344362,
+            "moietiesTransferred": 3.829527834622811,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.499999999999396,
+            "moietiesAfter": 53.499999999999396
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 122,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9718195638619364,
+          "durationSeconds": 1991.25,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.4210854715202004e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.4210854715202004e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonT": {
+          "seed": 122,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9718195638619364,
+          "durationSeconds": 1745.3500000000001,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 7.955422405986916e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 7.955422405986916e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 122,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9718195638619364,
+          "durationSeconds": 1746.75,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 2.1913934841199352e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 2.1913934841199352e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      },
+      {
+        "seed": 123,
+        "intact": {
+          "seed": 123,
+          "arm": "intact",
+          "basalMultiplier": 0.9057818843983114,
+          "durationSeconds": 446.95000000000005,
+          "fissionAtSeconds": 396.95000000000005,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": true,
+          "daughterObservedSeconds": 50,
+          "successfulDaughter": true,
+          "maxEnergyResidual": 1.1111503463953768e-16,
+          "maxMassResidual": 2.2710805199061147e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 2.2710805199061147e-14,
+          "transaction": {
+            "division": 1,
+            "generation": 1,
+            "energyTransferredKJ": 0.24979135996914625,
+            "moietiesTransferred": 3.8175368008300135,
+            "fissionHeatKJ": 0.001,
+            "energyBeforeKJ": 1,
+            "energyAfterKJ": 1,
+            "moietiesBefore": 53.499999999999005,
+            "moietiesAfter": 53.499999999999005
+          },
+          "status": "fission-and-survival"
+        },
+        "chemotonA": {
+          "seed": 123,
+          "arm": "chemotonA",
+          "basalMultiplier": 0.9057818843983114,
+          "durationSeconds": 2000,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": true,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 9.031197389100338e-15,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 9.031197389100338e-15,
+          "transaction": null,
+          "status": "no-fission-by-horizon"
+        },
+        "chemotonT": {
+          "seed": 123,
+          "arm": "chemotonT",
+          "basalMultiplier": 0.9057818843983114,
+          "durationSeconds": 1858.95,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 6.600742797621866e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 6.600742797621866e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        },
+        "chemotonV": {
+          "seed": 123,
+          "arm": "chemotonV",
+          "basalMultiplier": 0.9057818843983114,
+          "durationSeconds": 1860.5,
+          "fissionAtSeconds": null,
+          "fissionError": null,
+          "motherAliveAtEnd": false,
+          "daughterAliveAfterObservation": null,
+          "daughterObservedSeconds": 0,
+          "successfulDaughter": false,
+          "maxEnergyResidual": 1.1102230246251565e-16,
+          "maxMassResidual": 1.5007725073063798e-14,
+          "maxJointEnergyResidual": 1.1102230246251565e-16,
+          "maxJointMassResidual": 1.5007725073063798e-14,
+          "transaction": null,
+          "status": "mother-died-before-fission"
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "control": "chemotonA",
+        "pairs": 24,
+        "intactSuccesses": 24,
+        "controlSuccesses": 0,
+        "dominance": 1,
+        "pRaw": 5.960464477539063e-8,
+        "pHolm": 1.7881393432617188e-7
+      },
+      {
+        "control": "chemotonT",
+        "pairs": 24,
+        "intactSuccesses": 24,
+        "controlSuccesses": 0,
+        "dominance": 1,
+        "pRaw": 5.960464477539063e-8,
+        "pHolm": 1.7881393432617188e-7
+      },
+      {
+        "control": "chemotonV",
+        "pairs": 24,
+        "intactSuccesses": 24,
+        "controlSuccesses": 0,
+        "dominance": 1,
+        "pRaw": 5.960464477539063e-8,
+        "pHolm": 1.7881393432617188e-7
+      }
+    ],
+    "acceptance": "unqualified-practice-pilot",
+    "localTargets": {
+      "allIntactDivideAndSurvive": true,
+      "allThreeKnockoutsLoseFission": true,
+      "closure": true
+    },
+    "limits": [
+      "Practice seeds only; no held-out seed or promotion consumed.",
+      "Synthetic rate and nutrient assumptions remain uncalibrated.",
+      "Nuisance conditions vary by seed, but causal inference beyond this computational experiment requires a justified null and prospective power plan.",
+      "No anatomical sham, repeated-generation colony, spatial fission, or evolutionary claim is established.",
+      "Fission is an actual two-arena operation; integration into the interactive world is separate."
+    ]
+  },
+  "durability": "File contents are fsynced before atomic publication. Directory sync is best effort where supported; this is not a trusted external archive.",
+  "frozenExecution": {
+    "id": "3bb9754c-c07b-4722-9e0e-5aa9f3e915d0",
+    "snapshot": "Z:\\[Vibe Coded (AI)]\\CLAUDECODE\\ALife-Framework\\artifacts\\frozen-runs\\3bb9754c-c07b-4722-9e0e-5aa9f3e915d0\\source",
+    "manifest": {
+      "sha256": "5cc0ec46eaddb348b29dc9ed71de59e6854d9e45a7efe9f2f8990f09ee27520b",
+      "historyPath": "Z:\\[Vibe Coded (AI)]\\CLAUDECODE\\ALife-Framework\\artifacts\\frozen-runs\\3bb9754c-c07b-4722-9e0e-5aa9f3e915d0\\history\\frozen-inputs\\5cc0ec46eaddb348b29dc9ed71de59e6854d9e45a7efe9f2f8990f09ee27520b.json",
+      "latestPath": "Z:\\[Vibe Coded (AI)]\\CLAUDECODE\\ALife-Framework\\artifacts\\frozen-runs\\3bb9754c-c07b-4722-9e0e-5aa9f3e915d0\\frozen-inputs.json"
+    },
+    "sourceImmutableDuringRun": true
+  }
+}

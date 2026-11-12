@@ -1,0 +1,463 @@
+{
+  "fullReceipt": "artifacts/multirate-benchmark.json",
+  "sha256": "01b900bd6903db67f263f208d5af1ddfccbb81b177430c1ca3b5cb41f2e5bcb0",
+  "bytes": 11693613,
+  "outcome": "measured",
+  "sourceStable": true,
+  "protocol": {
+    "id": "M005-foundation-schedule/v3",
+    "seeds": [
+      442,
+      443,
+      444,
+      445,
+      446,
+      447,
+      448
+    ],
+    "partition": "practice",
+    "ticks": 120000,
+    "durationSeconds": 60,
+    "coarseSeconds": 0.05,
+    "halvedSeconds": 0.025,
+    "singleRateSeconds": 0.0005,
+    "integratorVersion": 1,
+    "coarseMicrosteps": 5,
+    "halvedMicrosteps": 3,
+    "coarseMicrostepSeconds": 0.01,
+    "halvedMicrostepSeconds": 0.008333333333333333,
+    "speedMinimum": 5,
+    "maxRelativeError": 0.01,
+    "errorFloor": 1e-12,
+    "stress": {
+      "seeds": [
+        442,
+        446
+      ],
+      "durationSeconds": 90,
+      "startSeconds": 10,
+      "bloodToHeatRateKjPerSecond": 0.003,
+      "food": "Held false from 10s; before each microstep transfer the declared rate from blood to heat, donor-limited."
+    },
+    "normContract": {
+      "id": "foundation-component-units-proposal/v1",
+      "baseTickSeconds": 0.0005,
+      "rules": {
+        "E_patch": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "E_gut": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "E_blood": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "E_stores": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "E_atp": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "E_tissue": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "E_kinetic": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "E_elastic": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "E_detritus": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "E_heat_phys": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "E_diss_num": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "bio.A": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "bio.T": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "bio.V": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "bio.Z1": {
+          "kind": "continuous",
+          "unit": "kJ s (synthetic controller rail)",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "bio.Z2": {
+          "kind": "continuous",
+          "unit": "kJ s (synthetic controller rail)",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "bio.STRETCH": {
+          "kind": "continuous",
+          "unit": "dimensionless",
+          "absoluteTolerance": 0.000001,
+          "relativeTolerance": 0.01
+        },
+        "bio.CCK": {
+          "kind": "continuous",
+          "unit": "dimensionless",
+          "absoluteTolerance": 0.000001,
+          "relativeTolerance": 0.01
+        },
+        "bio.LEPTIN": {
+          "kind": "continuous",
+          "unit": "dimensionless",
+          "absoluteTolerance": 0.000001,
+          "relativeTolerance": 0.01
+        },
+        "bio.ALIVE": {
+          "kind": "event",
+          "unit": "boolean",
+          "maxTimeErrorSeconds": 0.05
+        },
+        "bio.ELAPSED": {
+          "kind": "continuous",
+          "unit": "s",
+          "absoluteTolerance": 0.0005,
+          "relativeTolerance": 0.01
+        },
+        "bio.FASTING": {
+          "kind": "continuous",
+          "unit": "s",
+          "absoluteTolerance": 0.0005,
+          "relativeTolerance": 0.01
+        },
+        "bio.PHASE": {
+          "kind": "event",
+          "unit": "phase code",
+          "maxTimeErrorSeconds": 0.05
+        },
+        "bio.LAST_BLOOD": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "bio.BLOOD_SLOPE": {
+          "kind": "continuous",
+          "unit": "kJ/s",
+          "absoluteTolerance": 0.000013333333333333333,
+          "relativeTolerance": 0.01
+        },
+        "bio.TTC": {
+          "kind": "horizon",
+          "unit": "s",
+          "horizonSeconds": 30,
+          "absoluteToleranceSeconds": 0.3
+        },
+        "bio.INTAKE_RATE": {
+          "kind": "continuous",
+          "unit": "kJ/s",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "bio.UPTAKE_RATE": {
+          "kind": "continuous",
+          "unit": "kJ/s",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "bio.BASAL_RATE": {
+          "kind": "continuous",
+          "unit": "kJ/s",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "bio.FORAGING": {
+          "kind": "continuous",
+          "unit": "dimensionless",
+          "absoluteTolerance": 0.000001,
+          "relativeTolerance": 0.01
+        },
+        "bio.GLYCOGEN": {
+          "kind": "continuous",
+          "unit": "kJ",
+          "absoluteTolerance": 1e-8,
+          "relativeTolerance": 0.01
+        },
+        "bio.KETONES": {
+          "kind": "continuous",
+          "unit": "dimensionless",
+          "absoluteTolerance": 0.000001,
+          "relativeTolerance": 0.01
+        },
+        "bio.DAMAGE": {
+          "kind": "continuous",
+          "unit": "s",
+          "absoluteTolerance": 0.0005,
+          "relativeTolerance": 0.01
+        },
+        "bio.HYPOGLYCEMIA_TIME": {
+          "kind": "continuous",
+          "unit": "s",
+          "absoluteTolerance": 0.0005,
+          "relativeTolerance": 0.01
+        },
+        "bio.INITIAL_TISSUE": {
+          "kind": "exact",
+          "unit": "kJ"
+        },
+        "bio.LESION_BITS": {
+          "kind": "exact",
+          "unit": "bitmask"
+        },
+        "bio.BLOOD_SETPOINT": {
+          "kind": "exact",
+          "unit": "kJ"
+        },
+        "bio.BASAL_MULTIPLIER": {
+          "kind": "exact",
+          "unit": "dimensionless"
+        },
+        "bio.PROTEOLYSIS_RATE": {
+          "kind": "continuous",
+          "unit": "kJ/s",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.EXTERNAL": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.S": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.A": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.A2": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.A3": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.A4": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.A5": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.T_PRECURSOR": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.R": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.T": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.V": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.P1": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.P2": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.P3": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.P4": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.P5": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.P6": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.P7": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.P8": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.WASTE": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.MASS_INITIAL": {
+          "kind": "exact",
+          "unit": "conserved moiety units"
+        },
+        "chem.MASS_IMPORTS": {
+          "kind": "continuous",
+          "unit": "conserved moiety units",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.MASS_EXPORTS": {
+          "kind": "continuous",
+          "unit": "conserved moiety units",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.TRANSPORT_RATE": {
+          "kind": "continuous",
+          "unit": "reaction extent units/s",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.AUTOCATALYSIS_RATE": {
+          "kind": "continuous",
+          "unit": "reaction extent units/s",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.LIPID_RATE": {
+          "kind": "continuous",
+          "unit": "reaction extent units/s",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.POLYMER_RATE": {
+          "kind": "continuous",
+          "unit": "reaction extent units/s",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.COMPLETED_COPIES": {
+          "kind": "continuous",
+          "unit": "abstract species quantity",
+          "absoluteTolerance": 1e-9,
+          "relativeTolerance": 0.01
+        },
+        "chem.READY": {
+          "kind": "event",
+          "unit": "boolean",
+          "maxTimeErrorSeconds": 0.05
+        },
+        "chem.MODEL_VERSION": {
+          "kind": "exact",
+          "unit": "version"
+        }
+      }
+    },
+    "registrationStatus": "Archived before this practice measurement, but selected after earlier exploratory diagnosis; requires independent scientific review and locked prospective evaluation before acceptance.",
+    "timing": "Uninstrumented actual integrator, matching common scheduler work and one-second telemetry. Alternate fine/coarse order by seed. Full microstep transition logging and stress are separate untimed diagnostic trials.",
+    "scope": "Current coupled metabolic foundation. All named pools, BIO and CHEM states; one-second samples and full-resolution alive/phase/ready transitions. Future body/brain systems require additional measurements."
+  },
+  "summary": {
+    "medianSpeedRatio": 19.574219273147886,
+    "maxHalvingError": 98.51851048404065,
+    "maxSingleError": 194.97169871592976,
+    "regimesMatch": true,
+    "componentBudgetsMet": false,
+    "strictRelativeDiagnosticMet": false,
+    "proposedNumericalAndSpeedBudgetsMet": false,
+    "localTargetMet": false,
+    "milestoneQualified": false
+  },
+  "qualification": "Practice engineering measurement only. The proposed units contract is not independent acceptance; raw relative failures are retained. M005 remains open until full coupled scope, prospective justified norms, invariants and source-required acceptance evidence are established."
+}

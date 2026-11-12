@@ -20,6 +20,9 @@ test('built browser worker matches Node at 10,000 ticks and round-trips checkpoi
     await expect(page.locator('#tick-value')).toHaveText((step * 2000).toLocaleString('en-US'));
   }
   await page.locator('#tab-record').click();
+  await expect(page.locator('#backend-value')).toContainText('compiled WASM');
+  await expect(page.locator('#capability-summary')).toContainText('WASM available');
+  await expect(page.locator('#capability-summary')).toContainText('shared-seqlock');
   const saved = page.waitForEvent('download');
   await page.locator('#save-snapshot').click();
   const download = await saved;
@@ -38,6 +41,28 @@ test('built browser worker matches Node at 10,000 ticks and round-trips checkpoi
   await expect(page.locator('#error-banner')).toBeVisible();
   await expect(page.locator('#tick-value')).toHaveText('10,000');
   expect(errors).toEqual([]);
+});
+
+test('nonisolated browser selects bounded transfers and preserves canonical checkpoints', async ({ page }) => {
+  await page.route('**/*', async route => {
+    const response = await route.fetch();
+    const headers = response.headers();
+    delete headers['cross-origin-opener-policy']; delete headers['cross-origin-embedder-policy'];
+    await route.fulfill({ response, headers });
+  });
+  await ready(page);
+  expect(await page.evaluate(() => crossOriginIsolated)).toBe(false);
+  for (let step = 1; step <= 5; step++) {
+    await page.locator('#step').click();
+    await expect(page.locator('#tick-value')).toHaveText((step * 2000).toLocaleString('en-US'));
+  }
+  await page.locator('#tab-record').click();
+  await expect(page.locator('#capability-summary')).toContainText('double-buffer-transfer');
+  const saved = page.waitForEvent('download'); await page.locator('#save-snapshot').click();
+  const path = await (await saved).path();
+  const expected = new Simulation(); expected.advance(10000);
+  expect(digest(await readFile(path!))).toBe(digest(expected.snapshot()));
+  await expect(page.locator('#error-banner')).toBeHidden();
 });
 
 test('practice controls, interventions and pause operate on the live worker', async ({ page }) => {

@@ -2,7 +2,7 @@ import ts from 'typescript';
 
 export interface Violation { file: string; line: number; rule: string; detail: string }
 const banned = new Set(['globalThis', 'window', 'self', 'document', 'process', 'fetch', 'WebSocket', 'XMLHttpRequest', 'eval', 'Function', 'require', 'Date', 'performance', 'crypto', 'worldState', 'groundTruth', 'oracle', 'foodPosition']);
-const allowedImports = new Set(['./ledger.ts', './metabolism.ts', './adapter.ts', '../core/math.ts']);
+const allowedImports = new Set(['./ledger.ts', './metabolism.ts', './chemistry.ts', './adapter.ts', '../core/math.ts']);
 
 /** A bounded lint gate, not an adversarial sandbox or proof of originality. */
 export function scanCreatureSource(text: string, file = 'creature.ts'): Violation[] {

@@ -1,4 +1,7 @@
 import type { MilestoneStatus } from './spec/status.ts';
+import type { BackendCapabilities } from './core/capabilities.ts';
+import type { TelemetrySchema } from './core/telemetry-codec.ts';
+import type { TransferTelemetryFrame } from './core/telemetry-transport.ts';
 
 export interface Telemetry {
   tick: number; timeSeconds: number; seed: number; running: boolean; speed: number;
@@ -10,8 +13,12 @@ export interface Telemetry {
 export type WorkerInput = { type: 'run' | 'pause' | 'step' | 'snapshot' }
   | { type: 'reset'; seed: number } | { type: 'speed'; value: number }
   | { type: 'food'; enabled: boolean } | { type: 'lesion'; name: string }
-  | { type: 'restore'; bytes: Uint8Array };
-export type WorkerOutput = { type: 'telemetry'; data: Telemetry }
+  | { type: 'restore'; bytes: Uint8Array }
+  | { type: 'telemetry-return'; slot: number; sequence: number; buffer: ArrayBuffer };
+export type WorkerOutput = { type: 'telemetry-init'; schema: TelemetrySchema; sharedBuffer?: SharedArrayBuffer }
+  | { type: 'telemetry-frame'; frame: TransferTelemetryFrame }
   | { type: 'snapshot'; bytes: Uint8Array; hash: string; tick: number }
   | { type: 'milestones'; data: MilestoneStatus[] }
+  | { type: 'capabilities'; data: BackendCapabilities }
+  | { type: 'backend-status'; backend: 'js-reference'; reason: string }
   | { type: 'error'; message: string };

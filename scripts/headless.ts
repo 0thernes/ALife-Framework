@@ -5,6 +5,7 @@ import { platform, arch, cpus } from 'node:os';
 import { Simulation } from '../src/simulation.ts';
 import { qualification } from '../src/spec/status.ts';
 import { encodeXorDiff } from '../src/core/snapshot.ts';
+import { storeEvidence } from './evidence-store.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const output = resolve(root, 'artifacts');
@@ -61,7 +62,7 @@ const report = {
   limits: ['Practice-only prototype; no held-out seeds consumed.', 'Energy accounting is not a chemical mass-balance proof.', 'No cross-OS parity, WASM/GPU, embodied creature, biological effect-size qualification or whole-framework release claim.'],
 };
 await mkdir(output, { recursive: true });
-await writeFile(join(output, 'foundation-run.json'), JSON.stringify(report, null, 2) + '\n');
+await storeEvidence(output, 'foundation-run', report);
 await writeFile(join(output, 'foundation-checkpoint.alifebin'), baseline);
 console.log(JSON.stringify({ ...report, sourceFiles: `${inputs.length} hashed input files (see artifacts/foundation-run.json)` }, null, 2));
 if (!replayEqual || !observerEqual || !leakRejected || telemetry.relativeDrift >= 1e-12) process.exitCode = 1;

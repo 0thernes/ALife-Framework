@@ -1,9 +1,11 @@
 import { arenaByteLength, arenaViews, createArena, MAX_ARENA_BYTES } from './arena.ts';
-import type { Arena } from './arena.ts';
+import type { Arena, MemoryBackend } from './arena.ts';
 import { MATH_VERSION } from './math.ts';
 import { RNG_VERSION } from './philox.ts';
 
-export const SNAPSHOT_VERSION = 1;
+// Version 2 introduced chemistry state; version 3 changes canonical physiology
+// integration to five 10ms microsteps per 50ms gear. Old dynamics fail closed.
+export const SNAPSHOT_VERSION = 3;
 export const SNAPSHOT_HEADER_BYTES = 48;
 const MAGIC = [65, 76, 73, 70, 69, 66, 73, 78]; // ALIFEBIN
 const DIFF_MAGIC = [65, 76, 73, 70, 69, 88, 79, 82]; // ALIFEXOR
@@ -21,6 +23,7 @@ export function crc32(bytes: Uint8Array, zeroStart = -1, zeroEnd = -1): number {
 }
 
 export function encodeSnapshot(arena: Arena, metadata: { tick: number; seed: number }): Uint8Array {
+  arena.wasmMemory?.assertStable();
   if (!Number.isInteger(metadata.tick) || metadata.tick < 0 || metadata.tick > 0xffffffff ||
       !Number.isInteger(metadata.seed) || metadata.seed < 0 || metadata.seed > 0xffffffff) {
     throw new RangeError('Snapshot tick and seed must be uint32');
@@ -39,7 +42,7 @@ export function encodeSnapshot(arena: Arena, metadata: { tick: number; seed: num
   data.setUint32(32, arena.counts.vertices, true);
   data.setUint32(36, arena.byteLength, true);
   for (const view of arenaViews(arena)) {
-    const start = SNAPSHOT_HEADER_BYTES + view.byteOffset;
+    const start = SNAPSHOT_HEADER_BYTES + view.byteOffset - arena.byteOffset;
     if (view instanceof Float64Array) {
       for (let i = 0; i < view.length; i++) {
         if (!Number.isFinite(view[i])) throw new Error('Cannot snapshot non-finite state');
@@ -53,7 +56,7 @@ export function encodeSnapshot(arena: Arena, metadata: { tick: number; seed: num
   return bytes;
 }
 
-export function decodeSnapshot(bytes: Uint8Array): { arena: Arena; tick: number; seed: number } {
+export function decodeSnapshot(bytes: Uint8Array, options: { memoryBackend?: MemoryBackend } = {}): { arena: Arena; tick: number; seed: number } {
   if (bytes.length < SNAPSHOT_HEADER_BYTES || bytes.length > MAX_SNAPSHOT_BYTES) throw new Error('Invalid snapshot size');
   const data = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   for (let i = 0; i < MAGIC.length; i++) if (bytes[i] !== MAGIC[i]) throw new Error('Invalid .alifebin magic');
@@ -64,9 +67,9 @@ export function decodeSnapshot(bytes: Uint8Array): { arena: Arena; tick: number;
   const byteLength = arenaByteLength(counts);
   if (data.getUint32(36, true) !== byteLength || bytes.length !== SNAPSHOT_HEADER_BYTES + byteLength) throw new Error('Snapshot dimensions do not match payload');
   if (data.getUint32(40, true) !== crc32(bytes, 40, 44)) throw new Error('Snapshot checksum mismatch');
-  const arena = createArena(counts);
+  const arena = createArena(counts, options.memoryBackend);
   for (const view of arenaViews(arena)) {
-    const start = SNAPSHOT_HEADER_BYTES + view.byteOffset;
+    const start = SNAPSHOT_HEADER_BYTES + view.byteOffset - arena.byteOffset;
     if (view instanceof Float64Array) {
       for (let i = 0; i < view.length; i++) {
         const value = data.getFloat64(start + i * 8, true);
@@ -78,7 +81,7 @@ export function decodeSnapshot(bytes: Uint8Array): { arena: Arena; tick: number;
     } else view.set(bytes.subarray(start, start + view.byteLength));
   }
   // Reject noncanonical trailing padding rather than silently dropping bytes on re-encode.
-  const paddingStart = arena.lesionMask.byteOffset + arena.lesionMask.byteLength;
+  const paddingStart = arena.lesionMask.byteOffset + arena.lesionMask.byteLength - arena.byteOffset;
   for (let i = paddingStart; i < arena.byteLength; i++) if (bytes[SNAPSHOT_HEADER_BYTES + i] !== 0) throw new Error('Noncanonical snapshot padding');
   return { arena, tick: data.getUint32(16, true), seed: data.getUint32(20, true) };
 }

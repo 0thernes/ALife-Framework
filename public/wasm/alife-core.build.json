@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "scope": "Default-shape bootstrap simulation: Philox, scheduler, compensated ledger, metabolism and conserved-moiety chemistry; full v3 framework remains incomplete",
+  "rustc": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.94.1\nLLVM version: 21.1.8",
+  "cargo": "cargo 1.94.1 (29ea6fb6a 2026-03-24)",
+  "target": "wasm32-unknown-unknown",
+  "sourceHashes": {
+    "Cargo.toml": "7631a3b01fcfe15f0e9570b5bde596fa848be8d324311a6aba1da9a3740e4b17",
+    "Cargo.lock": "173a7885d681b4965ea034b7726f72984656e39bd2d3b3d5f0d424aa9db0b11a",
+    "rust-toolchain.toml": "850402ae19ed6e0b0dda29d0ef0ee7803c492203d4aa60cd567e5283f070a140",
+    ".cargo/config.toml": "50b6c64a0b6f7bbe9746b6fe702ac2ce46638f89bb5b5f3746dd9972ef599598",
+    "src/lib.rs": "1ef70bc1b113a83c091c0a0f9b82d892b6585f9c910d7579c5f8d808614ede18",
+    "src/state.rs": "da7c1470528aa54a8e64cab55c9319f18d093d924e58ac5843e207d86c3a8ef5"
+  },
+  "wasmSha256": "18b776a2d4c4dfeab363ec00e50dff47c4699fb6721774d83f6aa32d52a06f4d",
+  "wasmBytes": 27256,
+  "sameHostIndependentBuildsMatch": true,
+  "imports": [],
+  "exports": [
+    {
+      "name": "memory",
+      "kind": "memory"
+    },
+    {
+      "name": "alife_advance",
+      "kind": "function"
+    },
+    {
+      "name": "alife_arena_len",
+      "kind": "function"
+    },
+    {
+      "name": "alife_arena_ptr",
+      "kind": "function"
+    },
+    {
+      "name": "alife_gear_due",
+      "kind": "function"
+    },
+    {
+      "name": "alife_initialize",
+      "kind": "function"
+    },
+    {
+      "name": "alife_philox_word",
+      "kind": "function"
+    },
+    {
+      "name": "alife_kernel_abi_version",
+      "kind": "function"
+    },
+    {
+      "name": "alife_random_uint32",
+      "kind": "function"
+    },
+    {
+      "name": "alife_restore_metadata",
+      "kind": "function"
+    },
+    {
+      "name": "alife_seed",
+      "kind": "function"
+    },
+    {
+      "name": "alife_set_food",
+      "kind": "function"
+    },
+    {
+      "name": "alife_set_lesion",
+      "kind": "function"
+    },
+    {
+      "name": "alife_sqrt",
+      "kind": "function"
+    },
+    {
+      "name": "alife_state_schema_version",
+      "kind": "function"
+    },
+    {
+      "name": "alife_tick",
+      "kind": "function"
+    },
+    {
+      "name": "alife_validate",
+      "kind": "function"
+    },
+    {
+      "name": "alife_rng_address_version",
+      "kind": "function"
+    },
+    {
+      "name": "__data_end",
+      "kind": "global"
+    },
+    {
+      "name": "__heap_base",
+      "kind": "global"
+    }
+  ],
+  "structuralAudit": {
+    "disassembler": "LLVM (http://llvm.org/):",
+    "decodedFunctions": 27,
+    "decodedInstructions": 9375,
+    "memoryGrowInstructions": 0,
+    "tableGrowInstructions": 0,
+    "wasmGcAllocationInstructions": 0,
+    "directCallGraphAcyclic": true,
+    "maxDirectCallDepth": 5,
+    "indirectCalls": 0,
+    "memoryLimits": {
+      "initialPages": 1,
+      "maximumPages": 1
+    },
+    "reservedStackBytes": 32768,
+    "arenaByteOffset": 33608,
+    "arenaBytes": 21936,
+    "disassemblySha256": "eeb6d1ec58678380407c6d4b86f68d4486fca539dd40be51603725d32dbb6ff2",
+    "disassemblyArtifact": "artifacts/wasm/alife-core.disassembly.txt",
+    "scope": "No dynamic WASM heap in the decoded import-free kernel. This does not prove zero host JS allocations, or qualify unimplemented full-framework capacity."
+  },
+  "allocationStructure": "no_std, no dependencies, no alloc crate, no allocator, fixed static arena and stack; fixed 64KiB module memory"
+}

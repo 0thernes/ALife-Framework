@@ -1,0 +1,1207 @@
+{
+  "schema": "alife-evidence-run/v1",
+  "generatedAt": "2026-11-12T03:31:35.988Z",
+  "outcome": "measured",
+  "before": {
+    "sources": [
+      {
+        "path": "kernels/wasm-core/.cargo/config.toml",
+        "sha256": "50b6c64a0b6f7bbe9746b6fe702ac2ce46638f89bb5b5f3746dd9972ef599598"
+      },
+      {
+        "path": "kernels/wasm-core/.gitignore",
+        "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.lock",
+        "sha256": "173a7885d681b4965ea034b7726f72984656e39bd2d3b3d5f0d424aa9db0b11a"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.toml",
+        "sha256": "7631a3b01fcfe15f0e9570b5bde596fa848be8d324311a6aba1da9a3740e4b17"
+      },
+      {
+        "path": "kernels/wasm-core/rust-toolchain.toml",
+        "sha256": "850402ae19ed6e0b0dda29d0ef0ee7803c492203d4aa60cd567e5283f070a140"
+      },
+      {
+        "path": "kernels/wasm-core/src/lib.rs",
+        "sha256": "1ef70bc1b113a83c091c0a0f9b82d892b6585f9c910d7579c5f8d808614ede18"
+      },
+      {
+        "path": "kernels/wasm-core/src/state.rs",
+        "sha256": "da7c1470528aa54a8e64cab55c9319f18d093d924e58ac5843e207d86c3a8ef5"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "d3b80286536e7c2ea0352ff405bcc904901ceecc97e08d402e1cb0048405f054"
+      },
+      {
+        "path": "package.json",
+        "sha256": "7124acc3b7dbadd7364031f44b5331d484a708e17c07345a510943ff8e8390a8"
+      },
+      {
+        "path": "public/wasm/alife-core.build.json",
+        "sha256": "95674915d2138a0c50f9a34f88c9d4323aca2cb19eb94e3b05e273e2a4246516"
+      },
+      {
+        "path": "public/wasm/alife-core.wasm",
+        "sha256": "18b776a2d4c4dfeab363ec00e50dff47c4699fb6721774d83f6aa32d52a06f4d"
+      },
+      {
+        "path": "scripts/audit-formats.py",
+        "sha256": "1ef8888b60d5afa75aad858b9ad9f3c01398370da9b55f57cd5421b5d8c74f56"
+      },
+      {
+        "path": "scripts/audit-scope.ts",
+        "sha256": "c093bf0c8a8f1679a4c210ae1f04df9a562f4412b284f18a101be20bffeed903"
+      },
+      {
+        "path": "scripts/benchmark-multirate.ts",
+        "sha256": "854e45e7cb65022c088a147092f2c7df148f4527b067ad01d145c6b299f303b8"
+      },
+      {
+        "path": "scripts/build-wasm.ts",
+        "sha256": "80ec55d0aec3693be836d09495f44744879cb1a976644441c5b65a8ddb83980c"
+      },
+      {
+        "path": "scripts/causal-sweep.ts",
+        "sha256": "07bf09f5c35a5809c7f32b92b4cdc8c18b76402c8b440f00fd7dfbb19a678252"
+      },
+      {
+        "path": "scripts/diagnose-integration.ts",
+        "sha256": "d683b88540a1d6cc1a1d9bae1244b3c6c2f2895ddf36344cc314efdbcb96701a"
+      },
+      {
+        "path": "scripts/evidence-run.ts",
+        "sha256": "f031e3853a4cd9bfc9824efdc2c42b01a5a0dd19b984f936ef49ab6c7f28ed48"
+      },
+      {
+        "path": "scripts/evidence-store.ts",
+        "sha256": "f6c980a77d00caf2297dfd0a98b85eb16f13ffd546ad381a192e03f26812ad7b"
+      },
+      {
+        "path": "scripts/experiment-integration.ts",
+        "sha256": "1dbac7567d1e9fd77a1dd1c36773133b4b18e810a56c125d3ea9b57dbeff0b60"
+      },
+      {
+        "path": "scripts/experiments/midpoint-chemistry.ts",
+        "sha256": "d23878e70a1e8f51a26f25354929a1fd20e6ae7d224a387fd16e1d8df40468f8"
+      },
+      {
+        "path": "scripts/frozen-experiment.ts",
+        "sha256": "04e8c2bc208be8a46c1e2d3ee6c2f2e21b739e8a0eced89eac90229b39181558"
+      },
+      {
+        "path": "scripts/headless.ts",
+        "sha256": "fbfea1f551a2afd562e42237e8681821defcbf02ea156907b9756b8b1d28416c"
+      },
+      {
+        "path": "scripts/import-spec.ts",
+        "sha256": "df1b07f492dfd665b2ae8207743f5e0c958c2796dfeed0b84c9de8e40d36e84a"
+      },
+      {
+        "path": "scripts/pilot-fission.ts",
+        "sha256": "90a08d981a4994ce8185587618fe6e4fbaa34f3c2ba7b64bcc3b711a1302a055"
+      },
+      {
+        "path": "scripts/pilot-physiology.ts",
+        "sha256": "7b8aaf38fa181496517b468781ed99a531d779dc08a1dce7a0ba0910f947aa17"
+      },
+      {
+        "path": "scripts/profile-allocations.ts",
+        "sha256": "af3386d675204fecdf2d84d64acd0cb871698aa0e7cabc6650540459ddb2ede5"
+      },
+      {
+        "path": "scripts/profile-browser-allocations.ts",
+        "sha256": "adea2163f5a35527fcf9372095bc467b8691b7060b30c0acad31d195616905cb"
+      },
+      {
+        "path": "scripts/run-frozen.ts",
+        "sha256": "6f723630887e1137fc144266cea576d2f0f01dab80dc9642ad54771e80e2e857"
+      },
+      {
+        "path": "scripts/scan.ts",
+        "sha256": "a205765902d3032673fea1e246bb809c2087498ac41e81f136dcb91fcf230ec7"
+      },
+      {
+        "path": "scripts/source-policy.ts",
+        "sha256": "c2318133c16a179808f00b8e2f174fb8f459db336b4c277e74cdc6dc69e278fc"
+      },
+      {
+        "path": "src/assays/causal-sweep.ts",
+        "sha256": "424467f89248ad5023d3263dd145872e44e0f3949adfc8eb38d028946225f121"
+      },
+      {
+        "path": "src/assays/convergence.ts",
+        "sha256": "e998703a971b656c4fbb0a838857714f75463d28111560436bbcdbd22609a2d1"
+      },
+      {
+        "path": "src/assays/integration-contract.ts",
+        "sha256": "70bcbfc02f31349e18bb6d1446e2f567006cc15d7a492fbb490586f630082738"
+      },
+      {
+        "path": "src/assays/multirate.ts",
+        "sha256": "1d8b72b9bfc9cfeb43f734746347b42867dc65513c850fa913c1bd28588a74da"
+      },
+      {
+        "path": "src/assays/physiology.ts",
+        "sha256": "1017fe19203f5086cce881f1694cd927b52d2140284a6693e1daf534ade55c87"
+      },
+      {
+        "path": "src/assays/seed-registry.ts",
+        "sha256": "981a8c1b8f57e2fd83de9f6e1803919ab703a0b39a9b05abc4e81d82d7e12a80"
+      },
+      {
+        "path": "src/assays/statistics.ts",
+        "sha256": "1affc14b3a9c81e003f3a32a5ce050b98b8de4310e74c9939915ff1fab3744f8"
+      },
+      {
+        "path": "src/biology/adapter.ts",
+        "sha256": "79ec138b5715842c4be2a2e51e9786182634ac9799a67d6af60ea494817e6d57"
+      },
+      {
+        "path": "src/biology/chemistry.ts",
+        "sha256": "8eda0b149d99054be279ab22dbe5f04f451c0d4e64791d9b59e41db65aadbb50"
+      },
+      {
+        "path": "src/biology/fission.ts",
+        "sha256": "f188f33885783e856978d0a52efa723c48c93c6c070a2b3a71b69bce3fb46386"
+      },
+      {
+        "path": "src/biology/integrator.ts",
+        "sha256": "ed2ed461a9cdc9360dd4572ae59d475ce575bcc0f64f993f89c5e678c8e5835e"
+      },
+      {
+        "path": "src/biology/ledger.ts",
+        "sha256": "912044db9368c4e29fb5f724a7c5792953b1f83e854a13b4650ab4726282904e"
+      },
+      {
+        "path": "src/biology/metabolism.ts",
+        "sha256": "8921825ed2d50748856aa6d628e0145a029632693d97ab9300cbf39aa9c809a3"
+      },
+      {
+        "path": "src/connectome/block-graph.ts",
+        "sha256": "4b2e48a586e58cedc69eddcf8ea6a378fce79369c34be2b4c99b8ec58ecc3882"
+      },
+      {
+        "path": "src/connectome/common.ts",
+        "sha256": "40e118eb0f9b66fdcf2562d98b1836f78750d09613c7506030aeb32851c6d275"
+      },
+      {
+        "path": "src/connectome/csr.ts",
+        "sha256": "b9be1334f1d321d671bc3b6633d88b7df511133225320842f90ea8bfe125c9a1"
+      },
+      {
+        "path": "src/connectome/float16.ts",
+        "sha256": "fd1d176cf966189b54fe1f73c3f6f2e4f588aa8da80137cae566aecc0df31a7b"
+      },
+      {
+        "path": "src/connectome/packed.ts",
+        "sha256": "99842e5e0f61f9fa62d1e95270f997b06980d7084fcc91e50006f9a492a7a6e1"
+      },
+      {
+        "path": "src/core/arena.ts",
+        "sha256": "b9e15691b1abd83c22614bbff121b787c9df3d1733e510c8949875191d925102"
+      },
+      {
+        "path": "src/core/capabilities.ts",
+        "sha256": "d1d0974facecb03940bd5ffbe4acdc5896dfdf029429a9f74342981aaf371e0f"
+      },
+      {
+        "path": "src/core/math.ts",
+        "sha256": "3f35a608abee77d37719c68846749e67ccff081abdbcc868d75e87b10da2214b"
+      },
+      {
+        "path": "src/core/philox.ts",
+        "sha256": "9969bd40f9ba9be11b7e5bdb7067850875ce449774bfe7aa7ab7d032252a833e"
+      },
+      {
+        "path": "src/core/quantum.ts",
+        "sha256": "f36da655ee632c9e45a5027cef53c034b1917faca23e7c6ca3e820ec6b7012f3"
+      },
+      {
+        "path": "src/core/scheduler.ts",
+        "sha256": "d19be9f5c55a8b4e7b562cfd8af264d4659e2962acd22de70fcca936702f5e3f"
+      },
+      {
+        "path": "src/core/seeds.ts",
+        "sha256": "6f5d12871ad06673e3a2d7e94c3950691cbad0fa1317ba10785b07ae506160ea"
+      },
+      {
+        "path": "src/core/snapshot.ts",
+        "sha256": "bd1cb6d06f9f6c05e353fda7063f0c943431ce14974f5bcb42d14aa8cae3230b"
+      },
+      {
+        "path": "src/core/telemetry-codec.ts",
+        "sha256": "12d7d7f119ce3d6c4e5b7f5591e10943e590ad4820437c2205091e3f03f01caa"
+      },
+      {
+        "path": "src/core/telemetry-transport.ts",
+        "sha256": "469f898eb051cf44c6fd76af2481e6b4a1e995f20fcc271d2af7ea263a111212"
+      },
+      {
+        "path": "src/core/wasm-memory.ts",
+        "sha256": "466ab13765e310e5bf9cee7b27ca86f91d66ccb8698696b7d92ea506801a8189"
+      },
+      {
+        "path": "src/core/wasm-runtime.ts",
+        "sha256": "745b3b5f19f8cc4cec54831936f61473d89b00001bd3a93cfdac4ccf94565f50"
+      },
+      {
+        "path": "src/protocol.ts",
+        "sha256": "9a493128c9ff1121d06bfef3973e2e6807d0ace63bdd08b95f240392363fcf44"
+      },
+      {
+        "path": "src/simulation.ts",
+        "sha256": "86395e143ee6016ebadac39333df6398be4a688b463428af924ebfa0611a6755"
+      },
+      {
+        "path": "src/spec/catalogue.json",
+        "sha256": "928717eda53de5155abb1a05f431d0af5470159e7d22df6aae2b3eb7cfacc353"
+      },
+      {
+        "path": "src/spec/scope.ts",
+        "sha256": "0980befcd87c368e3334b5f892f9f57940f5c9234182c7850a97ad2b865e5a60"
+      },
+      {
+        "path": "src/spec/status.ts",
+        "sha256": "6201aca0350a0d9a67bdf5638bbbae1f426d4268816a61fbf50365c8b4e3b0ba"
+      },
+      {
+        "path": "src/ui/app.ts",
+        "sha256": "8b0269c509fb4e02c09d07f940bf5c5ca05dfd7a49822cb28a6b89080198d464"
+      },
+      {
+        "path": "src/ui/styles.css",
+        "sha256": "e93dc7c6dd1f819096bf5cdbf2d48b886c8580d8500b7dddd1052f910114c506"
+      },
+      {
+        "path": "src/worker.ts",
+        "sha256": "b1ef8da0b63611182e0bf6e121c9037e61f3c46e271f77e05e48502e82d420f1"
+      }
+    ],
+    "sourceDigest": "0db59436f354494e6716e55b19c5f1d1dd88305b7e1f4b4c1e85b2768f67f45e"
+  },
+  "after": {
+    "sources": [
+      {
+        "path": "kernels/wasm-core/.cargo/config.toml",
+        "sha256": "50b6c64a0b6f7bbe9746b6fe702ac2ce46638f89bb5b5f3746dd9972ef599598"
+      },
+      {
+        "path": "kernels/wasm-core/.gitignore",
+        "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.lock",
+        "sha256": "173a7885d681b4965ea034b7726f72984656e39bd2d3b3d5f0d424aa9db0b11a"
+      },
+      {
+        "path": "kernels/wasm-core/Cargo.toml",
+        "sha256": "7631a3b01fcfe15f0e9570b5bde596fa848be8d324311a6aba1da9a3740e4b17"
+      },
+      {
+        "path": "kernels/wasm-core/rust-toolchain.toml",
+        "sha256": "850402ae19ed6e0b0dda29d0ef0ee7803c492203d4aa60cd567e5283f070a140"
+      },
+      {
+        "path": "kernels/wasm-core/src/lib.rs",
+        "sha256": "1ef70bc1b113a83c091c0a0f9b82d892b6585f9c910d7579c5f8d808614ede18"
+      },
+      {
+        "path": "kernels/wasm-core/src/state.rs",
+        "sha256": "da7c1470528aa54a8e64cab55c9319f18d093d924e58ac5843e207d86c3a8ef5"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "d3b80286536e7c2ea0352ff405bcc904901ceecc97e08d402e1cb0048405f054"
+      },
+      {
+        "path": "package.json",
+        "sha256": "7124acc3b7dbadd7364031f44b5331d484a708e17c07345a510943ff8e8390a8"
+      },
+      {
+        "path": "public/wasm/alife-core.build.json",
+        "sha256": "95674915d2138a0c50f9a34f88c9d4323aca2cb19eb94e3b05e273e2a4246516"
+      },
+      {
+        "path": "public/wasm/alife-core.wasm",
+        "sha256": "18b776a2d4c4dfeab363ec00e50dff47c4699fb6721774d83f6aa32d52a06f4d"
+      },
+      {
+        "path": "scripts/audit-formats.py",
+        "sha256": "1ef8888b60d5afa75aad858b9ad9f3c01398370da9b55f57cd5421b5d8c74f56"
+      },
+      {
+        "path": "scripts/audit-scope.ts",
+        "sha256": "c093bf0c8a8f1679a4c210ae1f04df9a562f4412b284f18a101be20bffeed903"
+      },
+      {
+        "path": "scripts/benchmark-multirate.ts",
+        "sha256": "854e45e7cb65022c088a147092f2c7df148f4527b067ad01d145c6b299f303b8"
+      },
+      {
+        "path": "scripts/build-wasm.ts",
+        "sha256": "80ec55d0aec3693be836d09495f44744879cb1a976644441c5b65a8ddb83980c"
+      },
+      {
+        "path": "scripts/causal-sweep.ts",
+        "sha256": "07bf09f5c35a5809c7f32b92b4cdc8c18b76402c8b440f00fd7dfbb19a678252"
+      },
+      {
+        "path": "scripts/diagnose-integration.ts",
+        "sha256": "d683b88540a1d6cc1a1d9bae1244b3c6c2f2895ddf36344cc314efdbcb96701a"
+      },
+      {
+        "path": "scripts/evidence-run.ts",
+        "sha256": "f031e3853a4cd9bfc9824efdc2c42b01a5a0dd19b984f936ef49ab6c7f28ed48"
+      },
+      {
+        "path": "scripts/evidence-store.ts",
+        "sha256": "f6c980a77d00caf2297dfd0a98b85eb16f13ffd546ad381a192e03f26812ad7b"
+      },
+      {
+        "path": "scripts/experiment-integration.ts",
+        "sha256": "1dbac7567d1e9fd77a1dd1c36773133b4b18e810a56c125d3ea9b57dbeff0b60"
+      },
+      {
+        "path": "scripts/experiments/midpoint-chemistry.ts",
+        "sha256": "d23878e70a1e8f51a26f25354929a1fd20e6ae7d224a387fd16e1d8df40468f8"
+      },
+      {
+        "path": "scripts/frozen-experiment.ts",
+        "sha256": "04e8c2bc208be8a46c1e2d3ee6c2f2e21b739e8a0eced89eac90229b39181558"
+      },
+      {
+        "path": "scripts/headless.ts",
+        "sha256": "fbfea1f551a2afd562e42237e8681821defcbf02ea156907b9756b8b1d28416c"
+      },
+      {
+        "path": "scripts/import-spec.ts",
+        "sha256": "df1b07f492dfd665b2ae8207743f5e0c958c2796dfeed0b84c9de8e40d36e84a"
+      },
+      {
+        "path": "scripts/pilot-fission.ts",
+        "sha256": "90a08d981a4994ce8185587618fe6e4fbaa34f3c2ba7b64bcc3b711a1302a055"
+      },
+      {
+        "path": "scripts/pilot-physiology.ts",
+        "sha256": "7b8aaf38fa181496517b468781ed99a531d779dc08a1dce7a0ba0910f947aa17"
+      },
+      {
+        "path": "scripts/profile-allocations.ts",
+        "sha256": "af3386d675204fecdf2d84d64acd0cb871698aa0e7cabc6650540459ddb2ede5"
+      },
+      {
+        "path": "scripts/profile-browser-allocations.ts",
+        "sha256": "adea2163f5a35527fcf9372095bc467b8691b7060b30c0acad31d195616905cb"
+      },
+      {
+        "path": "scripts/run-frozen.ts",
+        "sha256": "6f723630887e1137fc144266cea576d2f0f01dab80dc9642ad54771e80e2e857"
+      },
+      {
+        "path": "scripts/scan.ts",
+        "sha256": "a205765902d3032673fea1e246bb809c2087498ac41e81f136dcb91fcf230ec7"
+      },
+      {
+        "path": "scripts/source-policy.ts",
+        "sha256": "c2318133c16a179808f00b8e2f174fb8f459db336b4c277e74cdc6dc69e278fc"
+      },
+      {
+        "path": "src/assays/causal-sweep.ts",
+        "sha256": "424467f89248ad5023d3263dd145872e44e0f3949adfc8eb38d028946225f121"
+      },
+      {
+        "path": "src/assays/convergence.ts",
+        "sha256": "e998703a971b656c4fbb0a838857714f75463d28111560436bbcdbd22609a2d1"
+      },
+      {
+        "path": "src/assays/integration-contract.ts",
+        "sha256": "70bcbfc02f31349e18bb6d1446e2f567006cc15d7a492fbb490586f630082738"
+      },
+      {
+        "path": "src/assays/multirate.ts",
+        "sha256": "1d8b72b9bfc9cfeb43f734746347b42867dc65513c850fa913c1bd28588a74da"
+      },
+      {
+        "path": "src/assays/physiology.ts",
+        "sha256": "1017fe19203f5086cce881f1694cd927b52d2140284a6693e1daf534ade55c87"
+      },
+      {
+        "path": "src/assays/seed-registry.ts",
+        "sha256": "981a8c1b8f57e2fd83de9f6e1803919ab703a0b39a9b05abc4e81d82d7e12a80"
+      },
+      {
+        "path": "src/assays/statistics.ts",
+        "sha256": "1affc14b3a9c81e003f3a32a5ce050b98b8de4310e74c9939915ff1fab3744f8"
+      },
+      {
+        "path": "src/biology/adapter.ts",
+        "sha256": "79ec138b5715842c4be2a2e51e9786182634ac9799a67d6af60ea494817e6d57"
+      },
+      {
+        "path": "src/biology/chemistry.ts",
+        "sha256": "8eda0b149d99054be279ab22dbe5f04f451c0d4e64791d9b59e41db65aadbb50"
+      },
+      {
+        "path": "src/biology/fission.ts",
+        "sha256": "f188f33885783e856978d0a52efa723c48c93c6c070a2b3a71b69bce3fb46386"
+      },
+      {
+        "path": "src/biology/integrator.ts",
+        "sha256": "ed2ed461a9cdc9360dd4572ae59d475ce575bcc0f64f993f89c5e678c8e5835e"
+      },
+      {
+        "path": "src/biology/ledger.ts",
+        "sha256": "912044db9368c4e29fb5f724a7c5792953b1f83e854a13b4650ab4726282904e"
+      },
+      {
+        "path": "src/biology/metabolism.ts",
+        "sha256": "8921825ed2d50748856aa6d628e0145a029632693d97ab9300cbf39aa9c809a3"
+      },
+      {
+        "path": "src/connectome/block-graph.ts",
+        "sha256": "4b2e48a586e58cedc69eddcf8ea6a378fce79369c34be2b4c99b8ec58ecc3882"
+      },
+      {
+        "path": "src/connectome/common.ts",
+        "sha256": "40e118eb0f9b66fdcf2562d98b1836f78750d09613c7506030aeb32851c6d275"
+      },
+      {
+        "path": "src/connectome/csr.ts",
+        "sha256": "b9be1334f1d321d671bc3b6633d88b7df511133225320842f90ea8bfe125c9a1"
+      },
+      {
+        "path": "src/connectome/float16.ts",
+        "sha256": "fd1d176cf966189b54fe1f73c3f6f2e4f588aa8da80137cae566aecc0df31a7b"
+      },
+      {
+        "path": "src/connectome/packed.ts",
+        "sha256": "99842e5e0f61f9fa62d1e95270f997b06980d7084fcc91e50006f9a492a7a6e1"
+      },
+      {
+        "path": "src/core/arena.ts",
+        "sha256": "b9e15691b1abd83c22614bbff121b787c9df3d1733e510c8949875191d925102"
+      },
+      {
+        "path": "src/core/capabilities.ts",
+        "sha256": "d1d0974facecb03940bd5ffbe4acdc5896dfdf029429a9f74342981aaf371e0f"
+      },
+      {
+        "path": "src/core/math.ts",
+        "sha256": "3f35a608abee77d37719c68846749e67ccff081abdbcc868d75e87b10da2214b"
+      },
+      {
+        "path": "src/core/philox.ts",
+        "sha256": "9969bd40f9ba9be11b7e5bdb7067850875ce449774bfe7aa7ab7d032252a833e"
+      },
+      {
+        "path": "src/core/quantum.ts",
+        "sha256": "f36da655ee632c9e45a5027cef53c034b1917faca23e7c6ca3e820ec6b7012f3"
+      },
+      {
+        "path": "src/core/scheduler.ts",
+        "sha256": "d19be9f5c55a8b4e7b562cfd8af264d4659e2962acd22de70fcca936702f5e3f"
+      },
+      {
+        "path": "src/core/seeds.ts",
+        "sha256": "6f5d12871ad06673e3a2d7e94c3950691cbad0fa1317ba10785b07ae506160ea"
+      },
+      {
+        "path": "src/core/snapshot.ts",
+        "sha256": "bd1cb6d06f9f6c05e353fda7063f0c943431ce14974f5bcb42d14aa8cae3230b"
+      },
+      {
+        "path": "src/core/telemetry-codec.ts",
+        "sha256": "12d7d7f119ce3d6c4e5b7f5591e10943e590ad4820437c2205091e3f03f01caa"
+      },
+      {
+        "path": "src/core/telemetry-transport.ts",
+        "sha256": "469f898eb051cf44c6fd76af2481e6b4a1e995f20fcc271d2af7ea263a111212"
+      },
+      {
+        "path": "src/core/wasm-memory.ts",
+        "sha256": "466ab13765e310e5bf9cee7b27ca86f91d66ccb8698696b7d92ea506801a8189"
+      },
+      {
+        "path": "src/core/wasm-runtime.ts",
+        "sha256": "745b3b5f19f8cc4cec54831936f61473d89b00001bd3a93cfdac4ccf94565f50"
+      },
+      {
+        "path": "src/protocol.ts",
+        "sha256": "9a493128c9ff1121d06bfef3973e2e6807d0ace63bdd08b95f240392363fcf44"
+      },
+      {
+        "path": "src/simulation.ts",
+        "sha256": "86395e143ee6016ebadac39333df6398be4a688b463428af924ebfa0611a6755"
+      },
+      {
+        "path": "src/spec/catalogue.json",
+        "sha256": "928717eda53de5155abb1a05f431d0af5470159e7d22df6aae2b3eb7cfacc353"
+      },
+      {
+        "path": "src/spec/scope.ts",
+        "sha256": "0980befcd87c368e3334b5f892f9f57940f5c9234182c7850a97ad2b865e5a60"
+      },
+      {
+        "path": "src/spec/status.ts",
+        "sha256": "6201aca0350a0d9a67bdf5638bbbae1f426d4268816a61fbf50365c8b4e3b0ba"
+      },
+      {
+        "path": "src/ui/app.ts",
+        "sha256": "8b0269c509fb4e02c09d07f940bf5c5ca05dfd7a49822cb28a6b89080198d464"
+      },
+      {
+        "path": "src/ui/styles.css",
+        "sha256": "e93dc7c6dd1f819096bf5cdbf2d48b886c8580d8500b7dddd1052f910114c506"
+      },
+      {
+        "path": "src/worker.ts",
+        "sha256": "b1ef8da0b63611182e0bf6e121c9037e61f3c46e271f77e05e48502e82d420f1"
+      }
+    ],
+    "sourceDigest": "0db59436f354494e6716e55b19c5f1d1dd88305b7e1f4b4c1e85b2768f67f45e"
+  },
+  "sourceStable": true,
+  "error": null,
+  "result": {
+    "schema": "alife-causal-sweep/v1",
+    "partition": "practice",
+    "epsilonKj": 1e-10,
+    "declaredParts": [
+      "digestion",
+      "chemotonA",
+      "chemotonT",
+      "chemotonV",
+      "ketogenesis",
+      "controller",
+      "ttc",
+      "satiation"
+    ],
+    "seeds": [
+      442,
+      446
+    ],
+    "regimes": [
+      {
+        "id": "fed-contact",
+        "seconds": 300,
+        "food": true
+      },
+      {
+        "id": "fasting",
+        "seconds": 600,
+        "food": false
+      },
+      {
+        "id": "fed-load",
+        "seconds": 300,
+        "food": true,
+        "loadAtSeconds": 120,
+        "basalLoadFactor": 1.25
+      }
+    ],
+    "witnesses": [
+      {
+        "part": "digestion",
+        "regime": "fed-contact",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.1204295771219001,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonA",
+        "regime": "fed-contact",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.07909526182751721,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonT",
+        "regime": "fed-contact",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.011858990387413296,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonV",
+        "regime": "fed-contact",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.01206967773219915,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ketogenesis",
+        "regime": "fed-contact",
+        "seed": 442,
+        "output": null,
+        "timeSeconds": null,
+        "maximumAbsoluteDifferenceKj": 0,
+        "aboveEpsilon": false,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "controller",
+        "regime": "fed-contact",
+        "seed": 442,
+        "output": "blood",
+        "timeSeconds": 223,
+        "maximumAbsoluteDifferenceKj": 0.0015531107962215157,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ttc",
+        "regime": "fed-contact",
+        "seed": 442,
+        "output": null,
+        "timeSeconds": null,
+        "maximumAbsoluteDifferenceKj": 0,
+        "aboveEpsilon": false,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "satiation",
+        "regime": "fed-contact",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.10120667557218573,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "digestion",
+        "regime": "fed-contact",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.12080374930408125,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonA",
+        "regime": "fed-contact",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.08052654519889171,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonT",
+        "regime": "fed-contact",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.012100541573393575,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonV",
+        "regime": "fed-contact",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.012309035248536021,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ketogenesis",
+        "regime": "fed-contact",
+        "seed": 446,
+        "output": null,
+        "timeSeconds": null,
+        "maximumAbsoluteDifferenceKj": 0,
+        "aboveEpsilon": false,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "controller",
+        "regime": "fed-contact",
+        "seed": 446,
+        "output": "blood",
+        "timeSeconds": 251,
+        "maximumAbsoluteDifferenceKj": 0.0015182213463296249,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ttc",
+        "regime": "fed-contact",
+        "seed": 446,
+        "output": null,
+        "timeSeconds": null,
+        "maximumAbsoluteDifferenceKj": 0,
+        "aboveEpsilon": false,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "satiation",
+        "regime": "fed-contact",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.1018931942647733,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "digestion",
+        "regime": "fasting",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 316,
+        "maximumAbsoluteDifferenceKj": 0.04000030972446612,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonA",
+        "regime": "fasting",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 24,
+        "maximumAbsoluteDifferenceKj": 0.0040504123635962674,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonT",
+        "regime": "fasting",
+        "seed": 442,
+        "output": "tissue",
+        "timeSeconds": 404,
+        "maximumAbsoluteDifferenceKj": 0.00001734176146067634,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonV",
+        "regime": "fasting",
+        "seed": 442,
+        "output": "tissue",
+        "timeSeconds": 600,
+        "maximumAbsoluteDifferenceKj": 0.0005127775752090113,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ketogenesis",
+        "regime": "fasting",
+        "seed": 442,
+        "output": "tissue",
+        "timeSeconds": 403,
+        "maximumAbsoluteDifferenceKj": 0.06353801855594507,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "controller",
+        "regime": "fasting",
+        "seed": 442,
+        "output": "tissue",
+        "timeSeconds": 595,
+        "maximumAbsoluteDifferenceKj": 0.0046153846153821065,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ttc",
+        "regime": "fasting",
+        "seed": 442,
+        "output": null,
+        "timeSeconds": null,
+        "maximumAbsoluteDifferenceKj": 0,
+        "aboveEpsilon": false,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "satiation",
+        "regime": "fasting",
+        "seed": 442,
+        "output": null,
+        "timeSeconds": null,
+        "maximumAbsoluteDifferenceKj": 0,
+        "aboveEpsilon": false,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "digestion",
+        "regime": "fasting",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 316,
+        "maximumAbsoluteDifferenceKj": 0.04000030972446612,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonA",
+        "regime": "fasting",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 24,
+        "maximumAbsoluteDifferenceKj": 0.0040504123635962674,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonT",
+        "regime": "fasting",
+        "seed": 446,
+        "output": "tissue",
+        "timeSeconds": 404,
+        "maximumAbsoluteDifferenceKj": 0.00001734176146067634,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonV",
+        "regime": "fasting",
+        "seed": 446,
+        "output": "tissue",
+        "timeSeconds": 600,
+        "maximumAbsoluteDifferenceKj": 0.0005127775752090113,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ketogenesis",
+        "regime": "fasting",
+        "seed": 446,
+        "output": "tissue",
+        "timeSeconds": 403,
+        "maximumAbsoluteDifferenceKj": 0.06353801855594507,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "controller",
+        "regime": "fasting",
+        "seed": 446,
+        "output": "tissue",
+        "timeSeconds": 595,
+        "maximumAbsoluteDifferenceKj": 0.0046153846153821065,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ttc",
+        "regime": "fasting",
+        "seed": 446,
+        "output": null,
+        "timeSeconds": null,
+        "maximumAbsoluteDifferenceKj": 0,
+        "aboveEpsilon": false,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "satiation",
+        "regime": "fasting",
+        "seed": 446,
+        "output": null,
+        "timeSeconds": null,
+        "maximumAbsoluteDifferenceKj": 0,
+        "aboveEpsilon": false,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "digestion",
+        "regime": "fed-load",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.10027908001749523,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonA",
+        "regime": "fed-load",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.07847842875430615,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonT",
+        "regime": "fed-load",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.011863565184871347,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonV",
+        "regime": "fed-load",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.012074369014093103,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ketogenesis",
+        "regime": "fed-load",
+        "seed": 442,
+        "output": "tissue",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.0018437762251455325,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "controller",
+        "regime": "fed-load",
+        "seed": 442,
+        "output": "blood",
+        "timeSeconds": 223,
+        "maximumAbsoluteDifferenceKj": 0.0026831793939753046,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ttc",
+        "regime": "fed-load",
+        "seed": 442,
+        "output": null,
+        "timeSeconds": null,
+        "maximumAbsoluteDifferenceKj": 0,
+        "aboveEpsilon": false,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "satiation",
+        "regime": "fed-load",
+        "seed": 442,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.10059155583124037,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "digestion",
+        "regime": "fed-load",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.10065288127194681,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonA",
+        "regime": "fed-load",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.07991008857750924,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonT",
+        "regime": "fed-load",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.012105305999347421,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "chemotonV",
+        "regime": "fed-load",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.012313918903639087,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ketogenesis",
+        "regime": "fed-load",
+        "seed": 446,
+        "output": "tissue",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.0017748071422462597,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "controller",
+        "regime": "fed-load",
+        "seed": 446,
+        "output": "blood",
+        "timeSeconds": 228,
+        "maximumAbsoluteDifferenceKj": 0.0026308932190898804,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "ttc",
+        "regime": "fed-load",
+        "seed": 446,
+        "output": null,
+        "timeSeconds": null,
+        "maximumAbsoluteDifferenceKj": 0,
+        "aboveEpsilon": false,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      },
+      {
+        "part": "satiation",
+        "regime": "fed-load",
+        "seed": 446,
+        "output": "stores",
+        "timeSeconds": 300,
+        "maximumAbsoluteDifferenceKj": 0.1012784804318387,
+        "aboveEpsilon": true,
+        "baselineSurvived": true,
+        "perturbedSurvived": true
+      }
+    ],
+    "results": [
+      {
+        "part": "digestion",
+        "causalWitnessFound": true,
+        "witnessingTrials": 6,
+        "totalTrials": 6
+      },
+      {
+        "part": "chemotonA",
+        "causalWitnessFound": true,
+        "witnessingTrials": 6,
+        "totalTrials": 6
+      },
+      {
+        "part": "chemotonT",
+        "causalWitnessFound": true,
+        "witnessingTrials": 6,
+        "totalTrials": 6
+      },
+      {
+        "part": "chemotonV",
+        "causalWitnessFound": true,
+        "witnessingTrials": 6,
+        "totalTrials": 6
+      },
+      {
+        "part": "ketogenesis",
+        "causalWitnessFound": true,
+        "witnessingTrials": 4,
+        "totalTrials": 6
+      },
+      {
+        "part": "controller",
+        "causalWitnessFound": true,
+        "witnessingTrials": 6,
+        "totalTrials": 6
+      },
+      {
+        "part": "ttc",
+        "causalWitnessFound": false,
+        "witnessingTrials": 0,
+        "totalTrials": 6
+      },
+      {
+        "part": "satiation",
+        "causalWitnessFound": true,
+        "witnessingTrials": 4,
+        "totalTrials": 6
+      }
+    ],
+    "allDeclaredPartsHaveWitness": false,
+    "qualification": false,
+    "limitations": [
+      "Witnesses show a downstream trajectory difference, not beneficial effect, necessity or statistical significance.",
+      "No witness means not established in these finite regimes; it is not a universal proof that a part is cosmetic.",
+      "The foundation inventory covers eight implemented lesion-selectable physiological mechanisms. Reserved brain/body arrays and future source parts are not declared active.",
+      "Interventions are trusted assay code; the API cannot prove that a caller avoided directly writing a measured output. Review the registered interventions.",
+      "No protected seeds or automatic milestone promotion are used."
+    ]
+  },
+  "durability": "File contents are fsynced before atomic publication. Directory sync is best effort where supported; this is not a trusted external archive.",
+  "frozenExecution": {
+    "id": "619327ae-b80c-42ea-bd7e-1e6b93c8a6de",
+    "snapshot": "Z:\\[Vibe Coded (AI)]\\CLAUDECODE\\ALife-Framework\\artifacts\\frozen-runs\\619327ae-b80c-42ea-bd7e-1e6b93c8a6de\\source",
+    "manifest": {
+      "sha256": "19de4b7cedd931340c83fb892e574d917a572b6ef03782e212adcecea9865395",
+      "historyPath": "Z:\\[Vibe Coded (AI)]\\CLAUDECODE\\ALife-Framework\\artifacts\\frozen-runs\\619327ae-b80c-42ea-bd7e-1e6b93c8a6de\\history\\frozen-inputs\\19de4b7cedd931340c83fb892e574d917a572b6ef03782e212adcecea9865395.json",
+      "latestPath": "Z:\\[Vibe Coded (AI)]\\CLAUDECODE\\ALife-Framework\\artifacts\\frozen-runs\\619327ae-b80c-42ea-bd7e-1e6b93c8a6de\\frozen-inputs.json"
+    },
+    "sourceImmutableDuringRun": true
+  }
+}

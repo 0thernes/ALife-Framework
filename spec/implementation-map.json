@@ -1,0 +1,224 @@
+[
+  {
+    "sourceKey": "/milestones_dag_100/0",
+    "implementation": [
+      "src/core/arena.ts",
+      "src/core/wasm-memory.ts",
+      "src/core/wasm-runtime.ts",
+      "kernels/wasm-core/src/lib.rs",
+      "scripts/build-wasm.ts",
+      "scripts/profile-allocations.ts",
+      "scripts/profile-browser-allocations.ts"
+    ],
+    "tests": [
+      "tests/core-arena.test.ts",
+      "tests/core-memory.test.ts",
+      "tests/core-wasm-runtime.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Compiled fixed-shape kernel has structural no-dynamic-WASM-heap audit; Node/Chrome warmed samples are zero. Full capacity and independent platforms remain unqualified."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/1",
+    "implementation": [
+      "src/core/philox.ts"
+    ],
+    "tests": [
+      "tests/core-philox.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Only the declared bounded address contract is tested; whole-system reproducibility has separate gates."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/2",
+    "implementation": [
+      "src/core/seeds.ts",
+      "src/assays/seed-registry.ts",
+      "scripts/source-policy.ts"
+    ],
+    "tests": [
+      "tests/assays-seeds.test.ts",
+      "tests/policy.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Durable seed consumption and AST lint are tested. Protected frozen runner and OS isolation remain open."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/3",
+    "implementation": [
+      "src/biology/ledger.ts"
+    ],
+    "tests": [
+      "tests/biology-ledger.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Energy accounting does not alone prove chemical mass closure."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/4",
+    "implementation": [
+      "src/core/scheduler.ts",
+      "src/biology/integrator.ts",
+      "src/assays/multirate.ts",
+      "src/assays/convergence.ts",
+      "scripts/benchmark-multirate.ts"
+    ],
+    "tests": [
+      "tests/core-arena.test.ts",
+      "tests/multirate.test.ts",
+      "tests/biology-integrator.test.ts",
+      "tests/assays-convergence.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Bounded10ms substeps repair observed false-survival cases; full-state component convergence still fails. Future body/brain coupling remains absent."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/5",
+    "implementation": [
+      "src/core/snapshot.ts"
+    ],
+    "tests": [
+      "tests/core-snapshot.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Cross-OS comparison and general checkpoint bound remain unqualified."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/6",
+    "implementation": [
+      "src/core/quantum.ts",
+      "src/core/quantum-operations.ts"
+    ],
+    "tests": [
+      "tests/core-arena.test.ts",
+      "tests/core-quantum-operations.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Bounded registers and coherent/dephased controls tested; no organism coupling, ATP debit, snapshot integration or qualified assay."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/7",
+    "implementation": [
+      "src/biology/adapter.ts"
+    ],
+    "tests": [
+      "tests/biology-adapter.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Complete organ integration and permissions pending."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/8",
+    "implementation": [
+      "src/assays/causal-sweep.ts",
+      "scripts/causal-sweep.ts",
+      "scripts/frozen-experiment.ts"
+    ],
+    "tests": [
+      "tests/assays-causal-sweep.test.ts",
+      "tests/frozen-experiment.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "7 of8 implemented mechanisms have downstream witnesses across tested regimes; TTC0 of6. No all-parts or protected causal qualification."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/9",
+    "implementation": [
+      "scripts/source-policy.ts"
+    ],
+    "tests": [
+      "tests/policy.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Static lint is not isolation or full negative-mutant acceptance."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/10",
+    "implementation": [
+      "src/biology/chemistry.ts",
+      "src/biology/fission.ts",
+      "scripts/pilot-fission.ts"
+    ],
+    "tests": [
+      "tests/biology-chemistry.test.ts",
+      "tests/biology-fission.test.ts",
+      "tests/biology-fission-pilot.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Actual conserving two-cell fission and24practice pairs; no protected promotion or interactive spatial population."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/11",
+    "implementation": [
+      "src/biology/metabolism.ts"
+    ],
+    "tests": [
+      "tests/biology-metabolism.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Whole prerequisite chain and biological calibration remain open."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/12",
+    "implementation": [
+      "src/biology/metabolism.ts"
+    ],
+    "tests": [
+      "tests/biology-metabolism.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Specified protein-sparing paired effect remains unqualified."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/13",
+    "implementation": [
+      "src/biology/metabolism.ts"
+    ],
+    "tests": [
+      "tests/biology-metabolism.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Specified basal-load clamp assay remains unqualified."
+    ]
+  },
+  {
+    "sourceKey": "/milestones_dag_100/14",
+    "implementation": [
+      "src/biology/metabolism.ts"
+    ],
+    "tests": [
+      "tests/biology-metabolism.test.ts"
+    ],
+    "status": "partial",
+    "limits": [
+      "Embodied foraging and paired hypoglycemia test remain open."
+    ]
+  }
+]

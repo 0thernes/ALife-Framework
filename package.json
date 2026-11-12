@@ -17,7 +17,15 @@
     "headless": "node scripts/headless.ts",
     "verify": "npm run check && npm test && npm run scan && npm run build && npm run headless",
     "spec:import": "node scripts/import-spec.ts",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "audit:scope": "node scripts/audit-scope.ts",
+    "benchmark:multirate": "node scripts/benchmark-multirate.ts",
+    "assay:pilot": "node scripts/pilot-physiology.ts",
+    "assay:fission": "node scripts/pilot-fission.ts",
+    "assay:causal": "node scripts/causal-sweep.ts",
+    "assay:frozen": "node scripts/run-frozen.ts",
+    "profile:allocations": "node scripts/profile-allocations.ts",
+    "wasm:build": "node scripts/build-wasm.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",

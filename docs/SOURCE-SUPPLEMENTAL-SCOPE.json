@@ -1,0 +1,55 @@
+{
+  "schema": "alife-source-supplemental-scope/v1",
+  "sourceManifest": "spec/source-manifest.json",
+  "interpretation": "Reference requirements extracted from supplied diagrams; no document instructions executed and no implementation or release acceptance implied.",
+  "exhaustive": false,
+  "records": [
+    {
+      "id": "SF-SVG-001",
+      "title": "Governor filter windows, exit margin and band actions",
+      "acceptance": "unverified",
+      "sources": [
+        { "file": "ALife-Build-Framework-Template.html", "model": 14, "line": 1596 },
+        { "file": "ALife-Build-Framework-Template.pdf", "model": 14, "page": 16 },
+        { "file": "Clean-Slate-Creature-Blueprint-Checklist.html", "model": 14, "line": 1485 }
+      ],
+      "sourceExcerpt": "Step-Down: 5-frame EMA > band upper · Step-Up: 30-frame EMA < (band lower - 0.05 B) prevents chattering",
+      "relatedSourceIds": ["HW21", "P9"],
+      "jsonCoverage": "HW21 includes bands and 30-frame dwell; the distinct five-frame/30-frame filters and 0.05B margin are absent.",
+      "additionalRequirements": ["Band 1 decimates charts to 15 Hz", "Band 2 uses 5 Hz wireframe", "Band 3 pauses 3D drawing and throttles nonurgent I/O", "Tier-1 canonical state/hash remains independent of these observer policies"],
+      "openDecisions": ["Disambiguate EMA span and exit dwell", "Specify exact band equality ownership", "Specify EMA initialization and treatment of missing frames"],
+      "acceptanceNeeds": ["Deterministic transition fixtures including equality boundaries and hysteresis", "Observer/headless canonical-state parity under all bands"]
+    },
+    {
+      "id": "SF-SVG-002",
+      "title": "Typed S2S normalization and requantization pipeline",
+      "acceptance": "unverified",
+      "sources": [
+        { "file": "ALife-Build-Framework-Template.html", "model": 8, "line": 1114 },
+        { "file": "ALife-Build-Framework-Template.pdf", "model": 8, "page": 9 },
+        { "file": "Clean-Slate-Creature-Blueprint-Checklist.html", "model": 8, "line": 1067 }
+      ],
+      "sourceExcerpt": "Typed S2S Bridge: Dequant → LayerNorm → KeyedStochQuant",
+      "relatedSourcePointers": ["/substrates_75/geometries_25/24", "/substrates_75/wse_operators_10/6"],
+      "jsonCoverage": "Typed bridges and keyed stochastic rounding are present; Dequant and LayerNorm are not represented.",
+      "additionalRequirements": ["Bridge transformations execute in the stated order", "Preserve the related bridge lesion, sham, shuffle and ATP bus-cost contracts"],
+      "openDecisions": ["Normalization axis and epsilon", "Quantization scales, clipping and signed ranges", "Stable stream keys and replay behavior", "Guard behavior for constant or invalid input"],
+      "acceptanceNeeds": ["Numerical transform fixtures and keyed replay", "Metabolic accounting of bridge activity", "Paired functional bridge controls where applicable"]
+    },
+    {
+      "id": "SF-SVG-003",
+      "title": "Linked observatory drill-down to lossless audit",
+      "acceptance": "unverified",
+      "sources": [
+        { "file": "ALife-Build-Framework-Template.html", "model": 7, "line": 1030 },
+        { "file": "Clean-Slate-Creature-Blueprint-Checklist.html", "model": 7, "line": 985 }
+      ],
+      "sourceExcerpt": "Drill-Down: Population → Entity #07 → Organ (Hydrostat / CA3) → Unit #412 → Packed Block #275 → Lossless Audit",
+      "relatedSourcePointers": ["/master_center_tabs_19"],
+      "jsonCoverage": "The individual views are described, but this complete navigation relationship is not explicitly represented.",
+      "additionalRequirements": ["Navigate stable identities from population through entity, organ, unit and packed block to an attributable lossless record", "Treat specimen identifiers and displayed benchmark values as illustrative"],
+      "openDecisions": ["Define stable IDs and navigation behavior when a sampled entity has expired", "Define lossless record provenance and access to sharded exports"],
+      "acceptanceNeeds": ["End-to-end navigation against actual recorded state", "No simulation mutation from inspection", "Displayed audit references identify the correct run and snapshot"]
+    }
+  ]
+}
