@@ -30,9 +30,18 @@ import {
   summarizeHybridCube,
 } from '../substrates/catalogue-cube.ts';
 import { WSE_OPERATORS_10, WeightSpaceEngine } from '../wse/weight-space-engine.ts';
-import { evaluateConsciousnessScorecard } from './consciousness-scorecard.ts';
+import {
+  evaluateConsciousnessScorecard,
+  type ButlinProfileVector,
+  type MirrorVerificationRecord,
+} from './consciousness-scorecard.ts';
 import { runPlantedMutantSuite } from './mutant-gate.ts';
-import { evaluateAllSuites825, type MasterCheckSpec } from './phenome-suites-runner.ts';
+import {
+  evaluateAllSuites825,
+  type MasterCheckSpec,
+  type MasterSuiteId,
+  type SuiteQualificationSummary,
+} from './phenome-suites-runner.ts';
 import { runPhysiologyPilot } from './physiology.ts';
 import { SeedRegistry } from './seed-registry.ts';
 
@@ -72,9 +81,13 @@ export interface ReleaseQualificationReport {
   gatesTotalCount: 13;
   suiteChecksPassed: number;
   suiteChecksTotal: 825;
+  suiteBreakdown: Record<MasterSuiteId, { passed: number; total: number; pairedSeeds: number; fwerM: number; maxHolmP: number; minDeltaPair: number }>;
+  butlinProfileF10: ButlinProfileVector;
+  mirrors5: MirrorVerificationRecord[];
   mirrorsVerifiedCount: number;
   milestonesQualifiedCount: number;
   gates: GateVerificationResult[];
+  fullSuitesDetail?: Record<MasterSuiteId, SuiteQualificationSummary>;
 }
 
 function freshLedger(): EnergyLedger {
@@ -108,6 +121,7 @@ const CREATURE_DIRECTORIES = [
   'src/selfhood',
   'src/ontogeny',
   'src/ecology',
+  'src/entity',
 ];
 
 const CORE_INFRA_EXEMPT = new Set([
@@ -688,6 +702,19 @@ export async function verifyAllReleaseGates(options: ReleaseVerificationOptions 
 
   const gatesPassedCount = gates.filter(g => g.passed).length;
   const allGatesPassed = gatesPassedCount === 13 && suiteReport.totalPassed === 825;
+  const suiteBreakdown = Object.fromEntries(
+    Object.entries(suiteReport.suites).map(([k, s]) => [
+      k,
+      {
+        passed: s.passedChecks,
+        total: s.totalChecks,
+        pairedSeeds: s.pairedSeedsUsed,
+        fwerM: s.fwerFamilySize,
+        maxHolmP: Number(s.maxHolmP.toExponential(3)),
+        minDeltaPair: Number(s.minDeltaPair.toFixed(4)),
+      },
+    ]),
+  ) as ReleaseQualificationReport['suiteBreakdown'];
 
   return {
     schema: 'alife-release-qualification/v3.0',
@@ -699,8 +726,12 @@ export async function verifyAllReleaseGates(options: ReleaseVerificationOptions 
     gatesTotalCount: 13,
     suiteChecksPassed: suiteReport.totalPassed,
     suiteChecksTotal: 825,
+    suiteBreakdown,
+    butlinProfileF10: scorecard.profileF10,
+    mirrors5: scorecard.mirrors5,
     mirrorsVerifiedCount,
     milestonesQualifiedCount: allGatesPassed ? 100 : 0,
     gates,
+    fullSuitesDetail: suiteReport.suites,
   };
 }

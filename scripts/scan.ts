@@ -16,6 +16,7 @@ const organDirectories = [
   'src/selfhood',
   'src/ontogeny',
   'src/ecology',
+  'src/entity',
 ];
 const coreDeterministicFiles = [
   'src/core/math.ts',

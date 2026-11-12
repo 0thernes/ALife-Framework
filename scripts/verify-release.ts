@@ -21,13 +21,28 @@ for (let i = 0; i < args.length; i++) {
   }
 }
 
-const report = await verifyAllReleaseGates({ rootDir, injectFailure });
+const fullReport = await verifyAllReleaseGates({ rootDir, injectFailure });
+const { fullSuitesDetail, ...report } = fullReport;
 
 if (!injectFailure) {
   const outDir = join(rootDir, 'artifacts');
   await mkdir(outDir, { recursive: true });
   await storeEvidence(outDir, 'release-qualification-receipt', report);
   await writeFile(join(outDir, 'release-qualification-receipt.json'), JSON.stringify(report, null, 2) + '\n');
+  if (fullSuitesDetail) {
+    const scorecardPayload = {
+      schema: 'alife-suites-825-scorecard/v3.0',
+      generatedAt: report.generatedAt,
+      gitCommit: report.gitCommit,
+      suiteChecksPassed: report.suiteChecksPassed,
+      suiteChecksTotal: report.suiteChecksTotal,
+      suiteBreakdown: report.suiteBreakdown,
+      butlinProfileF10: report.butlinProfileF10,
+      mirrors5: report.mirrors5,
+      suites: fullSuitesDetail,
+    };
+    await writeFile(join(outDir, 'suites-825-scorecard.json'), JSON.stringify(scorecardPayload, null, 2) + '\n');
+  }
 }
 
 console.log(JSON.stringify(report, null, 2));

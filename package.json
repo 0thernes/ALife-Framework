@@ -15,6 +15,7 @@
     "check": "tsc --noEmit",
     "scan": "node scripts/scan.ts",
     "headless": "node scripts/headless.ts",
+    "creature": "node scripts/run-headless-creature.ts",
     "verify:release": "node scripts/verify-release.ts",
     "verify": "npm run check && npm test && npm run scan && npm run build && npm run headless && npm run verify:release",
     "spec:import": "node scripts/import-spec.ts",

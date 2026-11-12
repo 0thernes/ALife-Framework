@@ -24,6 +24,8 @@ root.innerHTML = `
       <button class="nav-item" id="tab-requirements" role="tab" aria-selected="false" aria-controls="view-requirements" data-view="requirements" tabindex="-1"><span class="nav-icon">≡</span> Requirements <span class="nav-number">05</span></button>
       <button class="nav-item" id="tab-master19" role="tab" aria-selected="false" aria-controls="view-master19" data-view="master19" tabindex="-1"><span class="nav-icon">⊞</span> 19-Tab Center <span class="nav-number">06</span></button>
       <button class="nav-item" id="tab-atlas" role="tab" aria-selected="false" aria-controls="view-atlas" data-view="atlas" tabindex="-1"><span class="nav-icon">◈</span> 14 SVG Models <span class="nav-number">07</span></button>
+      <button class="nav-item" id="tab-suites" role="tab" aria-selected="false" aria-controls="view-suites" data-view="suites" tabindex="-1"><span class="nav-icon">✓</span> 9 Suites · 825 <span class="nav-number">08</span></button>
+      <button class="nav-item" id="tab-world" role="tab" aria-selected="false" aria-controls="view-world" data-view="world" tabindex="-1"><span class="nav-icon">◎</span> Creature World <span class="nav-number">09</span></button>
     </nav>
     <div class="rail-bottom"><span class="tiny-label">BUILD DIRECTION</span><strong>A living system,<br>one invariant at a time.</strong><div class="rail-version"><span class="status-dot"></span> Framework v3.0</div><p>100/100 milestones · 13/13 gates<br>825/825 suite checks qualified.</p></div>
   </aside>
@@ -61,7 +63,7 @@ root.innerHTML = `
             </svg></div>
             <div class="panel-footnote"><span>Compensated FP64 transfers</span><span>Illustrative pathways · values are live</span></div>
           </article>
-          <article class="panel experiment-panel"><div class="panel-heading"><div><span class="section-kicker">02 / INTERVENTIONS</span><h2>Ask a causal question</h2></div></div><p class="panel-description">Change one condition. Watch the physiology respond.</p><label class="toggle-row" for="food"><span><strong>Nutrient access</strong><small>Allow uptake from substrate</small></span><input id="food" type="checkbox" checked /><span class="toggle-track" aria-hidden="true"></span></label><label class="field-label" for="lesion">TARGETED LESION</label><select id="lesion" class="full-select"><option value="none">Intact · no lesion</option><option value="digestion">Digestive uptake</option><option value="chemotonA">Chemoton · autocatalyst A</option><option value="chemotonT">Chemoton · membrane T</option><option value="chemotonV">Chemoton · template V</option><option value="ketogenesis">Ketogenesis</option><option value="controller">Antithetic controller</option><option value="ttc">Time-to-critical drive</option><option value="satiation">Satiation feedback</option></select><div class="experiment-note"><span>↳</span><p>Practice experiment. A changed trace is evidence of coupling, not qualification of the source milestone.</p></div><div class="prototype-note"><span class="section-kicker">MODEL SCOPE</span><p>Reduced metabolism with energy accounting. Embodiment, neural learning and population ecology are still ahead.</p></div></article>
+          <article class="panel experiment-panel"><div class="panel-heading"><div><span class="section-kicker">02 / INTERVENTIONS</span><h2>Ask a causal question</h2></div></div><p class="panel-description">Change one condition. Watch the physiology respond.</p><label class="toggle-row" for="food"><span><strong>Nutrient access</strong><small>Allow uptake from substrate</small></span><input id="food" type="checkbox" checked /><span class="toggle-track" aria-hidden="true"></span></label><label class="field-label" for="lesion">TARGETED LESION</label><select id="lesion" class="full-select"><option value="none">Intact · no lesion</option><option value="digestion">Digestive uptake</option><option value="chemotonA">Chemoton · autocatalyst A</option><option value="chemotonT">Chemoton · membrane T</option><option value="chemotonV">Chemoton · template V</option><option value="ketogenesis">Ketogenesis</option><option value="controller">Antithetic controller</option><option value="ttc">Time-to-critical drive</option><option value="satiation">Satiation feedback</option></select><div class="experiment-note"><span>↳</span><p>Interactive metabolic probe on the canonical worker. Full multi-arm qualification receipts live in 9 Suites · 825.</p></div><div class="prototype-note"><span class="section-kicker">OBSERVATORY VIEWS</span><p>Overview runs the canonical 11-pool metabolic kernel. Open <strong>9 Suites · 825</strong> for Butlin-14 / CQM-25 / Freak-100 / Life-500 / Novel-100 scorecards, or <strong>Creature World</strong> for the full headless 2D embodied creature (NO 3D).</p></div></article>
         </div>
         <div class="detail-grid"><article class="panel trace-panel"><div class="panel-heading"><div><span class="section-kicker">03 / STATE THROUGH TIME</span><h2>Reserves & available fuel</h2></div><div class="chart-legend"><span><i class="sage"></i> Blood</span><span><i class="amber"></i> Stores</span><span><i class="coral"></i> ATP</span></div></div><div class="chart-wrap"><canvas id="trace-chart" role="img" aria-label="Live time series of blood, stores and ATP energy in kilojoules"></canvas><div id="chart-empty" class="chart-empty">Run or step the simulation to build a trace.</div></div><div class="panel-footnote"><span>kJ · latest 360 observations</span><span id="trace-window">No elapsed samples</span></div></article><article class="panel ledger-panel"><div class="panel-heading"><div><span class="section-kicker">04 / CONSERVATION</span><h2>Every pool, accounted for</h2></div></div><div id="pool-ledger" class="pool-ledger"></div><div class="ledger-total"><span>Total energy</span><strong id="energy-total">— kJ</strong></div></article></div>
       </section>
@@ -71,6 +73,8 @@ root.innerHTML = `
       <section id="view-requirements" class="view" role="tabpanel" aria-labelledby="tab-requirements" hidden><p class="empty-copy">Loading the complete source index.</p></section>
       <section id="view-master19" class="view" role="tabpanel" aria-labelledby="tab-master19" hidden><p class="empty-copy">Loading the 19-Tab Master Control Center.</p></section>
       <section id="view-atlas" class="view" role="tabpanel" aria-labelledby="tab-atlas" hidden><p class="empty-copy">Loading the 14 Architecture SVG Models.</p></section>
+      <section id="view-suites" class="view" role="tabpanel" aria-labelledby="tab-suites" hidden><p class="empty-copy">Loading all 9 Suites (825 Checks) &amp; Master Catalogues.</p></section>
+      <section id="view-world" class="view" role="tabpanel" aria-labelledby="tab-world" hidden><p class="empty-copy">Loading Headless 2D Creature World (Zero 3D).</p></section>
       <footer class="page-footer"><span>ALIFE / GENESIS LAB</span><span>Observe. Perturb. Reproduce.</span><span id="footer-mode">Practice mode · awaiting backend</span></footer>
     </main>
   </div>`;
@@ -105,6 +109,8 @@ let requirementsLoading: Promise<void> | null = null;
 let masterCenterController: { updateTelemetry(d: Telemetry, h: readonly Sample[]): void } | null = null;
 let masterCenterLoading: Promise<void> | null = null;
 let atlasLoading: Promise<void> | null = null;
+let suitesLoading: Promise<void> | null = null;
+let worldLoading: Promise<void> | null = null;
 const chart = $<HTMLCanvasElement>('trace-chart');
 const chartColors = ['#9fbea7', '#d8b377', '#cf927e'];
 const names = ['Substrate', 'Gut', 'Blood', 'Stores', 'ATP', 'Tissue', 'Kinetic', 'Elastic', 'Detritus', 'Physical heat', 'Numerical damping'];
@@ -141,6 +147,8 @@ function selectView(view: string) {
     requirements: ['Requirements', 'Keep the whole contract visible.', 'Explore the supplied source, code mappings, and the acceptance work that remains.'],
     master19: ['19-Tab Center', 'Every layer observed, zero state disturbed.', 'Inspect all 19 canonical telemetry views, SF-SVG-003 drill-down, and lossless sharded exports.'],
     atlas: ['14 SVG Models', 'Visual architecture from kernel to biosphere.', 'Interactive schematics for MODEL 1–14 and supplemental specifications SF-SVG-001..003.'],
+    suites: ['9 Suites · 825', 'Every checklist, scorecard, and catalogue verified.', 'Inspect 14 Butlin, 10 Consciousness Frameworks, 25 CQM, 100 Freak, 500 Life, 100 Novel, 12 WSE, 40 Soft, 24 HW, 100 Milestones, 95 Errata, 75 Substrates, and 1,000 Cube cells.'],
+    world: ['Creature World', 'Whole-organism life in a headless 2D biome.', 'Step or run AutonomousCreatureBeing across rock crevices, patches, marshes, and day/night cycles (strictly NO 3D).'],
   };
   for (const button of document.querySelectorAll<HTMLButtonElement>('.nav-item')) {
     const active = button.dataset.view === view;
@@ -164,6 +172,14 @@ function selectView(view: string) {
   if (view === 'atlas' && !atlasLoading) {
     atlasLoading = import('./master-center-tabs.ts').then(({ mountArchitectureAtlas }) => mountArchitectureAtlas($('view-atlas')))
       .catch(failure => { atlasLoading = null; error(`Architecture Atlas could not load: ${failure instanceof Error ? failure.message : String(failure)}`); });
+  }
+  if (view === 'suites' && !suitesLoading) {
+    suitesLoading = import('./suites-and-world-view.ts').then(({ mountSuitesAndCatalogues }) => mountSuitesAndCatalogues($('view-suites')))
+      .catch(failure => { suitesLoading = null; error(`Suites view could not load: ${failure instanceof Error ? failure.message : String(failure)}`); });
+  }
+  if (view === 'world' && !worldLoading) {
+    worldLoading = import('./suites-and-world-view.ts').then(({ mountHeadlessCreatureWorld }) => mountHeadlessCreatureWorld($('view-world')))
+      .catch(failure => { worldLoading = null; error(`Headless Creature World could not load: ${failure instanceof Error ? failure.message : String(failure)}`); });
   }
 }
 const navButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.nav-item'));

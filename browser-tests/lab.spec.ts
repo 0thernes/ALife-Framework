@@ -231,3 +231,48 @@ test('M099 & HW20: 19-Tab Master Control Center, 14 SVG Models, and Live Lossles
   expect(digest(await readFile(snapPath!))).toBe(digest(headless.snapshot()));
   expect(errors).toEqual([]);
 });
+
+test('9 Suites (825 Checks: 14 Butlin, 10 Frameworks, 25 CQM, 100 Freak, 500 Life, 100 Novel, 12 WSE, 40 Soft, 24 HW) and Headless 2D Creature World render & step cleanly', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await ready(page);
+
+  await page.locator('#tab-suites').click();
+  await expect(page.locator('#suites-total-badge')).toHaveText('825 / 825 QUALIFIED');
+  await expect(page.locator('.suite-score-card')).toHaveCount(9);
+  await expect(page.locator('.suite-item-row')).toHaveCount(14); // Default L1_BUTLIN14 = 14 rows
+
+  await page.locator('.suite-score-card[data-sel="L2_FRAMEWORKS10"]').click();
+  await expect(page.locator('.suite-item-row')).toHaveCount(10);
+
+  await page.locator('.suite-score-card[data-sel="L3_CQM25"]').click();
+  await expect(page.locator('.suite-item-row')).toHaveCount(25);
+
+  await page.locator('.suite-score-card[data-sel="L4_FREAK100"]').click();
+  await expect(page.locator('#active-list-heading')).toContainText('100 / 100 Qualified');
+  await expect(page.locator('.suite-item-row')).toHaveCount(50);
+
+  await page.locator('.cat-pill[data-sel="CAT_ERRATA95"]').click();
+  await expect(page.locator('#active-list-heading')).toContainText('95 Closed Audit');
+
+  // Open Headless 2D Creature World (Zero 3D) and advance 50 frames (2.5s = 5,000 base ticks)
+  await page.locator('#tab-world').click();
+  await expect(page.locator('#world-hash-line')).toContainText('Frame 0');
+  await page.locator('#world-step-50').click();
+  await expect(page.locator('#world-hash-line')).toContainText('Frame 50');
+  const hashLine = (await page.locator('#world-hash-line').textContent()) ?? '';
+  const match = /First-Law \|ΔE\|=([0-9.eE+-]+)/.exec(hashLine);
+  expect(match).toBeTruthy();
+  expect(Number(match![1])).toBeLessThan(1e-12);
+  await expect(page.locator('#world-events-list')).toContainText('squeezed_crevice');
+  await expect(page.locator('#world-events-list')).toContainText('learned_garcia_aversion');
+  await expect(page.locator('#world-events-list')).toContainText('audited_sweet_decoy');
+  await mkdir('artifacts', { recursive: true });
+  await page.screenshot({ path: 'artifacts/genesis-lab-creature-world.png', fullPage: true });
+
+  // Mobile layout check on 9 Suites view
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('#tab-suites').click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
