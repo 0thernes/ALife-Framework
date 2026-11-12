@@ -106,11 +106,11 @@ export class Metabolism {
   setLesion(name: LesionName, enabled: boolean): void {
     const bit = LESION_NAMES.indexOf(name);
     if (bit < 0 || typeof enabled !== 'boolean') throw new RangeError('Unknown lesion or invalid toggle');
-    const mask = 2 ** bit;
+    const mask = 1 << bit;
     this.bio[BIO.LESION_BITS] = enabled ? this.bio[BIO.LESION_BITS] | mask : this.bio[BIO.LESION_BITS] & ~mask;
   }
 
-  private lesioned(bit: number): boolean { return (this.bio[BIO.LESION_BITS] & (2 ** bit)) !== 0; }
+  private lesioned(bit: number): boolean { return (this.bio[BIO.LESION_BITS] & (1 << bit)) !== 0; }
 
   private die(): void {
     this.bio[BIO.ALIVE] = 0;

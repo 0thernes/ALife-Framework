@@ -6,9 +6,13 @@ export const QUANTUM_NORM_TOLERANCE = 1e-10;
 
 function dimension(state: Float64Array, complex: boolean): number {
   if (!(state instanceof Float64Array)) throw new TypeError('A Float64 register is required');
-  const count = state.length / (complex ? 2 : 1), q = Math.log2(count);
-  if (!Number.isInteger(q) || q < 0 || q > 10) throw new RangeError('Register must represent 0–10 qubits');
-  return q;
+  const width = complex ? 2 : 1;
+  if (state.length % width !== 0) throw new RangeError('Register must represent 0–10 qubits');
+  const count = state.length / width;
+  if (!Number.isInteger(count) || count < 1 || count > 1024 || (count & (count - 1)) !== 0) {
+    throw new RangeError('Register must represent 0–10 qubits');
+  }
+  return 31 - Math.clz32(count);
 }
 function qubitIndex(index: number, q: number): void {
   if (!Number.isInteger(index) || index < 0 || index >= q) throw new RangeError('Qubit index outside register');
@@ -29,7 +33,7 @@ export function validateQuantumState(state: Float64Array): number {
 }
 export function createClassicalControl(q: number): Float64Array {
   if (!Number.isInteger(q) || q < 0 || q > 10) throw new RangeError('Q must be an integer in [0, 10]');
-  const state = new Float64Array(2 ** q); state[0] = 1; return state;
+  const state = new Float64Array(1 << q); state[0] = 1; return state;
 }
 export function validateClassicalControl(state: Float64Array): number {
   const q = dimension(state, false);
@@ -46,7 +50,7 @@ export function validateClassicalControl(state: Float64Array): number {
 /** In-place gate with no hidden state. Caller owns the bounded allocation. */
 export function quantumGate(state: Float64Array, target: number, gate: QuantumGate): void {
   const q = validateQuantumState(state); qubitIndex(target, q); gateName(gate);
-  const stride = 2 ** target, count = state.length / 2;
+  const stride = 1 << target, count = state.length / 2;
   for (let base = 0; base < count; base += 2 * stride) for (let lane = 0; lane < stride; lane++) {
     const a = 2 * (base + lane), b = 2 * (base + lane + stride);
     const ar = state[a], ai = state[a + 1], br = state[b], bi = state[b + 1];
@@ -63,7 +67,7 @@ export function quantumGate(state: Float64Array, target: number, gate: QuantumGa
  * corresponding doubly stochastic mixing, X/Y permutations, Z an identity. */
 export function classicalGate(state: Float64Array, target: number, gate: QuantumGate): void {
   const q = validateClassicalControl(state); qubitIndex(target, q); gateName(gate);
-  const stride = 2 ** target;
+  const stride = 1 << target;
   for (let base = 0; base < state.length; base += 2 * stride) for (let lane = 0; lane < stride; lane++) {
     const a = base + lane, b = a + stride, old = state[a];
     if (gate === 'H') state[a] = state[b] = (old + state[b]) * 0.5;
@@ -76,7 +80,7 @@ export function controlledX(state: Float64Array, control: number, target: number
   const q = classical ? validateClassicalControl(state) : validateQuantumState(state);
   qubitIndex(control, q); qubitIndex(target, q);
   if (control === target) throw new Error('Control and target must be distinct');
-  const c = 2 ** control, t = 2 ** target, width = classical ? 1 : 2, count = state.length / width;
+  const c = 1 << control, t = 1 << target, width = classical ? 1 : 2, count = state.length / width;
   for (let basis = 0; basis < count; basis++) if ((basis & c) !== 0 && (basis & t) === 0) {
     const a = basis * width, b = (basis + t) * width;
     for (let component = 0; component < width; component++) {
@@ -88,7 +92,10 @@ export function controlledX(state: Float64Array, control: number, target: number
 export function quantumProbabilities(state: Float64Array, output: Float64Array): void {
   validateQuantumState(state);
   if (!(output instanceof Float64Array) || output.length !== state.length / 2 || output.buffer === state.buffer) throw new Error('A distinct probability output buffer is required');
-  for (let basis = 0; basis < output.length; basis++) output[basis] = state[2 * basis] ** 2 + state[2 * basis + 1] ** 2;
+  for (let basis = 0; basis < output.length; basis++) {
+    const re = state[2 * basis], im = state[2 * basis + 1];
+    output[basis] = re * re + im * im;
+  }
 }
 
 /** Explicit uniform draw allows the caller to supply its addressed Philox value.
@@ -98,10 +105,10 @@ export function measureQubit(state: Float64Array, target: number, uniform: numbe
   const q = classical ? validateClassicalControl(state) : validateQuantumState(state);
   qubitIndex(target, q);
   if (!Number.isFinite(uniform) || uniform < 0 || uniform >= 1) throw new RangeError('Uniform draw must be in [0, 1)');
-  const stride = 2 ** target, width = classical ? 1 : 2, count = state.length / width;
+  const stride = 1 << target, width = classical ? 1 : 2, count = state.length / width;
   let zero = 0, one = 0;
   for (let basis = 0; basis < count; basis++) {
-    const i = basis * width, probability = classical ? state[i] : state[i] ** 2 + state[i + 1] ** 2;
+    const i = basis * width, probability = classical ? state[i] : state[i] * state[i] + state[i + 1] * state[i + 1];
     if (basis & stride) one += probability; else zero += probability;
   }
   const outcome = uniform < one / (zero + one) ? 1 : 0;

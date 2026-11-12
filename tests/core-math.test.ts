@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { expDet, logDet, tanhDet } from '../src/core/math.ts';
+import { atan2Det, cosDet, expDet, expm1Det, logDet, pow2Det, sigmoidDet, sinDet, tanhDet } from '../src/core/math.ts';
 
 test('versioned exponential agrees with host reference within declared approximation envelope', () => {
   for (let i = -7000; i <= 7000; i++) {
@@ -40,4 +40,65 @@ test('bounded deterministic hyperbolic tangent is odd and approximates host refe
   }
   assert.equal(tanhDet(1000), 1);
   assert.equal(tanhDet(-1000), -1);
+});
+
+test('expm1Det avoids near-zero cancellation and matches Math.expm1 across tiny and large scales', () => {
+  for (let exp = -16; exp <= -1; exp++) {
+    for (const sign of [-1, 1]) {
+      const x = sign * Math.pow(10, exp) * 3.7;
+      const expected = Math.expm1(x);
+      const rel = Math.abs((expm1Det(x) - expected) / expected);
+      assert.ok(rel < 2e-14, `expm1(${x}): rel=${rel}`);
+    }
+  }
+  for (let i = -500; i <= 500; i++) {
+    const x = i / 10;
+    const expected = Math.expm1(x);
+    const err = Math.abs(expm1Det(x) - expected) / Math.max(1e-15, Math.abs(expected));
+    assert.ok(err < 2e-13, `expm1(${x}): err=${err}`);
+  }
+  assert.ok(Object.is(expm1Det(-0), -0));
+  assert.equal(expm1Det(0), 0);
+  assert.equal(expm1Det(-100), -1);
+  assert.equal(expm1Det(1000), Infinity);
+  assert.ok(Number.isNaN(expm1Det(NaN)));
+});
+
+test('pow2Det, sigmoidDet, sinDet, cosDet, and atan2Det match IEEE-754 and reference bounds', () => {
+  for (let e = -1074; e <= 1023; e += 17) {
+    assert.equal(pow2Det(e), Math.pow(2, e), `pow2(${e})`);
+  }
+  assert.equal(pow2Det(1024), Infinity);
+  assert.equal(pow2Det(-1075), 0);
+  assert.throws(() => pow2Det(0.5));
+
+  for (let i = -400; i <= 400; i += 5) {
+    const x = i / 10;
+    const ref = 1 / (1 + Math.exp(-x));
+    assert.ok(Math.abs(sigmoidDet(x) - ref) < 2e-14, `sigmoid(${x})`);
+    assert.ok(Math.abs(sigmoidDet(x) + sigmoidDet(-x) - 1) < 2e-14);
+  }
+  assert.equal(sigmoidDet(0), 0.5);
+
+  for (let i = -1000; i <= 1000; i++) {
+    const theta = i * 0.031;
+    assert.ok(Math.abs(sinDet(theta) - Math.sin(theta)) < 2e-14, `sin(${theta})`);
+    assert.ok(Math.abs(cosDet(theta) - Math.cos(theta)) < 2e-14, `cos(${theta})`);
+    const unit = sinDet(theta) * sinDet(theta) + cosDet(theta) * cosDet(theta);
+    assert.ok(Math.abs(unit - 1) < 4e-14);
+  }
+  assert.ok(Number.isNaN(sinDet(Infinity)));
+  assert.ok(Number.isNaN(cosDet(NaN)));
+
+  for (let yi = -20; yi <= 20; yi += 3) {
+    for (let xi = -20; xi <= 20; xi += 3) {
+      const got = atan2Det(yi, xi);
+      const want = Math.atan2(yi, xi);
+      assert.ok(Math.abs(got - want) < 3e-14, `atan2(${yi},${xi})`);
+    }
+  }
+  assert.equal(atan2Det(0, -1), Math.PI);
+  assert.equal(atan2Det(-0, -1), -Math.PI);
+  assert.equal(atan2Det(1, 0), Math.PI / 2);
+  assert.equal(atan2Det(-1, 0), -Math.PI / 2);
 });

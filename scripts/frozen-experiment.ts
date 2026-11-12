@@ -1,5 +1,5 @@
 /** Run long experiments against captured source bytes while development continues. */
-import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, mkdir, writeFile, lstat } from 'node:fs/promises';
 import { resolve, join, relative, sep } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
@@ -44,6 +44,26 @@ export async function frozenExperiment(options: FrozenRunOptions) {
     }
   }
   for (const name of directories) await copyDirectory(join(root, name));
+  // Runtime imports may refer to docs JSON. Keep compatibility with older
+  // synthetic roots that have no documentation tree at all.
+  const docs = join(root, 'docs');
+  const docsStat = await lstat(docs).catch(error => {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    throw error;
+  });
+  if (docsStat) {
+    if (!docsStat.isDirectory() || docsStat.isSymbolicLink()) throw new Error('Documentation sources must be a real directory');
+    await copyDirectory(docs);
+  }
+  const html = join(root, 'index.html');
+  const htmlStat = await lstat(html).catch(error => {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    throw error;
+  });
+  if (htmlStat) {
+    if (!htmlStat.isFile() || htmlStat.isSymbolicLink()) throw new Error('HTML entrypoint must be a regular file');
+    await copyFile(html);
+  }
   for (const name of rootFiles) await copyFile(join(root, name));
   inputs.sort((a, b) => a.path.localeCompare(b.path, 'en'));
   if (!inputs.some(input => input.path === entrypoint)) throw new Error('Experiment entrypoint was not captured');

@@ -12,12 +12,14 @@ test('seed partitions are disjoint, bounded and interactive mode cannot use test
   assert.throws(() => validateSeed(5000, 'tuning'));
 });
 
-test('AST gate catches direct and imported oracle access, test-seed literal and ambient randomness', () => {
+test('AST gate catches direct and imported oracle access, test-seed literal, host libm Math, **, and ambient randomness', () => {
   for (const text of [
     'const seed = 5001;', 'seed = 5001;', 'const config = {seed:5001};', 'const {random} = Math;', 'const dx = worldState.food.x;',
-    'import { food } from "../world.ts";', 'import("../world.ts");',
+    'import { food } from "../world.ts";', 'import { SeedRegistry } from "../core/seed-registry.ts";', 'import("../world.ts");',
     'const r = Math.random();', 'Math["random"]();', 'const stamp = Date.now();',
     'const f = globalThis["fetch"];',
+    'const y = Math.exp(1.2);', 'const z = Math.log(2.0);', 'const s = Math.sin(0.5);', 'const p = Math.pow(10, 0.4);',
+    'const r2 = 10 ** 0.4;', 'let a = 2; a **= 3;',
   ]) assert.ok(scanCreatureSource(text).length > 0, text);
-  assert.deepEqual(scanCreatureSource('const heat = 5001; const x = Math.min(1, 2); // seed = 5001;'), []);
+  assert.deepEqual(scanCreatureSource('const heat = 5001; const x = Math.min(1, Math.sqrt(4)); // seed = 5001;'), []);
 });

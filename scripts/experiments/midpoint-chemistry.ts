@@ -14,6 +14,8 @@ function quantity(bio: Float64Array, reaction: number, slot: number, extent: num
  * active limiters/events can reduce order and must be measured explicitly.
  */
 export class MidpointChemistry extends Chemistry {
+  /** Irreversible booked extents from this elementary map, not future state. */
+  readonly lastReactionExtents = new Float64Array(REACTIONS.length);
   private rate(index: number, extent: number, precursor: boolean): number {
     const b = this.bio;
     if (index === 0) {
@@ -53,6 +55,7 @@ export class MidpointChemistry extends Chemistry {
 
   private applyExtent(index: number, extent: number): void {
     if (extent <= 0) return;
+    this.lastReactionExtents[index] += extent;
     const reaction = REACTIONS[index];
     if (reaction.tissueEnergy > 0) this.ledger.transfer(POOL.ATP, POOL.TISSUE, reaction.tissueEnergy * extent);
     if (reaction.heatCost > 0) this.ledger.transfer(POOL.ATP, POOL.HEAT, reaction.heatCost * extent);
@@ -62,6 +65,7 @@ export class MidpointChemistry extends Chemistry {
 
   override step(dt: number, precursorAvailable: boolean): void {
     if (!Number.isFinite(dt) || dt <= 0 || dt > 1 || typeof precursorAvailable !== 'boolean') throw new RangeError('Invalid experimental chemistry step');
+    this.lastReactionExtents.fill(0);
     if (this.bio[8] !== 1) return;
     let transport = 0, returned = 0, lipid = 0, polymer = 0;
     const half = dt / 2;

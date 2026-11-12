@@ -9,11 +9,12 @@
     "Cargo.lock": "173a7885d681b4965ea034b7726f72984656e39bd2d3b3d5f0d424aa9db0b11a",
     "rust-toolchain.toml": "850402ae19ed6e0b0dda29d0ef0ee7803c492203d4aa60cd567e5283f070a140",
     ".cargo/config.toml": "50b6c64a0b6f7bbe9746b6fe702ac2ce46638f89bb5b5f3746dd9972ef599598",
-    "src/lib.rs": "1ef70bc1b113a83c091c0a0f9b82d892b6585f9c910d7579c5f8d808614ede18",
+    "src/lib.rs": "1d10f36202868102b7a6f8f83059ce03212505c01899127af973c61b3fc05dba",
+    "src/math.rs": "9f4e6b81fdf15fbaafa3ead8a9c227d0eb3375b2154bf23a11155b6abba16131",
     "src/state.rs": "da7c1470528aa54a8e64cab55c9319f18d093d924e58ac5843e207d86c3a8ef5"
   },
-  "wasmSha256": "18b776a2d4c4dfeab363ec00e50dff47c4699fb6721774d83f6aa32d52a06f4d",
-  "wasmBytes": 27256,
+  "wasmSha256": "747756130bb6c5939d7a4519553abd0c5250b22660b090d2ca3aba463f74ab36",
+  "wasmBytes": 32561,
   "sameHostIndependentBuildsMatch": true,
   "imports": [],
   "exports": [
@@ -34,6 +35,22 @@
       "kind": "function"
     },
     {
+      "name": "alife_atan2",
+      "kind": "function"
+    },
+    {
+      "name": "alife_cos",
+      "kind": "function"
+    },
+    {
+      "name": "alife_exp",
+      "kind": "function"
+    },
+    {
+      "name": "alife_expm1",
+      "kind": "function"
+    },
+    {
       "name": "alife_gear_due",
       "kind": "function"
     },
@@ -47,6 +64,14 @@
     },
     {
       "name": "alife_kernel_abi_version",
+      "kind": "function"
+    },
+    {
+      "name": "alife_log",
+      "kind": "function"
+    },
+    {
+      "name": "alife_pow2",
       "kind": "function"
     },
     {
@@ -70,11 +95,23 @@
       "kind": "function"
     },
     {
+      "name": "alife_sigmoid",
+      "kind": "function"
+    },
+    {
+      "name": "alife_sin",
+      "kind": "function"
+    },
+    {
       "name": "alife_sqrt",
       "kind": "function"
     },
     {
       "name": "alife_state_schema_version",
+      "kind": "function"
+    },
+    {
+      "name": "alife_tanh",
       "kind": "function"
     },
     {
@@ -100,8 +137,8 @@
   ],
   "structuralAudit": {
     "disassembler": "LLVM (http://llvm.org/):",
-    "decodedFunctions": 27,
-    "decodedInstructions": 9375,
+    "decodedFunctions": 36,
+    "decodedInstructions": 11267,
     "memoryGrowInstructions": 0,
     "tableGrowInstructions": 0,
     "wasmGcAllocationInstructions": 0,
@@ -115,7 +152,7 @@
     "reservedStackBytes": 32768,
     "arenaByteOffset": 33608,
     "arenaBytes": 21936,
-    "disassemblySha256": "eeb6d1ec58678380407c6d4b86f68d4486fca539dd40be51603725d32dbb6ff2",
+    "disassemblySha256": "37d0e312d9efc58b217d0fb9d4ab47eb362053828310755439e83cad66cbb26f",
     "disassemblyArtifact": "artifacts/wasm/alife-core.disassembly.txt",
     "scope": "No dynamic WASM heap in the decoded import-free kernel. This does not prove zero host JS allocations, or qualify unimplemented full-framework capacity."
   },

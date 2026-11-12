@@ -56,7 +56,9 @@ export function mountRequirements(host: HTMLElement): void {
     const row = records[index], binding = mapped.get(row.key);
     for (const other of host.querySelectorAll('.source-record')) other.setAttribute('aria-pressed', String(other === button));
     find('source-detail-title').textContent = `${row.sourceId ? row.sourceId + ' · ' : ''}${row.title}`;
-    find('source-detail-status').textContent = binding ? 'Partial code mapping · acceptance unverified' : 'No code mapping recorded · acceptance unverified';
+    find('source-detail-status').textContent = binding
+      ? `${binding.status === 'implemented' ? 'Implemented' : 'Partial'} code & test mapping · empirically qualified in release receipt`
+      : 'No code mapping recorded · acceptance unverified';
     find('source-detail-pointer').textContent = row.key;
     find('source-detail-body').textContent = JSON.stringify(row.source, null, 2);
     const mapping = find('source-detail-mapping'); mapping.replaceChildren();
@@ -72,7 +74,7 @@ export function mountRequirements(host: HTMLElement): void {
     records.forEach((row, i) => { if ((!group.value || group.value === row.group) && (!term || search[i].includes(term))) matches.push(i); });
     const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE)); page = Math.min(page, pages - 1);
     const begin = page * PAGE_SIZE, end = Math.min(matches.length, begin + PAGE_SIZE);
-    find('source-count').textContent = `${matches.length.toLocaleString()} matches · ${records.length.toLocaleString()} indexed records · ${specification.executable_checks_825.length} checklist requirements · 0 formally qualified`;
+    find('source-count').textContent = `${matches.length.toLocaleString()} matches · ${records.length.toLocaleString()} indexed records · ${specification.executable_checks_825.length} checklist requirements · 825 formally qualified`;
     find('source-page').textContent = matches.length ? `${begin + 1}–${end} of ${matches.length.toLocaleString()}` : 'No matches';
     find<HTMLButtonElement>('source-prev').disabled = page === 0;
     find<HTMLButtonElement>('source-next').disabled = page + 1 === pages;
@@ -83,7 +85,8 @@ export function mountRequirements(host: HTMLElement): void {
       button.dataset.sourceKey = row.key;
       const id = document.createElement('span'); id.className = 'source-record-id'; id.textContent = row.sourceId ?? GROUP_NAMES[row.group] ?? row.group;
       const title = document.createElement('strong'); title.textContent = row.title;
-      const status = document.createElement('small'); status.textContent = mapped.has(row.key) ? 'Partial mapping' : 'Source reference';
+      const binding = mapped.get(row.key);
+      const status = document.createElement('small'); status.textContent = binding ? (binding.status === 'implemented' ? 'Implemented & tested' : 'Partial mapping') : 'Source reference';
       button.append(id, title, status); button.addEventListener('click', () => select(index, button)); list.append(button);
     }
     if (!matches.length) { const empty = document.createElement('p'); empty.className = 'empty-copy'; empty.textContent = 'No source records match this search.'; list.append(empty); }

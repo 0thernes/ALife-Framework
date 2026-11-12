@@ -6,9 +6,36 @@ import { WasmRuntime } from '../src/core/wasm-runtime.ts';
 import { randomUint32 } from '../src/core/philox.ts';
 import { decodeSnapshot, encodeSnapshot } from '../src/core/snapshot.ts';
 import { BIO } from '../src/biology/metabolism.ts';
+import { atan2Det, cosDet, expDet, expm1Det, logDet, pow2Det, sigmoidDet, sinDet, tanhDet } from '../src/core/math.ts';
 
 const bytes = await readFile(new URL('../public/wasm/alife-core.wasm', import.meta.url));
 const module = new WebAssembly.Module(bytes);
+
+test('compiled WASM deterministic math matches JS src/core/math.ts bit-for-bit across sweeps and edges', () => {
+  const k = new WebAssembly.Instance(module).exports as Record<string, (...args: number[]) => number>;
+  for (let i = -200; i <= 200; i++) {
+    const x = i * 0.137;
+    assert.ok(Object.is(k.alife_exp!(x), expDet(x)), `exp(${x})`);
+    assert.ok(Object.is(k.alife_expm1!(x), expm1Det(x)), `expm1(${x})`);
+    assert.ok(Object.is(k.alife_tanh!(x), tanhDet(x)), `tanh(${x})`);
+    assert.ok(Object.is(k.alife_sigmoid!(x), sigmoidDet(x)), `sigmoid(${x})`);
+    assert.ok(Object.is(k.alife_sin!(x), sinDet(x)), `sin(${x})`);
+    assert.ok(Object.is(k.alife_cos!(x), cosDet(x)), `cos(${x})`);
+    const pos = expDet(x * 0.25);
+    assert.ok(Object.is(k.alife_log!(pos), logDet(pos)), `log(${pos})`);
+  }
+  for (const tiny of [-0, 0, -1e-12, 1e-12, -1e-5, 1e-5, 1e8, -1e8, Infinity, -Infinity, NaN]) {
+    assert.ok(Object.is(k.alife_expm1!(tiny), expm1Det(tiny)), `expm1 edge ${tiny}`);
+    assert.ok(Object.is(k.alife_sin!(tiny), sinDet(tiny)), `sin edge ${tiny}`);
+    assert.ok(Object.is(k.alife_cos!(tiny), cosDet(tiny)), `cos edge ${tiny}`);
+  }
+  for (let e = -1075; e <= 1025; e += 21) assert.ok(Object.is(k.alife_pow2!(e), pow2Det(e)), `pow2(${e})`);
+  for (const y of [-Infinity, -3.5, -0, 0, 2.25, Infinity, NaN]) {
+    for (const x of [-Infinity, -1.75, -0, 0, 4.1, Infinity, NaN]) {
+      assert.ok(Object.is(k.alife_atan2!(y, x), atan2Det(y, x)), `atan2(${y},${x})`);
+    }
+  }
+});
 
 test('integer-significand square root exactly matches JS across edges and 20000 finite bit patterns', () => {
   const kernel = new WebAssembly.Instance(module).exports;

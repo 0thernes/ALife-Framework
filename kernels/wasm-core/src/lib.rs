@@ -3,6 +3,7 @@
 #![no_std]
 
 use core::panic::PanicInfo;
+mod math;
 mod state;
 
 #[panic_handler]

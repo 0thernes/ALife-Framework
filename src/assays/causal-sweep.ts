@@ -10,7 +10,7 @@ export interface CausalPart {
   perturb(simulation: Simulation): void;
 }
 export interface CausalRegime {
-  id: string; seconds: number; food: boolean; loadAtSeconds?: number; basalLoadFactor?: number;
+  id: string; seconds: number; food: boolean; loadAtSeconds?: number; basalLoadFactor?: number; refeedAtSeconds?: number;
 }
 export const foundationParts: readonly CausalPart[] = Object.freeze(LESION_NAMES.map(name => Object.freeze({
   id: name, description: `Implemented ${name} mechanism, disabled through its authoritative lesion selector`,
@@ -20,6 +20,7 @@ export const foundationRegimes: readonly CausalRegime[] = Object.freeze([
   Object.freeze({ id: 'fed-contact', seconds: 300, food: true }),
   Object.freeze({ id: 'fasting', seconds: 600, food: false }),
   Object.freeze({ id: 'fed-load', seconds: 300, food: true, loadAtSeconds: 120, basalLoadFactor: 1.25 }),
+  Object.freeze({ id: 'fasting-surge-refeed', seconds: 240, food: false, loadAtSeconds: 0, basalLoadFactor: 4.0, refeedAtSeconds: 221 }),
 ]);
 const outputPools = [POOL.BLOOD, POOL.ATP, POOL.STORES, POOL.TISSUE, POOL.DETRITUS, POOL.HEAT] as const;
 const outputNames = ['blood', 'atp', 'stores', 'tissue', 'detritus', 'heat'] as const;
@@ -45,6 +46,9 @@ export function causalSweep(parts: readonly CausalPart[], regimes: readonly Caus
     if ((regime.loadAtSeconds === undefined) !== (regime.basalLoadFactor === undefined) ||
         (regime.loadAtSeconds !== undefined && (!Number.isInteger(regime.loadAtSeconds) || regime.loadAtSeconds < 0 || regime.loadAtSeconds >= regime.seconds)) ||
         (regime.basalLoadFactor !== undefined && (!Number.isFinite(regime.basalLoadFactor) || regime.basalLoadFactor <= 0 || regime.basalLoadFactor > 10))) throw new Error('Invalid causal load challenge');
+    if (regime.refeedAtSeconds !== undefined && (!Number.isInteger(regime.refeedAtSeconds) || regime.refeedAtSeconds < 0 || regime.refeedAtSeconds >= regime.seconds)) {
+      throw new Error('Invalid causal refeed schedule');
+    }
   }
   if (!seeds.length || seeds.length > 120 || new Set(seeds).size !== seeds.length) throw new Error('Declare distinct practice seeds');
   for (const seed of seeds) validateSeed(seed, 'practice');
@@ -56,6 +60,7 @@ export function causalSweep(parts: readonly CausalPart[], regimes: readonly Caus
     const baselineTrace = new Float64Array(regime.seconds * outputPools.length);
     for (let second = 0; second < regime.seconds; second++) {
       if (regime.loadAtSeconds === second) baseline.arena.bio[BIO.BASAL_MULTIPLIER] = regime.basalLoadFactor!;
+      if (regime.refeedAtSeconds === second) baseline.setFood(true);
       baseline.advance(2000);
       outputPools.forEach((pool, index) => { baselineTrace[second * outputPools.length + index] = baseline.ledger.value(pool); });
     }
@@ -66,6 +71,7 @@ export function causalSweep(parts: readonly CausalPart[], regimes: readonly Caus
       let maximum = 0, output: string | null = null, timeSeconds: number | null = null;
       for (let second = 0; second < regime.seconds; second++) {
         if (regime.loadAtSeconds === second) perturbed.arena.bio[BIO.BASAL_MULTIPLIER] = regime.basalLoadFactor!;
+        if (regime.refeedAtSeconds === second) perturbed.setFood(true);
         perturbed.advance(2000);
         for (let index = 0; index < outputPools.length; index++) {
           const value = perturbed.ledger.value(outputPools[index]);

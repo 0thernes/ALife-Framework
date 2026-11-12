@@ -58,6 +58,29 @@ test('empty captured directories remain available to the executed experiment', a
   assert.equal(result.outcome, 'completed'); assert.equal(result.stdout.trim(), '0');
 });
 
+test('runtime-imported docs JSON is included in the captured inventory', async t => {
+  const root = await fixture(t, "import scope from '../docs/SOURCE-SUPPLEMENTAL-SCOPE.json' with {type:'json'}; console.log(scope.fixtureValue);");
+  await mkdir(join(root, 'docs'));
+  await writeFile(join(root, 'docs/SOURCE-SUPPLEMENTAL-SCOPE.json'), '{"fixtureValue":42}');
+  await writeFile(join(root, 'index.html'), '<!doctype html><title>Captured fixture</title>');
+  const result = await frozenExperiment({ root, entrypoint: 'scripts/fixture.ts' });
+  assert.equal(result.outcome, 'completed'); assert.equal(result.stdout.trim(), '42');
+  const manifest = JSON.parse(await readFile(result.registration.historyPath, 'utf8'));
+  assert.ok(manifest.inputs.some((i: { path: string }) => i.path === 'docs/SOURCE-SUPPLEMENTAL-SCOPE.json'));
+  assert.ok(manifest.inputs.some((i: { path: string }) => i.path === 'index.html'));
+  assert.equal(await readFile(join(result.snapshot, 'index.html'), 'utf8'), '<!doctype html><title>Captured fixture</title>');
+  assert.equal(await readFile(join(result.snapshot, 'docs/SOURCE-SUPPLEMENTAL-SCOPE.json'), 'utf8'), '{"fixtureValue":42}');
+});
+
+test('changing captured runtime documentation invalidates the frozen receipt', async t => {
+  const root = await fixture(t, "import {writeFileSync} from 'node:fs'; writeFileSync('docs/SOURCE-SUPPLEMENTAL-SCOPE.json','{}');");
+  await mkdir(join(root, 'docs'));
+  await writeFile(join(root, 'docs/SOURCE-SUPPLEMENTAL-SCOPE.json'), '{"fixtureValue":42}');
+  const result = await frozenExperiment({ root, entrypoint: 'scripts/fixture.ts' });
+  assert.equal(result.outcome, 'invalidated-snapshot-change');
+  assert.deepEqual(result.alteredInputs, ['docs/SOURCE-SUPPLEMENTAL-SCOPE.json']);
+});
+
 test('frozen runner bounds hung experiments and rejects path traversal', async t => {
   const root = await fixture(t, 'setInterval(()=>{},1000);');
   await assert.rejects(frozenExperiment({ root, entrypoint: '../outside.ts' }), /direct experiment/);

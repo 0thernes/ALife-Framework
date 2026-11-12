@@ -31,3 +31,20 @@
 .source-scope-note{margin:0;padding:18px 24px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);line-height:1.7}
 @media(max-width:1000px){.requirements-layout{grid-template-columns:1fr}.source-list{max-height:350px;border-right:0}.source-pagination{border-right:0;border-bottom:1px solid var(--border)}.source-detail{max-height:550px}}
 @media(max-width:480px){.requirements-tools{grid-template-columns:1fr;padding:18px 15px 0;gap:12px}.source-count{margin:16px 15px;line-height:1.7}.source-detail{padding:16px}.source-record{padding:13px 15px}.source-scope-note{padding:15px}.source-pagination{padding:13px}.source-pagination .button{padding:8px}}
+.master19-shell,.atlas-panel{padding-bottom:20px}
+.master19-toolbar{padding:18px 23px 0}
+.compact-toggle{margin:0 0 16px;padding-bottom:16px}
+.drilldown-bar{border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:14px}
+.drilldown-pills,.master19-subnav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 23px}
+.drilldown-pills{padding:8px 0 4px}
+.active-pill{background:#23322e!important;color:#d9e5d7!important;border:1px solid #405c45!important}
+.small-note{font-size:10px;color:var(--sage);margin:6px 0 0;overflow-wrap:anywhere}
+.master19-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding:10px 23px 6px}
+.master-tab-card{border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);padding-bottom:14px;min-width:0}
+.master-tab-card h3{font-size:14px;font-weight:500;margin:6px 0 0;color:var(--text)}
+.master-live-line{font-size:10px;color:#b8d1bb;margin:0 23px 8px;padding:9px 11px;background:#121a1c;border-radius:5px;overflow-wrap:anywhere}
+.exporter-controls{padding:0 0 8px}
+.exporter-controls .small-note{margin:10px 23px 0}
+.atlas-stage{padding:6px 0}
+.atlas-svg{display:block;width:100%;min-width:520px;padding:10px 18px}
+@media(max-width:480px){.master19-toolbar{padding:14px 14px 0}.master19-subnav{padding:8px 14px}.master19-grid{grid-template-columns:1fr;padding:8px 14px}.master-live-line{margin:0 14px 8px}.exporter-controls .small-note{margin:8px 14px 0}}

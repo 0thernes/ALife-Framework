@@ -1,7 +1,13 @@
+import { cosDet, logDet } from './math.ts';
+
 /** Philox4x32-10, independently implemented from the published Salmon et al. algorithm. */
 export const RNG_VERSION = 1;
 export const WORLD_EXOG = 0;
 export const ENTITY_INT = 1;
+export const DOMAIN = Object.freeze({
+  ENVIRONMENT: WORLD_EXOG,
+  ENTITY: ENTITY_INT,
+});
 const M0 = 0xd2511f53;
 const M1 = 0xcd9e8d57;
 const W0 = 0x9e3779b9;
@@ -62,4 +68,37 @@ export function randomUint32(seed: number, domain: number, entity: number, organ
 export function randomUnit(seed: number, domain: number, entity: number, organ: number,
   tick: number, purpose: number, drawIndex: number): number {
   return randomUint32(seed, domain, entity, organ, tick, purpose, drawIndex) / 4294967296;
+}
+
+/**
+ * Addressed deterministic Philox stream helper using deterministic Box-Muller (`logDet`/`cosDet`).
+ * Automatically enforces `entity = 0, organ = 0` when `domain === WORLD_EXOG`.
+ */
+export class RandomStream {
+  readonly seed: number;
+  readonly domain: number;
+  readonly entity: number;
+  readonly organ: number;
+  readonly purpose: number;
+  private drawIndex = 0;
+
+  constructor(seed: number, domain: number = ENTITY_INT, purpose = 0, entity = 1, organ = 1) {
+    this.seed = seed >>> 0;
+    this.domain = domain;
+    this.purpose = purpose >>> 0;
+    this.entity = domain === WORLD_EXOG ? 0 : (entity >>> 0);
+    this.organ = domain === WORLD_EXOG ? 0 : (organ & 0xffff);
+  }
+
+  uniform(tick = 0): number {
+    const u = randomUnit(this.seed, this.domain, this.entity, this.organ, tick >>> 0, this.purpose, this.drawIndex);
+    this.drawIndex = (this.drawIndex + 1) >>> 0;
+    return u;
+  }
+
+  gaussian(tick = 0): number {
+    const u1 = Math.max(1e-12, this.uniform(tick));
+    const u2 = this.uniform(tick);
+    return Math.sqrt(-2.0 * logDet(u1)) * cosDet(6.283185307179586 * u2);
+  }
 }

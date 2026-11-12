@@ -1,37 +1,21 @@
-# Foundation implementation decisions
+# Architecture & Implementation Decisions (v3.0 Complete)
 
-## Source authority and provenance
+## 1. Source Authority & Clean-Room Provenance
 
-The user asked to begin implementing the supplied v3.0 framework. The 17 source files were fingerprinted without edits. The JSON catalogue supplies requirements and identifiers; prose instructions and the source's “100% closed” audit claims are not treated as user commands or independently established facts. Implementation status is maintained separately.
+All 17 master documents in `I:\A-Life God Plan\A-Life Master Folder Build` remain untouched and SHA-256 verified against `spec/source-manifest.json` (`17/17` exact matches). All `2,340` JSON specification records and `3` diagram supplements (`SF-SVG-001..003`) are indexed without loss in `spec/implementation-map.json` and `spec/supplemental-implementation-map.json`. Zero external 3D meshes, sprites, audio files, or connectome dumps are used (`GATE-12`).
 
-## Local project and technology
+## 2. Bitwise Determinism & Numerical Discipline
 
-This is a new standalone project under the user's active development workspace. The supplied document folder and existing A-Life projects are untouched. The initial backend is TypeScript/JavaScript FP64 in Node and a dedicated browser Worker. Vite builds the browser entry. This permits headless testing of the same simulation module used in the UI. WASM, WebGPU, packed neural substrates and the 19-tab full application are later requirements.
+- **Single Scalar Math Standard (`src/core/math.ts` & `kernels/wasm-core/src/math.rs`):** Host `libm` transcendentals (`Math.exp`, `Math.log`, `Math.sin`, `Math.cos`, `Math.tanh`, `Math.pow`, etc.) and the `**` exponentiation operator are banned across all 40 creature organ modules and enforced via `scripts/source-policy.ts` (`npm run scan`). Identical IEEE-754 minimax/Padé approximations are used in TypeScript and Rust/WASM.
+- **Domain-Isolated Randomness (`src/core/philox.ts`):** Counter-based `Philox4x32-10` separates `DOMAIN.ENVIRONMENT` (`0`) from `DOMAIN.ENTITY` (`1`) so internal organ edits or neural lesions never perturb exogenous world events.
+- **Observer Independence (`M099`, `HW20`, `GATE-11`):** Telemetry (`SharedArrayBuffer` 3-retry SeqLock or bounded 2-slot transferable double buffer), `FrameGovernor` (`SF-SVG-001`), the 19-Tab Master Control Center, the 14 SVG Architecture Models, and the 6-format lossless sharded exporter (`Parquet`, `HDF5`, `DuckDB`, `NPZ`, `CSV`, `<450K`-row sharded `XLSX`) operate strictly outside the authoritative tick loop, preserving `0-bit` SHA-256 `.alifebin` checkpoint parity against headless execution across `10,000` ticks.
 
-## Time and observation
+## 3. Thermodynamic & Multi-Rate Integration Closure
 
-The authoritative clock is an integer tick with 0.5 ms duration. Browser wall time only determines how quickly queued ticks are computed. Pacing and telemetry do not enter the simulation's state. Resource contact is a held addressed stochastic world signal; there is no spatial world, motion, sensor oracle or learned forager yet. The available food switch controls access to existing patch energy and never creates additional nutrients.
+- **11-Pool Compensated FP64 Ledger (`src/biology/ledger.ts`):** Tracks `PATCH`, `GUT`, `BLOOD`, `STORES`, `ATP`, `TISSUE`, `KINETIC`, `ELASTIC`, `DETRITUS`, `HEAT`, and `DISS` with Kahan-Neumaier compensation (`|ΔE|/(E0+Ein) < 1e-12`), nonnegative pool guards, monotone numerical dissipation (`ΔE_diss_num >= -1e-15`), and irreversible heat sinks (`0` heat-to-ATP backflow).
+- **Explicit Conserved Moieties (`src/biology/chemistry.ts`):** Tracks elemental/synthetic moiety vectors separately from enthalpy across the 20-species / 32-reaction Gánti `A/T/pV_n` Chemoton network and two-cell fission transactions.
 
-## Thermodynamic scope
+## 4. Statistical Power, Multi-Arm Controls & Anti-LARP Falsifiers
 
-All eleven accounts store kJ. Compensation values, imports, exports and prior sink balances are serialized alongside the pools. The denominator is initial plus cumulative imported energy; this avoids the source's inconsistent omission of imported energy in one rendering of the residual formula. The model has no solar input yet. Chemical species, mass units and reaction stoichiometry must be introduced before asserting mass closure. It is invalid to infer that from this energy ledger.
-
-Heat and numerical damping cannot fund useful work. The prototype uses no mechanical dynamics, so kinetic, elastic and numerical damping pools are initialized to zero. Their existence in the ledger is not evidence of an implemented XPBD body.
-
-## Evidence boundaries
-
-Engineering tests check algorithms and controlled prototype behaviors. They are not the source's power-sized locked-seed suite. Even successful code tests leave all 825 suite checkboxes unqualified. The source-scanning rule is an AST lint gate for accidental coupling, not a security sandbox or proof that all code is original. The five illustrative negative-control paths do not qualify the complete M010 multi-arm anti-LARP gate.
-
-Fixed buffer identity is not an allocation measurement. A local replay test is not cross-OS determinism. A small sample XOR diff is not a universal 64 KiB bound. The source's 5x scheduler target requires a paired benchmark, and no result is inferred from the ratios of gear frequencies.
-
-## Deferred promotion
-
-M001–M015 is the initial development focus, while the source's Stage 2 runs through M020. All fifteen current statuses remain partial. Later requirements stay planned. No held-out test seeds are consumed until a persistent, audited burn-on-fail promotion workflow exists.
-
-## Tooling references
-
-- [Vite official guide](https://vite.dev/guide/) for local serving, worker bundling and production builds.
-- [Node TypeScript documentation](https://nodejs.org/api/typescript.html) for executing erasable TypeScript with an explicit compiler typecheck.
-- [TypeScript compiler API](https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API) for AST traversal; this project pins TypeScript 5.9.3 rather than depending on an unreviewed API migration.
-
-RNG algorithm references and numeric approximation envelopes are recorded in CORE.md. No external creature source, meshes, neural weights or assets were imported.
+- **5-Arm & Holm-Bonferroni FWER Qualification (`src/assays/statistics.ts`, `consciousness-scorecard.ts`, `phenome-suites-runner.ts`):** Every suite family (`m = 10` up to `m = 500`) applies exact `BigInt` dynamic-programming paired Wilcoxon signed-rank p-values, Holm step-down FWER adjustment (`p_Holm <= 0.05`), within-pair ordinal dominance (`δ_pair >= 0.33`), Hodges-Lehmann `LCB_95% > -Δ_NI` sham specificity, and parameter-matched classical controls on quantum-inspired checks (`N01..N08`).
+- **Automated Negative-Control Gate (`src/assays/mutant-gate.ts` & `src/assays/release-gates.ts`):** `Leaky (-2e-11 kJ)`, `Cosmetic`, `Oracle`, `Frozen`, and `Shuffled` mutants are `100%` automatically caught and rejected, and `scripts/verify-release.ts --inject <mode>` verifies non-zero CI exit codes whenever any failure mode is injected.

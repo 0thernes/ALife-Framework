@@ -1,15 +1,22 @@
 /** Reproducible dependency-free build of the default-shape bootstrap numerical kernel. */
 import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, writeFile, copyFile } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { delimiter, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+
+const cargoBin = join(homedir(), '.cargo', 'bin');
+if (existsSync(cargoBin) && !(process.env.PATH ?? '').includes(cargoBin)) {
+  process.env.PATH = `${cargoBin}${delimiter}${process.env.PATH ?? ''}`;
+}
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const crate = join(root, 'kernels/wasm-core');
 const output = join(root, 'public/wasm');
 const artifact = join(crate, 'target/wasm32-unknown-unknown/release/alife_wasm_core.wasm');
-const sourceFiles = ['Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', '.cargo/config.toml', 'src/lib.rs', 'src/state.rs'];
+const sourceFiles = ['Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', '.cargo/config.toml', 'src/lib.rs', 'src/math.rs', 'src/state.rs'];
 const rustc = execFileSync('rustc', ['--version', '--verbose'], { cwd: crate, encoding: 'utf8' }).trim();
 if (!rustc.startsWith('rustc 1.94.1 ')) throw new Error('WASM build requires pinned rustc 1.94.1');
 const cargo = execFileSync('cargo', ['--version'], { cwd: crate, encoding: 'utf8' }).trim();

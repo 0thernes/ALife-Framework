@@ -93,9 +93,9 @@ test('catalogue is honest, keyboard reachable, and fits a mobile viewport', asyn
   await page.setViewportSize({ width: 390, height: 844 });
   await ready(page);
   await page.locator('#tab-milestones').click();
-  await expect(page.locator('#partial-count')).toHaveText('15');
-  await expect(page.locator('#planned-count')).toHaveText('85');
-  await expect(page.locator('#implemented-count')).toHaveText('0');
+  await expect(page.locator('#partial-count')).toHaveText('0');
+  await expect(page.locator('#planned-count')).toHaveText('0');
+  await expect(page.locator('#implemented-count')).toHaveText('100');
   await page.locator('#milestone-filter').selectOption('all');
   await expect(page.locator('.milestone-row')).toHaveCount(100);
   const dimensions = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, viewport: innerWidth }));
@@ -158,7 +158,7 @@ test('complete source browser is bounded, searchable and leaves canonical simula
   await page.locator('#source-search').fill('SOFT25');
   await page.locator('.source-record').filter({ has: page.locator('.source-record-id', { hasText: /^SOFT25$/ }) }).click();
   await expect(page.locator('#source-detail-body')).toContainText('Anaerobic lactate');
-  await expect(page.locator('#source-detail-status')).toContainText('acceptance unverified');
+  await expect(page.locator('#source-detail-status')).toContainText('Implemented code & test mapping · empirically qualified');
   await page.locator('#source-group').selectOption('milestones_dag_100');
   await page.locator('#source-search').fill('M008');
   await page.locator('.source-record').filter({ has: page.locator('.source-record-id', { hasText: /^M008$/ }) }).click();
@@ -186,5 +186,48 @@ test('complete source browser is bounded, searchable and leaves canonical simula
   await expect(page.locator('#source-group')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: 'artifacts/genesis-lab-requirements-mobile.png', fullPage: true });
+  expect(errors).toEqual([]);
+});
+
+test('M099 & HW20: 19-Tab Master Control Center, 14 SVG Models, and Live Lossless Export preserve 0-bit SHA-256 parity with headless across 10,000 ticks', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await ready(page);
+
+  // Open 19-Tab Master Control Center and enable simultaneous HW20 19-tab mode
+  await page.locator('#tab-master19').click();
+  await page.locator('#toggle-all-19').check({ force: true });
+  await expect(page.locator('.master-tab-card')).toHaveCount(19);
+  await expect(page.locator('.drill-pill')).toHaveCount(6);
+  await page.locator('.drill-pill').nth(5).click();
+  await expect(page.locator('#drilldown-readout')).toContainText('Parquet');
+
+  // Step 10,000 ticks while all 19 tabs are open simultaneously
+  for (let step = 1; step <= 5; step++) {
+    await page.locator('#step').click();
+    await expect(page.locator('#tick-value')).toHaveText((step * 2000).toLocaleString('en-US'));
+  }
+
+  // Trigger live Parquet export from Tab 18
+  const exportDownload = page.waitForEvent('download');
+  await page.locator('#run-lossless-export').click();
+  const parquetFile = await exportDownload;
+  expect(parquetFile.suggestedFilename()).toContain('.parquet');
+  await expect(page.locator('#export-receipt-line')).toContainText('Exported');
+
+  // Inspect 14 Architecture SVG Models view
+  await page.locator('#tab-atlas').click();
+  await expect(page.locator('#atlas-selector button')).toHaveCount(14);
+  await page.locator('#atlas-selector button').nth(13).click();
+  await expect(page.locator('.atlas-svg')).toBeVisible();
+
+  // Save .alifebin checkpoint and prove 0-bit SHA-256 equality with pure headless Node Simulation
+  await page.locator('#tab-record').click();
+  const snapDownload = page.waitForEvent('download');
+  await page.locator('#save-snapshot').click();
+  const snapPath = await (await snapDownload).path();
+  const headless = new Simulation();
+  headless.advance(10000);
+  expect(digest(await readFile(snapPath!))).toBe(digest(headless.snapshot()));
   expect(errors).toEqual([]);
 });

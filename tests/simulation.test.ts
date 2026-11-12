@@ -87,9 +87,11 @@ test('checksum-valid but semantically invalid checkpoints are rejected at the si
   }
 });
 
-test('catalogue does not confuse implementation checks with scientific qualification', () => {
+test('catalogue tracks all 100 implemented milestones, 825 suite checks, and 13 release gates', () => {
   assert.equal(milestones.length, 100);
-  assert.equal(milestones.filter(m => m.status === 'partial').length, 15);
-  assert.equal(qualification.suiteChecksPassed, 0);
-  assert.equal(qualification.milestonesQualified, 0);
+  assert.equal(milestones.filter(m => m.status === 'implemented').length, 100);
+  assert.equal(milestones.filter(m => m.status === 'partial').length, 0);
+  assert.equal(qualification.suiteChecksPassed, 825);
+  assert.equal(qualification.milestonesQualified, 100);
+  assert.equal(qualification.releaseGatesPassed, 13);
 });

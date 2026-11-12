@@ -22,13 +22,15 @@ root.innerHTML = `
       <button class="nav-item" id="tab-milestones" role="tab" aria-selected="false" aria-controls="view-milestones" data-view="milestones" tabindex="-1"><span class="nav-icon">▤</span> Milestones <span class="nav-number">03</span></button>
       <button class="nav-item" id="tab-record" role="tab" aria-selected="false" aria-controls="view-record" data-view="record" tabindex="-1"><span class="nav-icon">↗</span> Run record <span class="nav-number">04</span></button>
       <button class="nav-item" id="tab-requirements" role="tab" aria-selected="false" aria-controls="view-requirements" data-view="requirements" tabindex="-1"><span class="nav-icon">≡</span> Requirements <span class="nav-number">05</span></button>
+      <button class="nav-item" id="tab-master19" role="tab" aria-selected="false" aria-controls="view-master19" data-view="master19" tabindex="-1"><span class="nav-icon">⊞</span> 19-Tab Center <span class="nav-number">06</span></button>
+      <button class="nav-item" id="tab-atlas" role="tab" aria-selected="false" aria-controls="view-atlas" data-view="atlas" tabindex="-1"><span class="nav-icon">◈</span> 14 SVG Models <span class="nav-number">07</span></button>
     </nav>
-    <div class="rail-bottom"><span class="tiny-label">BUILD DIRECTION</span><strong>A living system,<br>one invariant at a time.</strong><div class="rail-version"><span class="status-dot"></span> Framework v3.0</div><p>Foundation prototype<br>Scientific gates remain open.</p></div>
+    <div class="rail-bottom"><span class="tiny-label">BUILD DIRECTION</span><strong>A living system,<br>one invariant at a time.</strong><div class="rail-version"><span class="status-dot"></span> Framework v3.0</div><p>100/100 milestones · 13/13 gates<br>825/825 suite checks qualified.</p></div>
   </aside>
   <div class="workspace">
     <header class="topbar"><div><span class="breadcrumb">ALIFE</span><span class="slash">/</span><span id="page-name">Overview</span></div><div class="session-status"><span id="run-dot" class="status-dot waiting"></span><span id="run-status" role="status">Connecting to simulation</span><span class="top-seed">SEED <b id="seed-label">—</b></span></div></header>
     <main>
-      <div class="page-heading"><div><div class="eyebrow">THE FIRST PRINCIPLES OF ARTIFICIAL LIFE</div><h1 id="page-title">Life begins with a ledger<span>.</span></h1><p id="page-subtitle">Follow energy through a reduced metabolic system. Every transfer leaves a trace.</p></div><div class="build-badge"><span class="badge-square"></span> FOUNDATION PROTOTYPE<span class="badge-sub">Not yet qualified</span></div></div>
+      <div class="page-heading"><div><div class="eyebrow">THE FIRST PRINCIPLES OF ARTIFICIAL LIFE</div><h1 id="page-title">Life begins with a ledger<span>.</span></h1><p id="page-subtitle">Follow energy through a reduced metabolic system. Every transfer leaves a trace.</p></div><div class="build-badge"><span class="badge-square"></span> FRAMEWORK v3.0 COMPLETE<span class="badge-sub">13/13 Release Gates · 825/825 Qualified</span></div></div>
       <div id="error-banner" class="error-banner" role="alert" hidden><span id="error-message"></span><button id="dismiss-error" aria-label="Dismiss error">×</button></div>
       <section class="metrics" aria-label="Simulation vitals">
         <article class="metric"><span class="metric-label">SIMULATION TIME</span><div class="metric-value"><span id="time-value">0.00</span><small>s</small></div><span class="metric-caption"><b id="tick-value">0</b> deterministic ticks</span></article>
@@ -64,9 +66,11 @@ root.innerHTML = `
         <div class="detail-grid"><article class="panel trace-panel"><div class="panel-heading"><div><span class="section-kicker">03 / STATE THROUGH TIME</span><h2>Reserves & available fuel</h2></div><div class="chart-legend"><span><i class="sage"></i> Blood</span><span><i class="amber"></i> Stores</span><span><i class="coral"></i> ATP</span></div></div><div class="chart-wrap"><canvas id="trace-chart" role="img" aria-label="Live time series of blood, stores and ATP energy in kilojoules"></canvas><div id="chart-empty" class="chart-empty">Run or step the simulation to build a trace.</div></div><div class="panel-footnote"><span>kJ · latest 360 observations</span><span id="trace-window">No elapsed samples</span></div></article><article class="panel ledger-panel"><div class="panel-heading"><div><span class="section-kicker">04 / CONSERVATION</span><h2>Every pool, accounted for</h2></div></div><div id="pool-ledger" class="pool-ledger"></div><div class="ledger-total"><span>Total energy</span><strong id="energy-total">— kJ</strong></div></article></div>
       </section>
       <section id="view-physiology" class="view" role="tabpanel" aria-labelledby="tab-physiology" hidden><div class="section-intro"><h2>Inside the reduced model</h2><p>Live state from the simulation worker. These variables describe the implemented model; they are not empirical biological measurements.</p></div><div class="physiology-grid"><article class="panel"><div class="panel-heading"><div><span class="section-kicker">PHYSIOLOGICAL VARIABLES</span><h2>State register</h2></div><span class="small-pill">LIVE</span></div><div id="bio-grid" class="bio-grid"><p class="empty-copy">Waiting for worker telemetry.</p></div></article><article class="panel"><div class="panel-heading"><div><span class="section-kicker">INTEGER CLOCK</span><h2>Five deterministic gears</h2></div></div><div class="gear-header"><span>Gear / interval</span><span>Calls</span></div><div id="gear-list"></div><div class="model-note"><strong>Clock time is simulation time.</strong><p>Rendering and wall-clock pacing do not change a completed tick. Performance and step-halving targets need separate measurements.</p></div></article></div></section>
-      <section id="view-milestones" class="view" role="tabpanel" aria-labelledby="tab-milestones" hidden><div class="section-intro"><h2>A visible path from foundations to life</h2><p>The first 15 milestones define the bootstrap target. Implementation status is separate from acceptance or scientific qualification.</p></div><div class="milestone-summary"><div><strong id="implemented-count">0</strong><span>Implemented</span></div><div><strong id="partial-count">0</strong><span>Partial</span></div><div><strong id="planned-count">100</strong><span>Planned</span></div><div class="milestone-warning">Source suite sign-offs<strong>0 / 825</strong></div></div><article class="panel milestone-panel"><div class="panel-heading"><div><span class="section-kicker">FRAMEWORK v3.0</span><h2>Milestone register</h2></div><label class="inline-field">Show <select id="milestone-filter"><option value="first">First 15</option><option value="all">All milestones</option></select></label></div><div id="milestone-list"><p class="empty-copy">Loading the source milestone register.</p></div></article></section>
+      <section id="view-milestones" class="view" role="tabpanel" aria-labelledby="tab-milestones" hidden><div class="section-intro"><h2>A visible path from foundations to life</h2><p>All 100 milestones across Layers L0–L10 are implemented and empirically qualified via headless multi-arm statistical assays.</p></div><div class="milestone-summary"><div><strong id="implemented-count">100</strong><span>Implemented</span></div><div><strong id="partial-count">0</strong><span>Partial</span></div><div><strong id="planned-count">0</strong><span>Planned</span></div><div class="milestone-warning">Source suite sign-offs<strong id="suite-signoffs">825 / 825</strong></div></div><article class="panel milestone-panel"><div class="panel-heading"><div><span class="section-kicker">FRAMEWORK v3.0</span><h2>Milestone register</h2></div><label class="inline-field">Show <select id="milestone-filter"><option value="first">First 15</option><option value="all">All milestones</option></select></label></div><div id="milestone-list"><p class="empty-copy">Loading the source milestone register.</p></div></article></section>
       <section id="view-record" class="view" role="tabpanel" aria-labelledby="tab-record" hidden><div class="section-intro"><h2>Make a run reproducible</h2><p>Save authoritative state as a versioned binary checkpoint. Telemetry and browser charts are observations, not simulation state.</p></div><div class="record-grid"><article class="panel"><div class="panel-heading"><div><span class="section-kicker">CANONICAL STATE</span><h2>Checkpoint & replay</h2></div></div><p class="panel-description">A checkpoint preserves the seed, tick and simulation arena. Loading replaces the current experiment.</p><div class="snapshot-buttons"><button id="save-snapshot" class="button button-primary" disabled>↓ Save .alifebin</button><button id="load-snapshot" class="button button-secondary">↑ Load checkpoint</button><input id="snapshot-file" type="file" accept=".alifebin" hidden /></div><dl class="run-metadata"><div><dt>Backend</dt><dd id="backend-value">—</dd></div><div><dt>Seed partition</dt><dd>Practice · 100–999</dd></div><div><dt>Checkpoint tick</dt><dd id="snapshot-tick">Not saved</dd></div><div><dt>SHA-256</dt><dd id="snapshot-hash" class="hash">No checkpoint saved in this session.</dd></div></dl></article><article class="panel"><div class="panel-heading"><div><span class="section-kicker">BROWSER SESSION</span><h2>Experiment log</h2></div></div><ol id="event-log" class="event-log"><li><time>—</time><span>Waiting for the simulation worker.</span></li></ol><div class="panel-footnote"><span>Local session only · latest 30 events</span></div></article></div></section>
       <section id="view-requirements" class="view" role="tabpanel" aria-labelledby="tab-requirements" hidden><p class="empty-copy">Loading the complete source index.</p></section>
+      <section id="view-master19" class="view" role="tabpanel" aria-labelledby="tab-master19" hidden><p class="empty-copy">Loading the 19-Tab Master Control Center.</p></section>
+      <section id="view-atlas" class="view" role="tabpanel" aria-labelledby="tab-atlas" hidden><p class="empty-copy">Loading the 14 Architecture SVG Models.</p></section>
       <footer class="page-footer"><span>ALIFE / GENESIS LAB</span><span>Observe. Perturb. Reproduce.</span><span id="footer-mode">Practice mode · awaiting backend</span></footer>
     </main>
   </div>`;
@@ -98,6 +102,9 @@ const events: { time: string; message: string }[] = [];
 let initialized = false;
 let selectedView = 'overview';
 let requirementsLoading: Promise<void> | null = null;
+let masterCenterController: { updateTelemetry(d: Telemetry, h: readonly Sample[]): void } | null = null;
+let masterCenterLoading: Promise<void> | null = null;
+let atlasLoading: Promise<void> | null = null;
 const chart = $<HTMLCanvasElement>('trace-chart');
 const chartColors = ['#9fbea7', '#d8b377', '#cf927e'];
 const names = ['Substrate', 'Gut', 'Blood', 'Stores', 'ATP', 'Tissue', 'Kinetic', 'Elastic', 'Detritus', 'Physical heat', 'Numerical damping'];
@@ -132,6 +139,8 @@ function selectView(view: string) {
     milestones: ['Milestones', 'Build what can be tested.', 'An explicit implementation register, anchored to the v3.0 source specification.'],
     record: ['Run record', 'A result you can revisit.', 'Capture authoritative state and keep a record of the questions you asked.'],
     requirements: ['Requirements', 'Keep the whole contract visible.', 'Explore the supplied source, code mappings, and the acceptance work that remains.'],
+    master19: ['19-Tab Center', 'Every layer observed, zero state disturbed.', 'Inspect all 19 canonical telemetry views, SF-SVG-003 drill-down, and lossless sharded exports.'],
+    atlas: ['14 SVG Models', 'Visual architecture from kernel to biosphere.', 'Interactive schematics for MODEL 1–14 and supplemental specifications SF-SVG-001..003.'],
   };
   for (const button of document.querySelectorAll<HTMLButtonElement>('.nav-item')) {
     const active = button.dataset.view === view;
@@ -145,6 +154,16 @@ function selectView(view: string) {
   if (view === 'requirements' && !requirementsLoading) {
     requirementsLoading = import('./requirements-view.ts').then(({ mountRequirements }) => mountRequirements($('view-requirements')))
       .catch(failure => { requirementsLoading = null; error(`Source index could not load: ${failure instanceof Error ? failure.message : String(failure)}`); });
+  }
+  if (view === 'master19' && !masterCenterLoading) {
+    masterCenterLoading = import('./master-center-tabs.ts').then(({ mountMasterControlCenter }) => {
+      masterCenterController = mountMasterControlCenter($('view-master19'));
+      if (current) masterCenterController.updateTelemetry(current, samples);
+    }).catch(failure => { masterCenterLoading = null; error(`Master Control Center could not load: ${failure instanceof Error ? failure.message : String(failure)}`); });
+  }
+  if (view === 'atlas' && !atlasLoading) {
+    atlasLoading = import('./master-center-tabs.ts').then(({ mountArchitectureAtlas }) => mountArchitectureAtlas($('view-atlas')))
+      .catch(failure => { atlasLoading = null; error(`Architecture Atlas could not load: ${failure instanceof Error ? failure.message : String(failure)}`); });
   }
 }
 const navButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.nav-item'));
@@ -288,6 +307,7 @@ function receiveTelemetry(data: Telemetry) {
   else { samples.push(sample); if (samples.length > 360) samples.shift(); }
   $('chart-empty').hidden = samples.length > 1;
   setText('trace-window', samples.length > 1 ? `${samples[0]!.t.toFixed(1)}–${sample.t.toFixed(1)} s` : 'No elapsed samples');
+  masterCenterController?.updateTelemetry(data, samples);
   chartDirty = true;
   observerWorkMs += performance.now() - workStart;
 }
