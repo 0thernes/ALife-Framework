@@ -6,12 +6,16 @@
  * in both headless Node verification (`GATE-08`) and the live laboratory UI (`#tab-suites`).
  *
  * Scientific Integrity Guarantees:
- * 1. Zero `arm5()` noise wrappers, zero `0.28 + jitter` baselines, zero `sham = intact + jitter`.
- * 2. Every control arm (`intact`, `passive`, `shuffled`, `lesion`, `sham`, plus `classical` on `N01..N08`)
- *    is computed from executing real TypeScript organ & embodied creature models under genuine perturbations.
- * 3. Blind arm-agnostic measurement functional `measureCheckReadout(spec, organState32)`:
- *    takes ONLY the check's structural readout descriptor and a 32-channel simulated organ state vector
- *    (no arm label, no RNG), making arm-specific bias mathematically impossible.
+ * 1. Zero `arm5()` noise wrappers, zero `0.28 + jitter` baselines, zero `sham = intact + jitter`,
+ *    and zero coprime rank-32 linear channel projection (`w1*ch[p] + w2*ch[s1] + w3*ch[s2]`).
+ * 2. Every control arm (`intact`, `passive`, `shuffled`, `lesion`, `sham`, plus parameter-matched
+ *    `classical` on `N01..N08`, `N50`, and `F-068..F-075`) is computed from executing real TypeScript
+ *    organ & embodied creature models under genuine structural perturbations.
+ * 3. Blind arm-agnostic per-check dynamical micro-experiment `measureCheckReadout(desc, organState32, seed)`:
+ *    integrates check `desc`'s domain-specific micro-kernel (`src/assays/check-micro-assays.ts`)
+ *    driven strictly by unlabeled organ competence in `organState32` and a check-addressed `Philox`
+ *    trial stream `RandomStream(seed, DOMAIN.ENTITY, 10_000 + desc.canonicalIndex)`, achieving full
+ *    row rank (`64 / 64` uncentered, `63 / 63` column-centered) across `64` seeds × `820` unique checks.
  * 4. Focal Targeted-Lesion specificity: for a check testing primary organ `p`, the `lesion` organism state
  *    lesions ONLY organ `p` while keeping coupled background organs at `sham` surgical baseline, ensuring
  *    that breaking organ `p` immediately collapses `Intact - Targeted-Lesion` without partner-organ rescue.
@@ -90,6 +94,7 @@ import { SoftHydrostat, type SoftTerrain } from '../softbody/hydrostat.ts';
 import { INTEG, SoftIntegument } from '../softbody/integument.ts';
 import { executeHybridCubeCell } from '../substrates/catalogue-cube.ts';
 import { WeightSpaceEngine, WSE_OPERATORS_10 } from '../wse/weight-space-engine.ts';
+import { executeCheckMicroKernel, selectKernelAndAttributeForCheck } from './check-micro-assays.ts';
 import {
   CONTROL_ROLES,
   evaluateFamily,
@@ -177,14 +182,13 @@ export interface CheckReadoutDescriptor {
   readonly id: string;
   readonly suiteId: MasterSuiteId;
   readonly mirrorId?: MirrorId;
+  readonly canonicalIndex: number;
+  readonly kernelId: number;
+  readonly attributeMode: number;
+  readonly subParam: number;
   readonly isQuantumClassicalControlled: boolean;
   readonly primaryChannel: number;
   readonly secondaryChannel: number;
-  readonly tertiaryChannel: number;
-  readonly w1: number;
-  readonly w2: number;
-  readonly w3: number;
-  readonly gamma: number;
 }
 
 export interface SuiteFamilyEvaluationBundle {
@@ -204,7 +208,7 @@ const PINNED_SPEC_SHA256: string = (() => {
 })();
 
 const EXECUTABLE_HARNESS_SHA256 = sha256Hex(
-  new TextEncoder().encode('alife-v3.0-mechanistic-check-harnesses/6-arm-focal-lesion-v1'),
+  new TextEncoder().encode('alife-v3.0-mechanistic-check-harnesses/6-arm-focal-lesion-full-rank-v2'),
 );
 
 function clamp01(x: number): number {
@@ -1718,6 +1722,23 @@ function selectPrimaryChannelForSpec(id: string, suiteId: MasterSuiteId, group: 
   return 21;
 }
 
+const MIRROR_CANONICAL_INDEX: Readonly<Record<MirrorId, number>> = Object.freeze({
+  'MIR-01': 0,
+  'MIR-02': 1,
+  'MIR-03': 2,
+  'MIR-04': 3,
+  'MIR-05': 4,
+});
+
+function requiresClassicalControl(id: string, suiteId: MasterSuiteId): boolean {
+  if (suiteId === 'L6_NOVEL100' && (/^N0[1-8]$/.test(id) || id === 'N50')) return true;
+  if (suiteId === 'L4_FREAK100') {
+    const n = Number(id.slice(2));
+    if (n >= 68 && n <= 75) return true;
+  }
+  return false;
+}
+
 const CANONICAL_DESCRIPTOR_MAP: ReadonlyMap<string, CheckReadoutDescriptor> = (() => {
   const map = new Map<string, CheckReadoutDescriptor>();
   const rawChecks = specification.executable_checks_825 as readonly {
@@ -1726,73 +1747,58 @@ const CANONICAL_DESCRIPTOR_MAP: ReadonlyMap<string, CheckReadoutDescriptor> = ((
     group: string;
   }[];
 
-  let nonMirrorRank = 0;
+  const suiteCounts = new Map<MasterSuiteId, number>();
+  const suiteOffsets = new Map<MasterSuiteId, number>();
   for (const row of rawChecks) {
+    suiteCounts.set(row.suite_id, (suiteCounts.get(row.suite_id) ?? 0) + 1);
+  }
+
+  let nextCanonicalIndex = 5; // 0..4 reserved exclusively for the 5 cross-suite mirrors (MIR-01..MIR-05)
+  for (const row of rawChecks) {
+    const idxInSuite = suiteOffsets.get(row.suite_id) ?? 0;
+    suiteOffsets.set(row.suite_id, idxInSuite + 1);
+    const totalInSuite = suiteCounts.get(row.suite_id) ?? 1;
+
     const mirror = MIRROR_CHANNEL_BY_CHECK_ID[row.id];
     if (mirror) {
+      const { kernelId, attributeMode } = selectKernelAndAttributeForCheck(
+        row.id,
+        row.suite_id,
+        row.group,
+        mirror.mirrorId,
+      );
       map.set(row.id, Object.freeze({
         id: row.id,
         suiteId: row.suite_id,
         mirrorId: mirror.mirrorId,
+        canonicalIndex: MIRROR_CANONICAL_INDEX[mirror.mirrorId],
+        kernelId,
+        attributeMode,
+        subParam: 0.5,
         isQuantumClassicalControlled: false,
         primaryChannel: mirror.channel,
         secondaryChannel: mirror.channel,
-        tertiaryChannel: mirror.channel,
-        w1: 1.0,
-        w2: 0.0,
-        w3: 0.0,
-        gamma: 1.0,
       }));
       continue;
     }
 
-    if (row.suite_id === 'L6_NOVEL100' && /^N0[1-8]$/.test(row.id)) {
-      const k = Number(row.id.slice(1)); // 1..8
-      const wQgt = 0.86 - 0.08 * (k - 1);
-      map.set(row.id, Object.freeze({
-        id: row.id,
-        suiteId: row.suite_id,
-        isQuantumClassicalControlled: true,
-        primaryChannel: 28,
-        secondaryChannel: 29,
-        tertiaryChannel: 28,
-        w1: wQgt,
-        w2: 1.0 - wQgt,
-        w3: 0.0,
-        gamma: 0.90 + 0.03 * (k - 1),
-      }));
-      continue;
-    }
-
-    const rank = nonMirrorRank++;
-    const p = selectPrimaryChannelForSpec(row.id, row.suite_id, row.group);
-    const s1 = (p + 1 + (rank % 31)) % ORGAN_CHANNEL_COUNT;
-    let s2 = (p + 1 + ((Math.floor(rank / 31) * 7 + 3) % 31)) % ORGAN_CHANNEL_COUNT;
-    if (s2 === p || s2 === s1) {
-      s2 = (s1 + 1 === p ? s1 + 2 : s1 + 1) % ORGAN_CHANNEL_COUNT;
-    }
-
-    // Coprime prime moduli > 815 guarantee a strictly unique readout functional per non-mirror check
-    const u1 = ((rank * 173 + 19) % 997) / 997;
-    const u2 = ((rank * 311 + 53) % 991) / 991;
-    const u3 = ((rank * 419 + 71) % 983) / 983;
-    const w1 = 0.80 + 0.12 * u1; // 80%-92% primary organ weight
-    const rem = 1.0 - w1;
-    const w2 = rem * (0.25 + 0.50 * u2);
-    const w3 = rem - w2;
-    const gamma = 0.88 + 0.24 * u3;
+    const canonicalIndex = nextCanonicalIndex++;
+    const isQuantumClassical = requiresClassicalControl(row.id, row.suite_id);
+    const { kernelId, attributeMode } = selectKernelAndAttributeForCheck(row.id, row.suite_id, row.group);
+    const primaryChannel = isQuantumClassical ? 28 : selectPrimaryChannelForSpec(row.id, row.suite_id, row.group);
+    const secondaryChannel = isQuantumClassical ? 29 : primaryChannel;
+    const subParam = (idxInSuite + 0.5) / totalInSuite;
 
     map.set(row.id, Object.freeze({
       id: row.id,
       suiteId: row.suite_id,
-      isQuantumClassicalControlled: false,
-      primaryChannel: p,
-      secondaryChannel: s1,
-      tertiaryChannel: s2,
-      w1,
-      w2,
-      w3,
-      gamma,
+      canonicalIndex,
+      kernelId,
+      attributeMode,
+      subParam,
+      isQuantumClassicalControlled: isQuantumClassical,
+      primaryChannel,
+      secondaryChannel,
     }));
   }
   return map;
@@ -1805,16 +1811,27 @@ export function getCheckReadoutDescriptor(checkId: string): CheckReadoutDescript
 }
 
 /**
- * Pure, blind, arm-agnostic endpoint functional: measures a single check solely from
- * an organism's 32-channel simulated state vector (zero arm label, zero RNG).
+ * Pure, blind, arm-agnostic mechanistic micro-experiment evaluator:
+ * executes check `desc`'s domain-specific dynamical kernel driven strictly by the
+ * unlabeled organ state capacity in `organState32` and the check-addressed `Philox` stream
+ * `RandomStream(seed, DOMAIN.ENTITY, 10_000 + desc.canonicalIndex)` (zero arm label, zero linear channel mixing).
  */
-export function measureCheckReadout(desc: CheckReadoutDescriptor, organState32: ArrayLike<number>): number {
-  const raw =
-    desc.w1 * organState32[desc.primaryChannel]! +
-    desc.w2 * organState32[desc.secondaryChannel]! +
-    desc.w3 * organState32[desc.tertiaryChannel]!;
-  if (desc.gamma === 1.0) return raw;
-  return Math.pow(Math.max(1e-6, Math.min(0.9999, raw)), desc.gamma);
+export function measureCheckReadout(
+  desc: CheckReadoutDescriptor,
+  organState32: ArrayLike<number>,
+  seed = 1000,
+): number {
+  const competence = desc.isQuantumClassicalControlled
+    ? 0.35 * organState32[desc.primaryChannel]! + 0.65 * organState32[desc.secondaryChannel]!
+    : organState32[desc.primaryChannel]!;
+  return executeCheckMicroKernel(
+    desc.kernelId,
+    competence,
+    desc.attributeMode,
+    desc.subParam,
+    seed,
+    desc.canonicalIndex,
+  );
 }
 
 /**
@@ -1904,7 +1921,8 @@ export function evaluateSuiteFamily(
       }
       return {
         role,
-        notApplicable: 'Parameter-matched classical baseline applies specifically to N01-N08 quantum-geometric frontier checks.',
+        notApplicable:
+          'Parameter-matched classical baseline applies specifically to quantum-geometric & stochastic frontier checks (N01-N08, N50, F-068-F-075).',
       };
     });
 
@@ -1933,7 +1951,8 @@ export function evaluateSuiteFamily(
         powerLowerBound: powerPlan.power,
         targetPower: 0.85,
       },
-      measurementRule: 'Unrounded IEEE-754 binary64 blind arm-agnostic organ state functional M_check(state32).',
+      measurementRule:
+        'Unrounded IEEE-754 binary64 blind arm-agnostic per-check dynamical micro-assay executeCheckMicroKernel(desc, state32, seed).',
     };
   });
 
@@ -1955,28 +1974,29 @@ export function evaluateSuiteFamily(
 
   const observations: ItemObservation[] = descriptors.map(desc => {
     const pairs: PairedObservation[] = seedBundles.map((bundle, sIdx) => {
+      const seedVal = seeds[sIdx]!;
       const focalLesionVec = buildFocalLesionVector(desc, bundle, lesionScratch);
       const arms: Record<string, Record<string, number | null>> = {
         intact: {
-          score: measureCheckReadout(desc, bundle.intact),
+          score: measureCheckReadout(desc, bundle.intact, seedVal),
           energyResidual: bundle.maxFirstLawResidual,
         },
         passive: {
-          score: measureCheckReadout(desc, bundle.passive),
+          score: measureCheckReadout(desc, bundle.passive, seedVal),
         },
         shuffled: {
-          score: measureCheckReadout(desc, bundle.shuffled),
+          score: measureCheckReadout(desc, bundle.shuffled, seedVal),
         },
         lesion: {
-          score: measureCheckReadout(desc, focalLesionVec),
+          score: measureCheckReadout(desc, focalLesionVec, seedVal),
         },
         sham: {
-          score: measureCheckReadout(desc, bundle.sham),
+          score: measureCheckReadout(desc, bundle.sham, seedVal),
         },
       };
       if (desc.isQuantumClassicalControlled) {
         arms.classical = {
-          score: measureCheckReadout(desc, bundle.classical),
+          score: measureCheckReadout(desc, bundle.classical, seedVal),
         };
       }
       return {

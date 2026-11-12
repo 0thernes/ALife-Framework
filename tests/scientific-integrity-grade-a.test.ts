@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { runScientificIntegrityAudit } from '../scripts/audit-scientific-integrity.ts';
 
-test('Tranche 16 Grade-A Adversarial Scientific Self-Audit: all 7 anti-theater invariants pass with falsifiable negative controls', async () => {
+test('Grade-A+ Adversarial Scientific Self-Audit: all 10 Laureate anti-theater invariants pass with falsifiable negative controls', async () => {
   const receipt = await runScientificIntegrityAudit();
 
-  assert.equal(receipt.invariants.invariant1ZeroTheaterCodeScan.passed, true, 'Invariant 1 (zero theater wrappers / puppeteering / clock warps) must pass');
+  assert.equal(receipt.invariants.invariant1ZeroTheaterCodeScan.passed, true, 'Invariant 1 (zero theater wrappers / coprime mixing / puppeteering / clock warps) must pass');
   assert.deepEqual(receipt.invariants.invariant1ZeroTheaterCodeScan.bannedWrapperHits, []);
   assert.equal(receipt.invariants.invariant1ZeroTheaterCodeScan.creatureStepControlArmBranches, 0);
   assert.equal(receipt.invariants.invariant1ZeroTheaterCodeScan.worldFastForwardOrganLoops, 0);
@@ -35,5 +35,25 @@ test('Tranche 16 Grade-A Adversarial Scientific Self-Audit: all 7 anti-theater i
 
   assert.equal(receipt.invariants.invariant7Zero3dAndReleaseGates13.passed, true, 'Invariant 7 (zero 3D + 13/13 release gates) must pass');
   assert.equal(receipt.invariants.invariant7Zero3dAndReleaseGates13.gatesPassedCount, 13);
+
+  assert.equal(receipt.invariants.invariant8FullRankCheckIndependence.passed, true, 'Invariant 8 (full 64/64 uncentered & 63/63 centered QR rank across 820 unique checks) must pass');
+  assert.equal(receipt.invariants.invariant8FullRankCheckIndependence.uniqueCheckColumns, 820);
+  assert.equal(receipt.invariants.invariant8FullRankCheckIndependence.uncenteredNumericalRank, 64);
+  assert.equal(receipt.invariants.invariant8FullRankCheckIndependence.centeredNumericalRank, 63);
+  assert.ok(receipt.invariants.invariant8FullRankCheckIndependence.minCenteredQrPivot > 1e-3);
+
+  assert.equal(receipt.invariants.invariant9All75SubstratesPairwiseDistinct.passed, true, 'Invariant 9 (all 75/75 PM, MF, GW substrates pairwise distinct) must pass');
+  assert.equal(receipt.invariants.invariant9All75SubstratesPairwiseDistinct.distinctPmCodecs, 25);
+  assert.equal(receipt.invariants.invariant9All75SubstratesPairwiseDistinct.distinctMfFamilies, 25);
+  assert.equal(receipt.invariants.invariant9All75SubstratesPairwiseDistinct.distinctGwOperators, 25);
+  assert.equal(receipt.invariants.invariant9All75SubstratesPairwiseDistinct.totalDistinctSubstrates, 75);
+
+  assert.equal(receipt.invariants.invariant10HundredSeedCreatureStressPass.passed, true, 'Invariant 10 (100-seed embodied creature stress pass) must pass');
+  assert.equal(receipt.invariants.invariant10HundredSeedCreatureStressPass.totalSeedsTested, 100);
+  assert.equal(receipt.invariants.invariant10HundredSeedCreatureStressPass.aliveCount, 100);
+  assert.equal(receipt.invariants.invariant10HundredSeedCreatureStressPass.creviceSqueezedCount, 100);
+  assert.ok(receipt.invariants.invariant10HundredSeedCreatureStressPass.maxFirstLawResidual < 1e-12);
+  assert.ok(receipt.invariants.invariant10HundredSeedCreatureStressPass.maxRelativeVolumeError < 0.01);
+
   assert.equal(receipt.allInvariantsPassed, true);
 });

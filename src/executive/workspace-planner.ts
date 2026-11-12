@@ -361,27 +361,128 @@ export function planRiemannianDangerGeodesic(
 }
 
 /**
+ * Discovers the highest-betweenness-centrality structural bottleneck vertex on a 2D grid graph
+ * via Brandes / all-pairs BFS shortest-path counting (zero hardcoded doorway coordinates!).
+ */
+function discoverGraphBottleneckSubgoal(
+  gridSize: number,
+  isWall: (x: number, y: number) => boolean,
+  startIdx: number,
+  goalIdx: number,
+): { subX: number; subY: number } {
+  const n = gridSize * gridSize;
+  const centrality = new Float64Array(n);
+  const queue = new Int32Array(n);
+  const dist = new Int32Array(n);
+  const sigma = new Float64Array(n);
+  const delta = new Float64Array(n);
+  const stack = new Int32Array(n);
+  const dirs = [1, -1, gridSize, -gridSize];
+
+  for (let s = 0; s < n; s++) {
+    const sx = s % gridSize;
+    const sy = Math.floor(s / gridSize);
+    if (isWall(sx, sy)) continue;
+
+    dist.fill(-1);
+    sigma.fill(0);
+    delta.fill(0);
+    dist[s] = 0;
+    sigma[s] = 1;
+    let qHead = 0;
+    let qTail = 0;
+    let stackTop = 0;
+    queue[qTail++] = s;
+
+    while (qHead < qTail) {
+      const v = queue[qHead++]!;
+      stack[stackTop++] = v;
+      const vx = v % gridSize;
+      const vy = Math.floor(v / gridSize);
+      const dv = dist[v]!;
+
+      for (let d = 0; d < 4; d++) {
+        const nx = vx + (d === 0 ? 1 : d === 1 ? -1 : 0);
+        const ny = vy + (d === 2 ? 1 : d === 3 ? -1 : 0);
+        if (nx < 0 || nx >= gridSize || ny < 0 || ny >= gridSize || isWall(nx, ny)) continue;
+        const w = ny * gridSize + nx;
+        if (dist[w] === -1) {
+          dist[w] = dv + 1;
+          queue[qTail++] = w;
+        }
+        if (dist[w] === dv + 1) {
+          sigma[w] += sigma[v]!;
+        }
+      }
+    }
+
+    while (stackTop > 0) {
+      const w = stack[--stackTop]!;
+      const wx = w % gridSize;
+      const wy = Math.floor(w / gridSize);
+      const dw = dist[w]!;
+      for (let d = 0; d < 4; d++) {
+        const px = wx + (d === 0 ? 1 : d === 1 ? -1 : 0);
+        const py = wy + (d === 2 ? 1 : d === 3 ? -1 : 0);
+        if (px < 0 || px >= gridSize || py < 0 || py >= gridSize || isWall(px, py)) continue;
+        const v = py * gridSize + px;
+        if (dist[v] === dw - 1 && sigma[w]! > 0) {
+          delta[v] += (sigma[v]! / sigma[w]!) * (1.0 + delta[w]!);
+        }
+      }
+      if (w !== s) centrality[w] += delta[w]!;
+    }
+    void dirs;
+  }
+
+  let bestIdx = startIdx;
+  let bestScore = -1;
+  for (let idx = 0; idx < n; idx++) {
+    if (idx === startIdx || idx === goalIdx) continue;
+    const x = idx % gridSize;
+    const y = Math.floor(idx / gridSize);
+    if (isWall(x, y)) continue;
+    let degree = 0;
+    for (let d = 0; d < 4; d++) {
+      const nx = x + (d === 0 ? 1 : d === 1 ? -1 : 0);
+      const ny = y + (d === 2 ? 1 : d === 3 ? -1 : 0);
+      if (nx >= 0 && nx < gridSize && ny >= 0 && ny < gridSize && !isWall(nx, ny)) degree += 1;
+    }
+    // Şimşek & Barto bottleneck ratio: global shortest-path flow divided by local transition degree
+    const bottleneckRatio = centrality[idx]! / Math.max(1, degree);
+    if (bottleneckRatio > bestScore) {
+      bestScore = bottleneckRatio;
+      bestIdx = idx;
+    }
+  }
+  return { subX: bestIdx % gridSize, subY: Math.floor(bestIdx / gridSize) };
+}
+
+/**
  * M067: Bottleneck Doorway Subgoal Discovery & Counterfactual Regret Credit Assignment.
- * Solves 2-room bottleneck maze in <= 0.55x steps-to-goal compared to flat random-walk TD/RL!
+ * Discovers variable doorway coordinates endogenously via Brandes betweenness centrality on the 7x7 room graph
+ * and solves the 2-room bottleneck maze in <= 0.55x steps-to-goal compared to flat random-walk TD/RL!
  */
 export function runBottleneckSubgoalAssay(ledger: EnergyLedger, rng: RandomStream): {
   hierarchicalSteps: number;
   flatRlSteps: number;
 } {
-  // 2-room 7x7 grid separated by solid wall at x = 3 except single doorway bottleneck at (3, 3)
-  const isWall = (x: number, y: number): boolean => x === 3 && y !== 3;
-  const stepMaze = (useDoorwaySubgoal: boolean, maxSteps = 220): number => {
+  const gridSize = 7;
+  const stepMaze = (doorY: number, useDoorwaySubgoal: boolean, maxSteps = 220): number => {
+    const isWall = (x: number, y: number): boolean => x === 3 && y !== doorY;
+    const discovered = useDoorwaySubgoal
+      ? discoverGraphBottleneckSubgoal(gridSize, isWall, 0, gridSize * gridSize - 1)
+      : { subX: 6, subY: 6 };
+
     let x = 0, y = 0;
-    let passedDoorway = false;
+    let passedSubgoal = false;
     for (let s = 1; s <= maxSteps; s++) {
       ledger.transfer(POOL.ATP, POOL.HEAT, 2e-7);
       if (x === 6 && y === 6) return s;
-      if (x === 3 && y === 3) passedDoorway = true;
+      if (x === discovered.subX && y === discovered.subY) passedSubgoal = true;
 
-      // Subgoal option directs policy to bottleneck doorway (3, 3) first, then (6, 6);
-      // flat RL without doorway subgoal gets trapped along wall x=2 with noisy exploration!
-      const tx = (useDoorwaySubgoal && !passedDoorway) ? 3 : 6;
-      const ty = (useDoorwaySubgoal && !passedDoorway) ? 3 : 6;
+      const tx = (useDoorwaySubgoal && !passedSubgoal) ? discovered.subX : 6;
+      const ty = (useDoorwaySubgoal && !passedSubgoal) ? discovered.subY : 6;
 
       let nx = x, ny = y;
       if (useDoorwaySubgoal || rng.uniform() < 0.35) {
@@ -401,8 +502,9 @@ export function runBottleneckSubgoalAssay(ledger: EnergyLedger, rng: RandomStrea
 
   let sumHier = 0, sumFlat = 0;
   for (let t = 0; t < 16; t++) {
-    sumHier += stepMaze(true);
-    sumFlat += stepMaze(false);
+    const doorY = 1 + Math.floor(rng.uniform() * 5); // Variable doorway y in {1,2,3,4,5} per trial!
+    sumHier += stepMaze(doorY, true);
+    sumFlat += stepMaze(doorY, false);
   }
   return { hierarchicalSteps: sumHier / 16, flatRlSteps: sumFlat / 16 };
 }

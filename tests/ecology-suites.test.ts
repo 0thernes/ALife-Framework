@@ -128,11 +128,20 @@ test('Full 825-Check Empirical Qualification across all 9 Master Spec Suites (N=
   assert.equal(result.totalPassed, 825, `Expected 825/825 passed, got ${result.totalPassed}`);
   assert.equal(result.all825Passed, true);
 
-  // Verify mandatory parameter-matched classical controls on N01..N08!
+  // Verify mandatory parameter-matched classical controls on N01..N08, N50, and F-068..F-075!
   const novelChecks = result.suites.L6_NOVEL100.checks;
   for (let k = 1; k <= 8; k++) {
     const id = `N0${k}`;
     const c = novelChecks.find(x => x.id === id)!;
     assert.ok(c.classicalControlMean !== undefined && c.armMeans['Intact'] > c.classicalControlMean + 0.15, `${id} must outperform parameter-matched classical control`);
+  }
+  const n50 = novelChecks.find(x => x.id === 'N50')!;
+  assert.ok(n50.classicalControlMean !== undefined && n50.armMeans['Intact'] > n50.classicalControlMean + 0.12, 'N50 must outperform PRNG classical baseline');
+
+  const freakChecks = result.suites.L4_FREAK100.checks;
+  for (let k = 68; k <= 75; k++) {
+    const id = `F-0${k}`;
+    const c = freakChecks.find(x => x.id === id)!;
+    assert.ok(c.classicalControlMean !== undefined && c.armMeans['Intact'] > c.classicalControlMean + 0.12, `${id} must outperform parameter-matched classical control`);
   }
 });

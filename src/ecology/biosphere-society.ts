@@ -1,6 +1,7 @@
 import { EnergyLedger, POOL } from '../biology/ledger.ts';
 import { cosDet, expDet, sigmoidDet, sinDet } from '../core/math.ts';
 import { RandomStream } from '../core/philox.ts';
+import { evaluateSoftPadGrasp } from '../softbody/continuum-mechanics.ts';
 
 /**
  * M091–M098 + SOFT38, SOFT39, SOFT40: L9 Closed Spatial-Hash Biosphere, Carcass Lysis,
@@ -290,11 +291,16 @@ export class StoneToolAndSpoilageForager {
   }
 
   attemptStoneBarrierCacheUnlock(softGripCompliant: boolean, rng: RandomStream): boolean {
+    const roughness = new Float64Array(8);
+    for (let i = 0; i < 8; i++) {
+      roughness[i] = 0.04 * (i % 3) + 0.34 * rng.uniform();
+    }
+    const padCompliance = softGripCompliant ? 0.14 : 0.002;
+    const grasp = evaluateSoftPadGrasp(this.ledger, padCompliance, 2.4, roughness);
     const work = this.ledger.transfer(POOL.ATP, POOL.KINETIC, 8e-6);
     this.ledger.transfer(POOL.KINETIC, POOL.HEAT, work);
-    // Conformable pad wraps irregular stone with high friction (~92% unlock vs ~18% rigid slip)
-    const pUnlock = softGripCompliant ? 0.92 : 0.18;
-    return rng.uniform() < pUnlock;
+    const stoneStictionN = 1.85 + 2.20 * rng.uniform();
+    return grasp.maxPulloutForceN >= stoneStictionN;
   }
 
   recordCacheEpisode(id: number, tick: number, perishable: boolean, nutritionKj: number): void {

@@ -48,22 +48,39 @@ test('75 Substrates, T1-T5 Starter Triples, and 10x10x10 Hybrid Cube match Maste
   assert.equal(GEOMETRY_SUBSTRATES_25.length, 25);
 
   // Execute every single PM01..PM25, MF01..MF25 (and EX01..EX25), and GW01..GW25 (and GM01..GM25) deterministically
+  // and prove 75/75 pairwise mathematical distinctness (zero collapsed switch default fallbacks!)
+  const pmProbe = [1.23456789012345e-5, -0.17345678901234, 0.34123456789012, 0.42198765432109, 0.83123456789012];
+  const pmSignatures = new Set<string>();
   for (const pm of PRECISION_SUBSTRATES_25) {
-    const q = applyPrecisionSubstrate(pm.id, 0.42, 0.3);
-    assert.ok(Number.isFinite(q), `Nonfinite output for ${pm.id}`);
+    const vec = pmProbe.map((v, idx) => applyPrecisionSubstrate(pm.id, v, 0.27 + 0.13 * idx));
+    for (const q of vec) assert.ok(Number.isFinite(q), `Nonfinite output for ${pm.id}`);
+    pmSignatures.add(vec.map(x => x.toPrecision(17)).join(','));
   }
+  assert.equal(pmSignatures.size, 25, `Expected 25/25 pairwise distinct PM codecs, got ${pmSignatures.size}`);
+
+  const mfProbePairs: readonly [number, number][] = [[0.25, 0.60], [0.55, 0.72], [-0.30, 0.18], [0.85, 0.35]];
+  const mfSignatures = new Set<string>();
   for (const mf of MODEL_SUBSTRATES_25) {
-    const y1 = stepModelSubstrate(mf.id, 0.25, 0.6, 0.01);
-    const y2 = stepModelSubstrate(mf.alias!, 0.25, 0.6, 0.01);
-    assert.ok(Number.isFinite(y1) && y1 === y2, `Mismatch on ${mf.id}/${mf.alias}`);
+    const vec = mfProbePairs.map(([st, inp]) => {
+      const y1 = stepModelSubstrate(mf.id, st, inp, 0.01);
+      const y2 = stepModelSubstrate(mf.alias!, st, inp, 0.01);
+      assert.ok(Number.isFinite(y1) && y1 === y2, `Mismatch on ${mf.id}/${mf.alias}`);
+      return y1;
+    });
+    mfSignatures.add(vec.map(x => x.toPrecision(17)).join(','));
   }
+  assert.equal(mfSignatures.size, 25, `Expected 25/25 pairwise distinct MF operators, got ${mfSignatures.size}`);
+
   const sampleVec = [0.8, -0.4, 1.5, 0.2, -1.1, 0.6];
+  const gwSignatures = new Set<string>();
   for (const gw of GEOMETRY_SUBSTRATES_25) {
     const g1 = evaluateGeometrySubstrate(gw.id, sampleVec);
     const g2 = evaluateGeometrySubstrate(gw.alias!, sampleVec);
     assert.equal(g1.length, sampleVec.length);
     assert.deepEqual(g1, g2);
+    gwSignatures.add(Array.from(g1, x => x.toPrecision(15)).join(','));
   }
+  assert.equal(gwSignatures.size, 25, `Expected 25/25 pairwise distinct GW geometry operators, got ${gwSignatures.size}`);
 
   // Verify exact 1,000-cell match against pinned spec/ALife-Framework-v3.0-Master-Spec.json
   const masterSpec = JSON.parse(readFileSync('spec/ALife-Framework-v3.0-Master-Spec.json', 'utf8'));

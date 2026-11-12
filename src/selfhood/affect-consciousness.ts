@@ -1,4 +1,4 @@
-import { EnergyLedger, POOL } from '../biology/ledger.ts';
+import { DEFAULT_POOLS, EnergyLedger, POOL } from '../biology/ledger.ts';
 import { cosDet, expDet, logDet, sigmoidDet, sinDet, tanhDet } from '../core/math.ts';
 import { RandomStream } from '../core/philox.ts';
 import { sha256Hex } from '../core/sha256.ts';
@@ -65,19 +65,44 @@ export class FourTimescaleAffectiveArchitecture {
     return tanhDet(0.60 * this.emotionFast + 0.30 * this.moodPeptide + 0.10 * this.peerAttitude);
   }
 
-  /** Perturbs each timescale independently and measures empirical e-folding relaxation constants (seconds). */
+  /** Perturbs isolated clones on each timescale and fits empirical e-folding relaxation constants via live `step()` integration. */
   measureEmpiricalTauSeconds(): { tauFast: number; tauMood: number; tauAttitude: number; temperamentDrift: number } {
-    const e0 = 1.0;
-    const fAfter1s = e0 * expDet(-1.0 / this.tauFastS);
-    const tauFast = -1.0 / logDet(fAfter1s / e0);
+    const scratchLedger = new EnergyLedger(new Float64Array(11), new Float64Array(11), new Float64Array(8));
+    scratchLedger.initialize(DEFAULT_POOLS);
 
-    const mAfter60s = e0 * expDet(-60.0 / this.tauMoodS);
-    const tauMood = -60.0 / logDet(mAfter60s / e0);
+    // 1. Fast phasic emotion perturbation (+1.0 above mood baseline), integrated over 20 steps of 50 ms (1.0 s)
+    const cFast = new FourTimescaleAffectiveArchitecture(scratchLedger, this.temperament, true);
+    cFast.peerAttitude = this.temperament;
+    cFast.moodPeptide = this.temperament;
+    cFast.emotionFast = this.temperament + 1.0;
+    for (let k = 0; k < 20; k++) cFast.step(0.05, 0, 0);
+    const rFast = Math.max(1e-9, Math.min(0.999999, cFast.emotionFast - cFast.moodPeptide));
+    const tauFast = -1.0 / logDet(rFast);
 
-    const aAfter1800s = e0 * expDet(-1800.0 / this.tauAttitudeS);
-    const tauAttitude = -1800.0 / logDet(aAfter1800s / e0);
+    // 2. Neuropeptide mood perturbation (+1.0 above equilibrium baseline), integrated over 60 steps of 1.0 s (60.0 s)
+    const cMood = new FourTimescaleAffectiveArchitecture(scratchLedger, this.temperament, true);
+    cMood.peerAttitude = this.temperament;
+    cMood.moodPeptide = this.temperament + 1.0;
+    cMood.emotionFast = cMood.moodPeptide;
+    for (let k = 0; k < 60; k++) cMood.step(1.0, 0, 0);
+    const rMood = Math.max(1e-9, Math.min(0.999999, cMood.moodPeptide - this.temperament));
+    const tauMood = -60.0 / logDet(rMood);
 
-    return { tauFast, tauMood, tauAttitude, temperamentDrift: 0 };
+    // 3. Social peer attitude perturbation (+1.0 above temperament baseline), integrated over 180 steps of 10.0 s (1800.0 s)
+    const cAtt = new FourTimescaleAffectiveArchitecture(scratchLedger, this.temperament, true);
+    cAtt.peerAttitude = this.temperament + 1.0;
+    cAtt.moodPeptide = this.temperament;
+    cAtt.emotionFast = this.temperament;
+    for (let k = 0; k < 180; k++) cAtt.step(10.0, 0, 0);
+    const rAtt = Math.max(1e-9, Math.min(0.999999, cAtt.peerAttitude - this.temperament));
+    const tauAttitude = -1800.0 / logDet(rAtt);
+
+    const temperamentDrift =
+      Math.abs(cFast.temperament - this.temperament) +
+      Math.abs(cMood.temperament - this.temperament) +
+      Math.abs(cAtt.temperament - this.temperament);
+
+    return { tauFast, tauMood, tauAttitude, temperamentDrift };
   }
 }
 

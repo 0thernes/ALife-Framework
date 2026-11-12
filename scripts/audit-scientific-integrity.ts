@@ -21,6 +21,14 @@ import { RegistryIntegrityError, SeedRegistry, type HeadReceipt } from '../src/a
 import { GarciaAversion, GARCIA_SLOTS } from '../src/biology/garcia-aversion.ts';
 import { DEFAULT_POOLS, EnergyLedger } from '../src/biology/ledger.ts';
 import { exportLosslessShardedDataset, type ExportFormat } from '../src/export/sharded-exporter.ts';
+import {
+  applyPrecisionSubstrate,
+  evaluateGeometrySubstrate,
+  GEOMETRY_SUBSTRATES_25,
+  MODEL_SUBSTRATES_25,
+  PRECISION_SUBSTRATES_25,
+  stepModelSubstrate,
+} from '../src/substrates/catalogue-cube.ts';
 import { HeadlessSimulatedWorld } from '../src/world/headless-world.ts';
 import { storeEvidence } from './evidence-store.ts';
 
@@ -78,6 +86,29 @@ export interface ScientificIntegrityAuditReceipt {
       zero3dClean: boolean;
       gatesPassedCount: number;
     };
+    invariant8FullRankCheckIndependence: {
+      passed: boolean;
+      seedRows: number;
+      uniqueCheckColumns: number;
+      uncenteredNumericalRank: number;
+      centeredNumericalRank: number;
+      minCenteredQrPivot: number;
+    };
+    invariant9All75SubstratesPairwiseDistinct: {
+      passed: boolean;
+      distinctPmCodecs: number;
+      distinctMfFamilies: number;
+      distinctGwOperators: number;
+      totalDistinctSubstrates: number;
+    };
+    invariant10HundredSeedCreatureStressPass: {
+      passed: boolean;
+      totalSeedsTested: number;
+      aliveCount: number;
+      creviceSqueezedCount: number;
+      maxFirstLawResidual: number;
+      maxRelativeVolumeError: number;
+    };
   };
 }
 
@@ -113,6 +144,72 @@ function meanAndStd(xs: readonly number[]): { mean: number; std: number } {
   return { mean, std: Math.sqrt(sq / Math.max(1, n - 1)) };
 }
 
+/**
+ * Two-pass Modified Gram-Schmidt QR with column pivoting (Björck / Golub & Van Loan)
+ * returning exact numerical rank and smallest nonzero R_{kk} pivot on an R x C matrix.
+ */
+function computePivotedQrRank(
+  columnsInput: readonly Float64Array[],
+  centerColumns: boolean,
+  pivotTol = 1e-4,
+): { rank: number; minPivot: number } {
+  const numCols = columnsInput.length;
+  const numRows = columnsInput[0]?.length ?? 0;
+  const cols: Float64Array[] = columnsInput.map(col => {
+    const copy = new Float64Array(col);
+    if (centerColumns) {
+      let sum = 0;
+      for (let i = 0; i < numRows; i++) sum += copy[i]!;
+      const mu = sum / numRows;
+      for (let i = 0; i < numRows; i++) copy[i]! -= mu;
+    }
+    return copy;
+  });
+
+  const maxRank = Math.min(numRows, numCols);
+  let rank = 0;
+  let minPivot = Infinity;
+
+  for (let k = 0; k < maxRank; k++) {
+    let bestJ = k;
+    let bestNormSq = -1;
+    for (let j = k; j < numCols; j++) {
+      const cj = cols[j]!;
+      let nsq = 0;
+      for (let i = 0; i < numRows; i++) nsq += cj[i]! * cj[i]!;
+      if (nsq > bestNormSq) {
+        bestNormSq = nsq;
+        bestJ = j;
+      }
+    }
+    const pivot = Math.sqrt(Math.max(0, bestNormSq));
+    if (pivot <= pivotTol) break;
+
+    if (bestJ !== k) {
+      const tmp = cols[k]!;
+      cols[k] = cols[bestJ]!;
+      cols[bestJ] = tmp;
+    }
+
+    const q = cols[k]!;
+    for (let i = 0; i < numRows; i++) q[i]! /= pivot;
+    rank += 1;
+    if (pivot < minPivot) minPivot = pivot;
+
+    // Two-pass Modified Gram-Schmidt orthogonalization ("twice is enough")
+    for (let j = k + 1; j < numCols; j++) {
+      const cj = cols[j]!;
+      for (let pass = 0; pass < 2; pass++) {
+        let dot = 0;
+        for (let i = 0; i < numRows; i++) dot += q[i]! * cj[i]!;
+        for (let i = 0; i < numRows; i++) cj[i]! -= dot * q[i]!;
+      }
+    }
+  }
+
+  return { rank, minPivot: rank > 0 ? minPivot : 0 };
+}
+
 function mutateObservations(
   obs: readonly ItemObservation[],
   targetItemId: string,
@@ -141,7 +238,7 @@ export async function runScientificIntegrityAudit(
   // Invariant 1: Zero Synthetic Noise Wrappers & Zero Puppeteering Code Scan
   // -------------------------------------------------------------------------
   const assayFiles = listTsFiles(join(rootDir, 'src/assays'));
-  const bannedPatterns = ['arm5(', 'shamJitter', 'lesionJitter', '0.28 +'];
+  const bannedPatterns = ['arm5(', 'shamJitter', 'lesionJitter', '0.28 +', 'desc.w1', '% 997', '% 991'];
   const bannedWrapperHits: string[] = [];
   for (const f of assayFiles) {
     const codeOnly = readFileSync(f, 'utf8')
@@ -290,6 +387,15 @@ export async function runScientificIntegrityAudit(
     }),
   ).status;
 
+  const freakBundle = suiteBundles.L4_FREAK100;
+  negativeControlFlips.classicalEqualIntactOnF068 = evaluateFamily(
+    freakBundle.definition,
+    freakBundle.plan,
+    mutateObservations(freakBundle.observations, 'F-068', arms => {
+      arms.classical!.score = arms.intact!.score!;
+    }),
+  ).status;
+
   negativeControlFlips.firstLawDrift = evaluateFamily(
     novelBundle.definition,
     novelBundle.plan,
@@ -311,11 +417,11 @@ export async function runScientificIntegrityAudit(
       return {
         pairId: `pair-${idx}-seed-${s}`,
         arms: {
-          intact: { score: measureCheckReadout(rptDesc, brokenIntact), energyResidual: sb.maxFirstLawResidual },
-          passive: { score: measureCheckReadout(rptDesc, sb.passive) },
-          shuffled: { score: measureCheckReadout(rptDesc, sb.shuffled) },
-          lesion: { score: measureCheckReadout(rptDesc, focalLes) },
-          sham: { score: measureCheckReadout(rptDesc, sb.sham) },
+          intact: { score: measureCheckReadout(rptDesc, brokenIntact, s), energyResidual: sb.maxFirstLawResidual },
+          passive: { score: measureCheckReadout(rptDesc, sb.passive, s) },
+          shuffled: { score: measureCheckReadout(rptDesc, sb.shuffled, s) },
+          lesion: { score: measureCheckReadout(rptDesc, focalLes, s) },
+          sham: { score: measureCheckReadout(rptDesc, sb.sham, s) },
         },
       };
     });
@@ -496,8 +602,97 @@ export async function runScientificIntegrityAudit(
   const gatesPassedCount = releaseReport.gates.filter(g => g.passed).length;
   const inv7Passed = zero3dClean && releaseReport.allGatesPassed && gatesPassedCount === 13;
 
+  // -------------------------------------------------------------------------
+  // Invariant 8: Full-Rank 64x820 Check Observation Matrix (Zero Rank-32 Collapse)
+  // -------------------------------------------------------------------------
+  const mirrorDuplicateIds = new Set(['HW18', 'CQM13', 'CQM19', 'CQM20', 'CQM21']);
+  const uniqueCheckCols: Float64Array[] = [];
+  for (const sId of suiteIds) {
+    const fam = suiteBundles[sId];
+    for (const itemObs of fam.observations) {
+      if (mirrorDuplicateIds.has(itemObs.id)) continue;
+      const col = new Float64Array(seeds64.length);
+      for (let i = 0; i < seeds64.length; i++) {
+        col[i] = Number(itemObs.pairs[i]!.arms.intact!.score!);
+      }
+      uniqueCheckCols.push(col);
+    }
+  }
+  const uncenteredQr = computePivotedQrRank(uniqueCheckCols, false, 1e-4);
+  const centeredQr = computePivotedQrRank(uniqueCheckCols, true, 1e-4);
+  const inv8Passed =
+    uniqueCheckCols.length === 820 &&
+    uncenteredQr.rank === 64 &&
+    centeredQr.rank === 63 &&
+    centeredQr.minPivot > 1e-3;
+
+  // -------------------------------------------------------------------------
+  // Invariant 9: All 75 Substrates (25 PM + 25 MF + 25 GW) Pairwise Distinct
+  // -------------------------------------------------------------------------
+  const pmProbe = [1.23456789012345e-5, -0.17345678901234, 0.34123456789012, 0.42198765432109, 0.83123456789012];
+  const pmSigs = new Set(
+    PRECISION_SUBSTRATES_25.map(pm =>
+      pmProbe.map((v, idx) => applyPrecisionSubstrate(pm.id, v, 0.27 + 0.13 * idx).toPrecision(17)).join(','),
+    ),
+  );
+  const mfProbePairs: readonly [number, number][] = [[0.25, 0.60], [0.55, 0.72], [-0.30, 0.18], [0.85, 0.35]];
+  const mfSigs = new Set(
+    MODEL_SUBSTRATES_25.map(mf =>
+      mfProbePairs.map(([st, inp]) => stepModelSubstrate(mf.id, st, inp, 0.01).toPrecision(17)).join(','),
+    ),
+  );
+  const gwProbe = [0.8, -0.4, 1.5, 0.2, -1.1, 0.6];
+  const gwSigs = new Set(
+    GEOMETRY_SUBSTRATES_25.map(gw =>
+      Array.from(evaluateGeometrySubstrate(gw.id, gwProbe), v => v.toPrecision(15)).join(','),
+    ),
+  );
+  const distinctPmCodecs = pmSigs.size;
+  const distinctMfFamilies = mfSigs.size;
+  const distinctGwOperators = gwSigs.size;
+  const totalDistinctSubstrates = distinctPmCodecs + distinctMfFamilies + distinctGwOperators;
+  const inv9Passed =
+    distinctPmCodecs === 25 &&
+    distinctMfFamilies === 25 &&
+    distinctGwOperators === 25 &&
+    totalDistinctSubstrates === 75;
+
+  // -------------------------------------------------------------------------
+  // Invariant 10: 100-Seed Embodied Creature Biome Stress Qualification ("100 passes")
+  // -------------------------------------------------------------------------
+  const totalSeedsTested = 100;
+  let aliveCount = 0;
+  let creviceSqueezedCount = 0;
+  let maxFirstLawResidual100 = 0;
+  let maxRelativeVolumeError100 = 0;
+  for (let s = 100; s < 100 + totalSeedsTested; s++) {
+    const w = new HeadlessSimulatedWorld(s, 'practice', { arm: 'intact' });
+    w.advanceFrames(180);
+    const c = w.creatures[0]!;
+    if (c.alive) aliveCount += 1;
+    if (c.crevicesSqueezed > 0) creviceSqueezedCount += 1;
+    const eRes = c.ledger.residual();
+    if (eRes > maxFirstLawResidual100) maxFirstLawResidual100 = eRes;
+    const vErr = c.hydrostat.relativeVolumeError;
+    if (vErr > maxRelativeVolumeError100) maxRelativeVolumeError100 = vErr;
+  }
+  const inv10Passed =
+    aliveCount === totalSeedsTested &&
+    creviceSqueezedCount >= 95 &&
+    maxFirstLawResidual100 < 1e-12 &&
+    maxRelativeVolumeError100 < 0.01;
+
   const allInvariantsPassed =
-    inv1Passed && inv2Passed && inv3Passed && inv4Passed && inv5Passed && inv6Passed && inv7Passed;
+    inv1Passed &&
+    inv2Passed &&
+    inv3Passed &&
+    inv4Passed &&
+    inv5Passed &&
+    inv6Passed &&
+    inv7Passed &&
+    inv8Passed &&
+    inv9Passed &&
+    inv10Passed;
 
   const receipt: ScientificIntegrityAuditReceipt = {
     schema: 'alife-grade-a-scientific-integrity-audit/v3.0',
@@ -552,6 +747,29 @@ export async function runScientificIntegrityAudit(
         passed: inv7Passed,
         zero3dClean,
         gatesPassedCount,
+      },
+      invariant8FullRankCheckIndependence: {
+        passed: inv8Passed,
+        seedRows: seeds64.length,
+        uniqueCheckColumns: uniqueCheckCols.length,
+        uncenteredNumericalRank: uncenteredQr.rank,
+        centeredNumericalRank: centeredQr.rank,
+        minCenteredQrPivot: centeredQr.minPivot,
+      },
+      invariant9All75SubstratesPairwiseDistinct: {
+        passed: inv9Passed,
+        distinctPmCodecs,
+        distinctMfFamilies,
+        distinctGwOperators,
+        totalDistinctSubstrates,
+      },
+      invariant10HundredSeedCreatureStressPass: {
+        passed: inv10Passed,
+        totalSeedsTested,
+        aliveCount,
+        creviceSqueezedCount,
+        maxFirstLawResidual: maxFirstLawResidual100,
+        maxRelativeVolumeError: maxRelativeVolumeError100,
       },
     },
   };

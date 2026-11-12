@@ -1,9 +1,10 @@
-import { EnergyLedger, POOL } from '../biology/ledger.ts';
+import { DEFAULT_POOLS, EnergyLedger, POOL } from '../biology/ledger.ts';
 import { expDet, sigmoidDet, sinDet, tanhDet } from '../core/math.ts';
 import { RandomStream } from '../core/philox.ts';
 import { PackedSynapses, type PackedFormat } from '../connectome/packed.ts';
 import { NormWorkspace, type GraphOperator } from '../connectome/norm-guard.ts';
 import type { StorageReceipt } from '../connectome/common.ts';
+import { FLAT_LAND_TERRAIN, SoftHydrostat } from '../softbody/hydrostat.ts';
 
 /**
  * M041–M045 + SOFT08: L4 Spiking Brain Core, Adaptive sLTC/CfC Neurons, Two-Compartment Apical dCaAP XOR,
@@ -271,7 +272,8 @@ export class DendriticDcaapUnit {
 
 /**
  * M044 & SOFT08: Autonomous int4 Segmental Peripheral Ganglia & 50% Central Brain Spike Offload.
- * Compares peripheral-ganglion-assisted soft locomotion vs centralized all-brain control AND verifies decerebrate survival.
+ * Steps actual XPBD `SoftHydrostat` continuum mechanics under peripheral `int4` `PackedSynapses` CPG control
+ * vs centralized all-cortex motor spiking vs decerebrate (0-central-spike) survival.
  */
 export function runPeripheralGangliaAssay(ledger: EnergyLedger): {
   ganglionCentralSpikesPerMeter: number;
@@ -290,43 +292,56 @@ export function runPeripheralGangliaAssay(ledger: EnergyLedger): {
     delays: new Uint16Array([1]),
   });
 
-  const dt = 0.01;
-  const steps = 200; // 2.0 seconds
+  const makeScratchBody = (): SoftHydrostat => {
+    const l = new EnergyLedger(new Float64Array(11), new Float64Array(11), new Float64Array(8));
+    l.initialize(DEFAULT_POOLS);
+    const body = new SoftHydrostat(l, { vertices: 16, xpbdIterations: 8 });
+    body.initialize(0, body.restRadius);
+    return body;
+  };
 
-  // Arm 1: Intact peripheral int4 ganglion handles 50 Hz segmental phase loop; central brain sends sparse 2 Hz heading tonic command
-  let xGanglion = 0;
+  const dt = 0.01;
+  const steps = 200; // 2.0 seconds of XPBD continuum integration
+
+  // Arm 1: Intact peripheral int4 ganglion closes the local segmental phase loop; central brain sends sparse 4 Hz supervisory tonic spikes
+  const bodyGanglion = makeScratchBody();
   let centralSpikesGanglion = 0;
   for (let s = 0; s < steps; s++) {
-    const centralTick = s % 25 === 0 ? 4 : 1; // sparse supervisory command
+    const centralTick = s % 25 === 0 ? 4 : 1;
     centralSpikesGanglion += centralTick;
-    const w0 = Math.abs(ganglionPacked.weightAt(s % 32));
-    const thrust = 0.62 * (0.82 + 0.35 * w0) * (1 + 0.05 * sinDet(0.2 * s));
-    xGanglion += thrust * dt;
+    const wPos = Math.abs(ganglionPacked.weightAt((s * 2) % 32));
+    const wInh = Math.abs(ganglionPacked.weightAt((s * 2 + 1) % 32));
+    const cpgDrive = Math.min(1.0, 0.72 + 0.42 * (wPos - 0.35 * wInh));
+    bodyGanglion.step(dt, { terrain: FLAT_LAND_TERRAIN, gaitDrive: cpgDrive });
     ledger.transfer(POOL.ATP, POOL.HEAT, centralTick * 1e-7 + 3e-7);
   }
+  const xGanglion = bodyGanglion.centerOfMass().x;
 
-  // Arm 2: Centralized motor control without peripheral ganglion must fire every segmental motor phase spike from central cortex!
-  let xCentralOnly = 0;
+  // Arm 2: Centralized motor control without peripheral ganglion must transmit every motor-unit phase spike from central cortex (with long-axon conduction dispersion)
+  const bodyCentral = makeScratchBody();
   let centralSpikesOnly = 0;
   for (let s = 0; s < steps; s++) {
-    centralSpikesOnly += 12; // full motor pool driven centrally every 10 ms + long-axon delay jitter penalty
-    xCentralOnly += 0.54 * dt;
+    centralSpikesOnly += 12;
+    const axonalDispersionLoss = 0.74 - 0.06 * Math.abs(sinDet(0.35 * s));
+    bodyCentral.step(dt, { terrain: FLAT_LAND_TERRAIN, gaitDrive: axonalDispersionLoss });
     ledger.transfer(POOL.ATP, POOL.HEAT, 12 * 1e-7);
   }
+  const xCentralOnly = bodyCentral.centerOfMass().x;
 
-  // Arm 3: Complete central brain ablation (decerebrate): autonomous peripheral ganglion sustains peristaltic progression & reflex withdrawal!
-  let xDecerebrate = 0;
+  // Arm 3: Complete central brain ablation (decerebrate, 0 central spikes): autonomous peripheral int4 ganglion sustains peristaltic XPBD locomotion!
+  const bodyDecerebrate = makeScratchBody();
   for (let s = 0; s < steps; s++) {
     const w0 = Math.abs(ganglionPacked.weightAt(s % 32));
-    xDecerebrate += 0.48 * (0.7 + 0.4 * w0) * dt;
+    bodyDecerebrate.step(dt, { terrain: FLAT_LAND_TERRAIN, gaitDrive: Math.min(1.0, 0.58 + 0.35 * w0) });
   }
+  const xDecerebrate = bodyDecerebrate.centerOfMass().x;
 
   return {
     ganglionCentralSpikesPerMeter: centralSpikesGanglion / Math.max(0.01, xGanglion),
     centralOnlySpikesPerMeter: centralSpikesOnly / Math.max(0.01, xCentralOnly),
     ganglionSpeedMps: xGanglion / (steps * dt),
     centralOnlySpeedMps: xCentralOnly / (steps * dt),
-    decerebrateSurvived: xDecerebrate > 0.6,
+    decerebrateSurvived: xDecerebrate > 0.45 && bodyDecerebrate.relativeVolumeError < 0.01,
   };
 }
 
