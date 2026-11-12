@@ -18,7 +18,7 @@
   },
   "receipts": [
     {
-      "file": "verification.log",
+      "file": "verification.txt",
       "sha256": "e62115ab9040492b2580237eed4d2a526aaf5e38ce7621beaae7972b1caa6afb",
       "bytes": 26366
     },

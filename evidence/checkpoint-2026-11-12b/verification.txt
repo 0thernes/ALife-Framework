@@ -1,0 +1,357 @@
+
+> alife-genesis-lab@0.1.0 verify
+> npm run check && npm test && npm run scan && npm run build && npm run headless
+
+
+> alife-genesis-lab@0.1.0 check
+> tsc --noEmit
+
+
+> alife-genesis-lab@0.1.0 test
+> node --test tests/*.test.ts
+
+✔ causal sweep catches a declared disconnected part while accepting a real digestion perturbation (223.8896ms)
+✔ causal screen is deterministic and does not mistake changing lesion metadata for downstream causality (23.7705ms)
+✔ causal sweep rejects held-out, duplicate and unbounded declarations before perturbing (0.6026ms)
+✔ conditioned budgets retain raw large TTC error and never imply source qualification (5.4812ms)
+✔ safety metadata, event delays and active-horizon control errors still fail (0.467ms)
+✔ missing observables or missing event histories cannot conceal disagreement (0.783ms)
+✔ near-zero continuous values use their declared absolute unit budget (0.2331ms)
+✔ exact NI guard p agrees with strict order-statistic confidence bounds including boundary ties and both benefit signs (202.2063ms)
+✔ noninferiority claims receive composite-family correction even with overwhelmingly significant primaries (5.6085ms)
+✔ missing secondary control remains in full family as p1 and cannot shrink correction or become a zero (1.0583ms)
+✔ complete declared family reports exact primary, all guards, and no qualification (11.1478ms)
+✔ incomplete family stays in Holm m and cannot be selected down to successes (2.3996ms)
+✔ underpowered item is inconclusive even when every observed difference wins (0.9903ms)
+✔ one failed mandatory control defeats a significant primary contrast (4.2987ms)
+✔ NI equality at -margin fails, while bounded endpoint equality is inclusive (0.9221ms)
+✔ pair order cannot change results; missing pairs and null controls are inconclusive (10.1402ms)
+✔ negative benefit cannot pass a significant two-sided test; lower-is-better is explicit (1.1582ms)
+✔ duplicate, unknown and surplus pair/arm/item data reject instead of being ignored (7.3418ms)
+✔ nonfinite metrics and overflowed finite differences reject (0.7525ms)
+✔ source, power design, arm aliases and unenforced controls fail preflight (0.7442ms)
+✔ all nine source families retain825 checks and their mandatory arms and sample minima (14.3331ms)
+✔ source-required controls cannot be waived and a metric cannot change units by arm (0.5883ms)
+✔ composite guardrails receive family protection even when primaries are overwhelming (4.7582ms)
+✔ prospective resource envelope retains tissue, critical blood, chemistry and ATP reserve (7.428ms)
+✔ preflight rejects an energy-infeasible old load challenge without deleting old diagnostic mode (17.0942ms)
+✔ preflight independently rejects unreachable timescales and malformed numbers (0.3464ms)
+✔ Tuning is explicit and protected seeds cannot enter the world or prospective challenge (1.2885ms)
+✔ declared challenge configuration and Tuning continuation are fully retained in views (125.6159ms)
+✔ finite spatial patch inventories and paid action conserve energy and chemical moieties over 10k steps (1299.0756ms)
+✔ TTC can initiate paid search before local contact and hypoglycemia; selective lesion removes only anticipation (1.2039ms)
+✔ distant patch positions cannot steer the controller before entering local sensor range (25.2578ms)
+✔ copying the explicit physiology and world views resumes bit-identically (437.0196ms)
+✔ an unfunded motor command cannot move before later metabolic replenishment (0.5001ms)
+✔ sham preserves trajectory and competent simple baseline receives the same initial resources (372.3771ms)
+✔ forged world inventory, event state and overlapping views are rejected (0.9133ms)
+✔ a clamp assay cannot report perfect error without reaching its registered observation window (1.0196ms)
+✔ schedule comparisons reject empty observable sets and nonfinite reference values (26.5528ms)
+✔ a zero or negative wall-time sample cannot create an infinite speedup receipt (8.7484ms)
+✔ scope records preserve literal prototype-like JSON keys as data (0.7209ms)
+✔ retained failed evidence survives later success and evidence must be valid JSON (411.2407ms)
+✔ seed partitions reject gaps, coercion, wrong purpose and out-of-range integers (4.902ms)
+✔ reservations never overlap and summaries do not expose runner seed values (703.677ms)
+✔ fail/inconclusive burn seeds permanently and even passed blocks cannot be reused (1138.4422ms)
+✔ exclusive writer fails closed for both same-process and separate-process contenders (228.8049ms)
+✔ an abrupt process crash consumes its block before seed exposure and restart retires it (431.1592ms)
+✔ normal restart also retires an unfinished attempt while an unused reservation remains available (143.0218ms)
+✔ valid journal suffix surviving interrupted head replacement is conservatively adopted (168.9073ms)
+✔ event modification, deletion and manifest edits are detected without executing an assay (240.7781ms)
+✔ an independently retained receipt detects rollback of both the journal tail and local head (95.048ms)
+✔ malformed or uncertain locks and invalid preregistration fail closed (94.3281ms)
+✔ signed ranks reproduce the published Wilcoxon corn example (6.9693ms)
+✔ actual tied-rank null agrees with exhaustive enumeration for every sign assignment (12.2108ms)
+✔ 120-pair extreme tail retains exact positive count rather than cancellation to zero (112.8841ms)
+✔ degenerate zero pairs and dominance have explicit semantics (0.4312ms)
+✔ Holm handles unsorted families, tied p values and step-down monotonicity (0.3697ms)
+✔ median lower bound has exact binomial coverage and cannot invent small-sample certainty (7.7811ms)
+✔ non-inferiority uses a preregistered median margin and strict lower-bound comparison (0.3517ms)
+✔ all statistical entry points reject missing/nonfinite/oversized observations and invalid policies (0.5248ms)
+✔ exact sign-test power matches all-success and two-extreme hand calculations (0.4457ms)
+✔ sign-test power agrees with a separately calculated exact binomial tail (0.2531ms)
+✔ power planning budgets the whole family and declares insufficient designs instead of forcing 120 (17.953ms)
+✔ power plan validation rejects unjustified direction, invalid family and out-of-scope sample sizes (0.5018ms)
+✔ typed organ ports reject dimensional mismatch, NaN and read-only writes (8.3385ms)
+✔ lesion restoration cannot resurrect structural pruning; sham is handling-only (0.3209ms)
+✔ every explicit reaction conserves its integer moiety-weighted stoichiometry (10.6155ms)
+✔ 10000 varied-duration steps preserve mass, nonnegative species and energy (368.0428ms)
+✔ polymer progression completes templates and all three synthesis knockouts prevent reproductive readiness (2176.7544ms)
+✔ zero ATP prevents synthetic production and assembly while turnover remains conservative (5.4168ms)
+✔ chemical state resumes bit-exactly from arena views and integrated mortality preserves moieties (271.2971ms)
+✔ independent mass validation detects leaks and inconsistent derived caches (4.7587ms)
+✔ practice fission pilot performs actual division and keeps physiological nuisance paired (6022.3576ms)
+✔ actual fission pays ATP, partitions both ledgers, and creates two living continuing cells (336.8777ms)
+✔ unready and nonempty-destination requests leave both states unchanged (171.6347ms)
+✔ a staged failure after cost calculation rolls back automatically (205.8745ms)
+✔ a fission result resumes deterministically without hidden transaction state (247.2163ms)
+✔ bounded subcycling covers the full interval and step-halving changes its microgrid (10.2304ms)
+✔ invalid intervals and inputs reject before any state-changing microstep (0.5415ms)
+✔ bounded physiology substeps retain energy and moiety closure (213.042ms)
+✔ reconstructing an integrator from arena bytes reproduces all subsequent bytes (232.8286ms)
+✔ compensated ledger closes after 10000 bounded transfers and external accounting (44.662ms)
+✔ transfers clamp to donor and reject bad units of arithmetic (0.4461ms)
+✔ one-way heat and numerical-damping sinks cannot finance ATP (11.5729ms)
+✔ gross and near-threshold energy leak mutants are rejected (0.2979ms)
+✔ sub-ULP heat increments are retained by compensation (0.5603ms)
+✔ forged negative metadata cannot yield a passing negative residual (6.6842ms)
+✔ zero and overflowing denominators are handled explicitly; validation is read-only (0.8986ms)
+✔ 10000 chemistry steps stay finite, positive and energetically closed (355.3064ms)
+✔ implicit digestion handles a 100 Km shock without exceeding Vmax (6.9305ms)
+✔ digestion and each chemical-cycle lesion alter active physiology (123.3307ms)
+✔ fasting progresses across reserve regimes and mortality is irreversible (439.8562ms)
+✔ serializable arrays contain every physiology state needed to resume (25.3416ms)
+✔ semantic restore validation rejects finite but impossible physiology (1.3258ms)
+✔ physiology validation is read-only and accepts real live/dead trajectories (294.2922ms)
+✔ js: rejected nutrient stimulus after normal mortality leaves a valid bit-identical corpse (1908.3716ms)
+✔ wasm: rejected nutrient stimulus after normal mortality leaves a valid bit-identical corpse (414.7469ms)
+✔ live nutrient command restores exact pool and compensation bytes on post-validation rejection (2.8938ms)
+✔ controller write restores its old authoritative slot when post-validation rejects (4.7566ms)
+✔ missing runtime unit tags reject writes and stimuli without changing authoritative bytes (21.9047ms)
+✔ synthetic chemistry ports label raw species amounts without pretending they are conserved moiety totals (0.6677ms)
+✔ lesion command rejects an already invalid runtime before changing its authoritative selector (0.8739ms)
+✔ all eight mechanism adapters expose finite matching units and preserve JS/WASM parity through selector replacement (86.9705ms)
+✔ runtime adapters read actual compensated ledger state and reject untyped or direct energy writes (28.4763ms)
+✔ adapter lesions, sham and controller commands use authoritative snapshot state without hidden masks (8.404ms)
+✔ identical typed interventions preserve JS/WASM continuation parity (326.1772ms)
+✔ SAB eligibility requires both isolation and actual availability, without claiming transport is implemented (8.5518ms)
+✔ f16 is probed, absent adapters are allowed, and rejected/hung probes finish boundedly (7.7712ms)
+✔ Dequant -> active-row population LayerNorm -> addressed stochastic quantization matches an independent fixture (17.3769ms)
+✔ constant, single-active and zero-active rows are defined; disabled lanes cannot contaminate normalization (10.4842ms)
+✔ existing packed formats dequantize identically to their FP32 decoded values and retain separate masks (4.5371ms)
+✔ sham is bit-identical; coupling lesion retains transformed values and charges matched ATP (24.1242ms)
+✔ shuffle is reproducible, stays within row active channels, and cannot shift the intact rounding stream (1.3916ms)
+✔ every implemented output codec retains valid padding, declared fixed scales and actual byte accounting (8.6538ms)
+✔ stochastic codes bracket clipped values, clip is explicit, and quantization has no implicit ambient RNG (72.5012ms)
+✔ strict configuration, key, units, masks, aliases and funding preflight preserve prior output and ledger (37.9732ms)
+✔ fixed disjoint arena views are supported while overlapping or concurrently shared sources reject (6.5819ms)
+✔ failed ATP commit rolls back exact compensated energy, heat history, and output reference (6.6844ms)
+✔ aliased ledger views reject without touching previous output or ledger bytes (0.586ms)
+✔ actual JS and WASM arena ledgers accept the same bridge transaction and retain continuation parity (113.0947ms)
+✔ binary16 exhaustively roundtrips every finite bit pattern and rejects nonfinite state (99.4392ms)
+✔ direct binary64 to binary16 agrees with native conversion at ties and around ties (61.8968ms)
+✔ int8 codec has specified block layout, bounded quantization error and independent masks (10.2968ms)
+✔ int8 rejects malformed inputs, reserves padding and handles zero/tiny/maximal scale (5.5567ms)
+✔ int4 codec has specified block layout, bounded quantization error and independent masks (0.3774ms)
+✔ int4 rejects malformed inputs, reserves padding and handles zero/tiny/maximal scale (0.3872ms)
+✔ ternary codec has specified block layout, bounded quantization error and independent masks (0.2904ms)
+✔ ternary rejects malformed inputs, reserves padding and handles zero/tiny/maximal scale (0.3522ms)
+✔ known packed int4 and base3 bytes use explicit lane ordering and detect corruption (6.637ms)
+✔ all quantized levels and all 243 five-trit codes roundtrip exactly with unit scale (31.1402ms)
+✔ invalid metadata, scales, mask padding and noncanonical ternary high trits reject (3.8723ms)
+✔ Fp32Csr preserves arbitrary directed edges, empty rows, delay bounds and mask states (5.7245ms)
+✔ Fp32Csr rejects invalid capacities, indices, CSR pointers and lossy overflowing weights (0.6211ms)
+✔ TiledFp16Csr preserves arbitrary directed edges, empty rows, delay bounds and mask states (0.7641ms)
+✔ TiledFp16Csr rejects invalid capacities, indices, CSR pointers and lossy overflowing weights (0.2741ms)
+✔ tiled FP16 records every cross-tile segment without reordering stable edge identifiers (4.0578ms)
+✔ actual CSR masks round up independently and row/tile metadata is fully counted (0.5594ms)
+✔ executable block topology traverses actual indexed edges and matches a sparse matrix product (11.6182ms)
+✔ block topology rejects pretending partial or arbitrary-target blocks are complete graphs (0.7062ms)
+✔ induced norm bound detects a nonnormal unstable gain that eigenvalues miss (9.5676ms)
+✔ bound is conservative for cancellation and signs, not an exact spectral norm estimate (0.6202ms)
+✔ post-quantization values and both current masks determine acceptance (6.5332ms)
+✔ compensated sums retain small contributions and directed sums never round below exact mass (38.3096ms)
+✔ very small products remain conservative and nonfinite/overflow/invalid shapes reject (6.4203ms)
+✔ Ring-0 replacement rejects before touching candidate; Ring-1/2 rejection retains old graph (1.458ms)
+✔ all arena views are disjoint, aligned, bounded and backed by one fixed allocation (1.2995ms)
+✔ invalid arena shapes reject before allocation (0.3287ms)
+✔ five gears fire at their exact integer boundaries without accumulated float clock drift (27.9232ms)
+✔ optional quantum state cannot exceed 16KiB or wrap a shift count (0.4787ms)
+✔ raw bands cover every boundary with explicit equality ownership at multiple tier budgets (4.1175ms)
+✔ EMA spans mean alpha2/(N+1), and strict step-down equality retains the current band (0.2167ms)
+✔ recovery needs the slow EMA margin AND 30 consecutive qualifying frames for each band (0.3269ms)
+✔ margin equality, near-threshold oscillation and interrupted dwell cannot chatter upward (14.6193ms)
+✔ missing frames neither seed nor update filters and never invent render opportunities (3.9403ms)
+✔ decimation enforces 60/15/5Hz opportunities, wireframe/off intent and no catch-up backlog (3.0773ms)
+✔ reset clears all observer history and invalid inputs preserve the previous state (2.8683ms)
+✔ governor module exposes a policy without simulation imports, host clocks, timers or worker messaging (49.7809ms)
+✔ js: 10000 fixed ticks retain canonical SHA under all governor bands, lossy observers and exports (343.041ms)
+✔ wasm: 10000 fixed ticks retain canonical SHA under all governor bands, lossy observers and exports (384.5772ms)
+✔ versioned exponential agrees with host reference within declared approximation envelope (13.7573ms)
+✔ versioned logarithm handles normal and subnormal numbers with bounded absolute error (10.7752ms)
+✔ bounded deterministic hyperbolic tangent is odd and approximates host reference (5.6734ms)
+✔ fixed WASM arena is page-rounded while logical layout and snapshot bytes equal JS (6.7448ms)
+✔ fixed memory rejects positive and zero-page growth without detaching any live view (4.2327ms)
+✔ guard can detect hostile native grow(0) bypass; it is not a same-realm sandbox (0.3694ms)
+✔ fixed memory validates sizes and obsolete physiology snapshots fail closed (17.3674ms)
+✔ WASM-backed resume and CPU-backed resume produce identical 10,000-tick continuation (126.5963ms)
+﹣ Chrome CPU/WASM-backed continuation matches Node canonical snapshot (0.2426ms) # SKIP
+✔ Philox4x32-10 matches all three official known-answer vectors (9.3395ms)
+✔ 16-bit limb high product agrees with independent BigInt oracle (15.2743ms)
+✔ deleting an entity and changing call order leaves WORLD_EXOG and sibling organ draws identical over 10000 ticks (20.9178ms)
+✔ invalid addresses fail instead of silently wrapping or contaminating world addresses (0.4866ms)
+✔ bounded coherent register and dephased control distinguish interference while sharing gate addresses (8.1934ms)
+✔ Bell circuit has correlated outcomes and explicit repeatable measurements in both controls (0.5576ms)
+✔ Pauli signs and little-endian targets agree with independently stated basis transformations (0.1438ms)
+✔ invalid gates, aliases, qubits, states and random draws reject before mutation (0.3927ms)
+✔ subnormal classical outcome probability collapses without reciprocal overflow (0.1208ms)
+✔ overflowing finite probability entries cannot turn a NaN norm into a passing control (0.2987ms)
+✔ canonical snapshot preserves all views, negative zero, metadata and little-endian numbers (12.6243ms)
+✔ snapshot rejects truncation, corrupt state, unsupported versions and corrupt metadata (13.5148ms)
+✔ sparse XOR reconstructs snapshots and binds both base and target (40.1561ms)
+✔ dense XOR falls back to full payload; target size changes are supported (7.6321ms)
+✔ CRC32 matches independent standard check value (0.2468ms)
+✔ fixed telemetry codec round-trips live values for every lesion without mutating canonical state (132.5267ms)
+✔ telemetry codec rejects unknown fields, enums, schema changes and nonfinite frames (4.4841ms)
+✔ browser shared capability requires actual cross-origin isolation (0.8337ms)
+✔ seqlock returns consistent frames, counts skips, and bounds failure to three attempts (4.9506ms)
+✔ invalid source cannot leave an odd publication sequence (0.4977ms)
+✔ actual worker concurrency never accepts a torn shared frame (166.6365ms)
+✔ two transferable buffers enforce ownership and drop only telemetry for a slow consumer (1.5417ms)
+✔ sender exceptions do not create queues or leak locally owned slots (5.8512ms)
+✔ compiled no_std WASM helpers match official Philox vectors and 10000 addressed JS draws (131.4744ms)
+✔ integer-significand square root exactly matches JS across edges and 20000 finite bit patterns (66.1213ms)
+✔ compiled initialization and long continuation match JS for all practice boundary/reference seeds and lesions (4702.8241ms)
+✔ compiled fasting, mortality and intervention switches preserve reference trajectory (1097.7512ms)
+✔ compiled restore rejects invalid chemistry and clock metadata instead of running it (27.5488ms)
+✔ compiled arena uses an exported aligned base; compiler scratch does not enter canonical state (1.9816ms)
+✔ tuning requires explicit caller mode during both construction and restoration (12.3827ms)
+✔ isolated midpoint composition exhibits second-order inventory convergence in a smooth funded case (158.7564ms)
+✔ experimental midpoint retains positivity and both conserved accounts across chemical lesions (6.9008ms)
+✔ frozen execution preserves captured inputs while the original source changes (656.7828ms)
+✔ mutation of a captured input invalidates an otherwise successful child (304.9181ms)
+✔ adding an executable source file invalidates the captured inventory (241.3171ms)
+✔ empty captured directories remain available to the executed experiment (282.9384ms)
+✔ frozen runner bounds hung experiments and rejects path traversal (265.7012ms)
+✔ a nonfinite accumulated probability total rejects before classical gate mutation (1.5733ms)
+✔ a source module created and executed after freezing cannot produce an immutable-source receipt (526.2248ms)
+✔ multirate assay executes the actual chemistry and matches the production schedule (221.0354ms)
+✔ fine and bounded schedules preserve death under a conservative blood-drain challenge (2138.1541ms)
+✔ diagnostic event logging does not alter numerical state and missing logs reject (16.2645ms)
+✔ schedule error cannot be hidden by an unrelated scale or mismatched seed (2.1456ms)
+✔ pilot arms share seed-derived nuisance conditions without observing heldout seeds (103.6605ms)
+✔ pilot cannot silently repeat seeds or relabel practice output as qualification (4855.4504ms)
+✔ seed partitions are disjoint, bounded and interactive mode cannot use test seeds (2.6055ms)
+✔ AST gate catches direct and imported oracle access, test-seed literal and ambient randomness (19.155ms)
+✔ full source index includes every literal leaf exactly once and preserves all named catalogues (183.5661ms)
+✔ unknown bindings fail and implementation evidence cannot silently set accepted status (0.5354ms)
+✔ 10,000 ticks replay exactly through a checkpoint at tick 5,000 (68.2433ms)
+✔ telemetry frequency and snapshot inspection cannot change the 10,000-tick trajectory (227.3537ms)
+✔ five-gear cadence is exact and counters survive restoration (134.9291ms)
+✔ nutrient and lesion interventions persist through checkpoint replay (12.3043ms)
+✔ longer starvation conserves energy and eventually makes mortality irreversible (1258.2783ms)
+✔ negative controls exercise real observation/ledger/source failure paths (556.7901ms)
+✔ checksum-valid but semantically invalid checkpoints are rejected at the simulation boundary (20.9342ms)
+✔ catalogue does not confuse implementation checks with scientific qualification (0.2425ms)
+ℹ tests 223
+ℹ suites 0
+ℹ pass 222
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 7117.3068
+
+> alife-genesis-lab@0.1.0 scan
+> node scripts/scan.ts
+
+{
+  "scope": [
+    "src/biology/adapter.ts",
+    "src/biology/chemistry.ts",
+    "src/biology/fission.ts",
+    "src/biology/integrator.ts",
+    "src/biology/ledger.ts",
+    "src/biology/metabolism.ts",
+    "src/biology/runtime-organs.ts"
+  ],
+  "findings": [],
+  "interpretation": "AST lint only; does not prove host isolation or source originality."
+}
+
+> alife-genesis-lab@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                0.62 kB │ gzip:   0.38 kB
+dist/assets/worker-D985Tg44.js                89.02 kB
+dist/assets/index-C1yVOSpy.css                24.67 kB │ gzip:   6.13 kB
+dist/assets/index-BPGmzoH1.js                 37.58 kB │ gzip:  12.93 kB │ map: 81.35 kB
+dist/assets/requirements-view-CBXnbGyH.js  1,165.69 kB │ gzip: 171.56 kB │ map: 21.19 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 201ms
+
+> alife-genesis-lab@0.1.0 headless
+> node scripts/headless.ts
+
+{
+  "schema": "alife-foundation-receipt/v1",
+  "generatedAt": "2026-11-12T04:32:18.865Z",
+  "sourceDigest": "efa48f53b938c01d55b460b92b15dfd8cea864a1d8c40bb2c3705c0678c181e7",
+  "environment": {
+    "node": "v25.8.2",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX"
+  },
+  "sourceFiles": "123 hashed input files (see artifacts/foundation-run.json)",
+  "specSource": {
+    "name": "ALife-Framework-v3.0-Master-Spec.json",
+    "bytes": 1458615,
+    "sha256": "15ad46d2fab9f3f59f904cc96f4cb0ff5644a8ea3139c5dcc04324e364adb908"
+  },
+  "run": {
+    "seed": 442,
+    "partition": "practice",
+    "ticks": 120000,
+    "simulatedSeconds": 60,
+    "gearCalls": [
+      120000,
+      12000,
+      1200,
+      60,
+      1
+    ],
+    "arenaBytes": 21936
+  },
+  "result": {
+    "replayEqual": true,
+    "observerEqual": true,
+    "leakRejected": true,
+    "relativeEnergyDrift": 0,
+    "alive": true,
+    "phase": "fed",
+    "snapshotSha256": "c623f080d71ce33acf45dfb875cecd7422108db3b7e0a2dc64fdd3a821a4c7a6",
+    "snapshotBytes": 21984,
+    "midpointXorBytes": 943,
+    "pools": {
+      "E_patch": 0.4699743716309297,
+      "E_gut": 0.0256208443524407,
+      "E_blood": 0.03998916976407475,
+      "E_stores": 0.15052290218312947,
+      "E_atp": 0.019995536650776774,
+      "E_tissue": 0.257161739349664,
+      "E_kinetic": 0,
+      "E_elastic": 0,
+      "E_detritus": 0.0032765036324526745,
+      "E_heat_phys": 0.03345893243653195,
+      "E_diss_num": 0
+    }
+  },
+  "measurement": {
+    "wallMs": 68.41290000000001,
+    "ticksPerSecond": 1754055.1562643885,
+    "scope": "Single local JS run including one midpoint serialization and restore; not the M005 paired speed comparison or zero-allocation evidence."
+  },
+  "qualification": {
+    "suiteChecksPassed": 0,
+    "suiteChecksTotal": 825,
+    "milestonesQualified": 0,
+    "releaseGatesPassed": 0,
+    "stagePromotion": "blocked on acceptance evidence"
+  },
+  "limits": [
+    "Practice-only prototype; no held-out seeds consumed.",
+    "Energy accounting is not a chemical mass-balance proof.",
+    "No cross-OS parity, WASM/GPU, embodied creature, biological effect-size qualification or whole-framework release claim."
+  ]
+}
