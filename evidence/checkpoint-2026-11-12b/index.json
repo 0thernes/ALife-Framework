@@ -19,8 +19,8 @@
   "receipts": [
     {
       "file": "verification.txt",
-      "sha256": "e62115ab9040492b2580237eed4d2a526aaf5e38ce7621beaae7972b1caa6afb",
-      "bytes": 26366
+      "sha256": "2095bdab27eafb32fe3919dd409c579329530496fe18c6861627058381219cc6",
+      "bytes": 26009
     },
     {
       "file": "foundation-run.json",
