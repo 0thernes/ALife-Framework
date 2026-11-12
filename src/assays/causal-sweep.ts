@@ -1,6 +1,7 @@
 import { Simulation } from '../simulation.ts';
 import { BIO, LESION_NAMES } from '../biology/metabolism.ts';
 import { POOL } from '../biology/ledger.ts';
+import { RuntimeOrganAdapter } from '../biology/runtime-organs.ts';
 import { validateSeed } from '../core/seeds.ts';
 
 export interface CausalPart {
@@ -13,7 +14,7 @@ export interface CausalRegime {
 }
 export const foundationParts: readonly CausalPart[] = Object.freeze(LESION_NAMES.map(name => Object.freeze({
   id: name, description: `Implemented ${name} mechanism, disabled through its authoritative lesion selector`,
-  perturb: (simulation: Simulation) => simulation.setLesion(name),
+  perturb: (simulation: Simulation) => new RuntimeOrganAdapter(simulation, name).lesion(0),
 })));
 export const foundationRegimes: readonly CausalRegime[] = Object.freeze([
   Object.freeze({ id: 'fed-contact', seconds: 300, food: true }),

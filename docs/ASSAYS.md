@@ -2,6 +2,8 @@
 
 These modules implement statistical analysis and held-out seed bookkeeping. They do not qualify a creature, establish the scientific effect sizes in the specification, or replace a preregistered power plan. No held-out experiment on the live model was run while developing them. Tests use published statistical examples, exhaustively enumerated synthetic data, and disposable synthetic registry records.
 
+The [complete-family evaluator](./FAMILY-EVALUATION.md) now binds all nine source rosters, enforces required arm/sample declarations, retains missing items in multiplicity correction, and checks conjunctive controls and paired prior floors. It reports primary Holm separately from the stronger correction over composite item criteria. It does not verify external power-planning receipts or grant a qualification.
+
 ## Statistics API
 
 `src/assays/statistics.ts` is pure TypeScript and may allocate. It belongs in offline runners, never the simulation hot path. Observations must be an array of 1–120 finite paired differences with a preregistered direction, normally `intact - control`. The caller is responsible for correct pairing, independence across experimental units, missing-data policy, measurement resolution, and a complete contrast family.

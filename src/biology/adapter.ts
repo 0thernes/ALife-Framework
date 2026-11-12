@@ -1,5 +1,5 @@
 /** Exact unit tags: kJ is an explicitly declared SI-derived energy unit. */
-export type Unit = 'kJ' | 's' | 'm' | 'mM' | 'mol' | 'mol/m3' | 'K' | 'V' | '1';
+export type Unit = 'kJ' | 'kJ/s' | 's' | 'm' | 'mM' | 'mol' | 'mol/m3' | 'K' | 'V' | '1';
 export interface ScalarPort {
   readonly name: string;
   readonly unit: Unit;
@@ -15,7 +15,7 @@ export interface Coupling {
   readonly unit: Unit;
 }
 export interface TypedValue { readonly value: number; readonly unit: Unit; }
-const UNITS = new Set<Unit>(['kJ', 's', 'm', 'mM', 'mol', 'mol/m3', 'K', 'V', '1']);
+const UNITS = new Set<Unit>(['kJ', 'kJ/s', 's', 'm', 'mM', 'mol', 'mol/m3', 'K', 'V', '1']);
 
 /** Small scalar-port contract; authoritative values/masks remain in caller arenas.
  * Setup and observer methods may allocate. This is not a hardware isolation boundary.

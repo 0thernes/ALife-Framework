@@ -2,6 +2,8 @@ import { Simulation, LESIONS } from './simulation.ts';
 import { milestones } from './spec/status.ts';
 import { probeBrowserCapabilities } from './core/capabilities.ts';
 import { WasmRuntime } from './core/wasm-runtime.ts';
+import { createFoundationOrgans } from './biology/runtime-organs.ts';
+import type { LesionName } from './biology/metabolism.ts';
 import { createTelemetrySchema, encodeTelemetry } from './core/telemetry-codec.ts';
 import type { TelemetrySchema } from './core/telemetry-codec.ts';
 import { sharedTelemetryAvailable, createSharedTelemetryBuffer, SharedTelemetryWriter, DoubleBufferTelemetryPublisher } from './core/telemetry-transport.ts';
@@ -9,6 +11,7 @@ import type { WorkerInput, WorkerOutput } from './protocol.ts';
 
 let sim: Simulation | WasmRuntime;
 let compiledModule: WebAssembly.Module | null = null;
+let organs: ReturnType<typeof createFoundationOrgans>;
 let running = false, speed = 1, lastWall = performance.now(), lastEmit = 0, credit = 0;
 const emit = (message: WorkerOutput): void => postMessage(message);
 let telemetrySchema: TelemetrySchema;
@@ -75,7 +78,7 @@ onmessage = async (event: MessageEvent<WorkerInput>) => {
       case 'run': running = sim.metabolism.alive; lastWall = performance.now(); break;
       case 'pause': running = false; credit = 0; break;
       case 'step': running = false; credit = 0; sim.advance(2000); break;
-      case 'reset': sim = compiledModule ? new WasmRuntime(compiledModule, message.seed) : new Simulation(message.seed); running = false; credit = 0; break;
+      case 'reset': sim = compiledModule ? new WasmRuntime(compiledModule, message.seed) : new Simulation(message.seed); organs = createFoundationOrgans(sim); running = false; credit = 0; break;
       case 'speed':
         if (![1, 10, 60].includes(message.value)) throw new Error('Unsupported pacing speed.');
         speed = message.value; credit = 0; lastWall = performance.now(); break;
@@ -84,7 +87,19 @@ onmessage = async (event: MessageEvent<WorkerInput>) => {
         sim.setFood(message.enabled); break;
       case 'lesion':
         if (!LESIONS.includes(message.name as typeof LESIONS[number])) throw new Error('Unknown lesion.');
-        sim.setLesion(message.name); break;
+        if (message.name === 'none') sim.setLesion('none');
+        else organs.get(message.name as LesionName)!.lesion(0);
+        break;
+      case 'organ-write': {
+        const organ = organs.get(message.organ as LesionName);
+        if (!organ) throw new Error('Unknown implemented organ');
+        organ.writeState(message.port, message.value, message.unit); break;
+      }
+      case 'organ-stimulus': {
+        const organ = organs.get(message.organ as LesionName);
+        if (!organ) throw new Error('Unknown implemented organ');
+        organ.stimulate(message.port, message.delta, message.unit); break;
+      }
       case 'snapshot': {
         const bytes = sim.snapshot(), tick = sim.tick;
         const digest = await crypto.subtle.digest('SHA-256', new Uint8Array(bytes));
@@ -94,7 +109,7 @@ onmessage = async (event: MessageEvent<WorkerInput>) => {
       case 'restore': {
         if (!(message.bytes instanceof Uint8Array) || message.bytes.byteLength > 16 * 1024 * 1024) throw new Error('Checkpoint is invalid or exceeds 16 MiB.');
         const restored = compiledModule ? WasmRuntime.restore(compiledModule, message.bytes) : Simulation.restore(message.bytes);
-        sim = restored; running = false; credit = 0; break;
+        sim = restored; organs = createFoundationOrgans(sim); running = false; credit = 0; break;
       }
       default: throw new Error('Unknown worker command.');
     }
@@ -125,6 +140,7 @@ const ready = (async () => {
     emit({ type: 'backend-status', backend: 'js-reference', reason: error instanceof Error ? error.message : String(error) });
   }
   emit({ type: 'milestones', data: milestones });
+  organs = createFoundationOrgans(sim);
   initializeTelemetry();
   void probeBrowserCapabilities().then(data => emit({ type: 'capabilities', data: { ...data,
     selectedTransport: sharedWriter ? 'shared-seqlock' : 'double-buffer-transfer' } }));

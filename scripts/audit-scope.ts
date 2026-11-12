@@ -9,7 +9,8 @@ const specificationBytes = await readFile(join(root, 'spec/ALife-Framework-v3.0-
 const specification = JSON.parse(specificationBytes.toString('utf8')) as Json;
 const records = buildScopeIndex(specification);
 const bindings = JSON.parse(await readFile(join(root, 'spec/implementation-map.json'), 'utf8')) as EvidenceBinding[];
-for (const binding of bindings) {
+const supplementalBindings = JSON.parse(await readFile(join(root, 'spec/supplemental-implementation-map.json'), 'utf8')) as EvidenceBinding[];
+for (const binding of [...bindings, ...supplementalBindings]) {
   for (const file of [...binding.implementation, ...binding.tests]) {
     const full = resolve(root, file), within = relative(root, full);
     if (within.startsWith('..') || isAbsolute(within) || !(await stat(full)).isFile()) throw new Error(`Evidence path is not a project file: ${file}`);
@@ -20,6 +21,9 @@ const supplemental = JSON.parse(await readFile(join(root, 'docs/SOURCE-SUPPLEMEN
 if (supplemental.schema !== 'alife-source-supplemental-scope/v1' || !Array.isArray(supplemental.records) ||
     new Set(supplemental.records.map((record: { id: string }) => record.id)).size !== supplemental.records.length ||
     supplemental.records.some((record: { acceptance: string }) => record.acceptance !== 'unverified')) throw new Error('Invalid supplemental source register');
+const supplementalItems = bindScope(buildScopeIndex({ diagram_supplements: Object.fromEntries(
+  supplemental.records.map((record: { id: string }) => [record.id, record]),
+) } as Json), supplementalBindings);
 const manifest = JSON.parse(await readFile(join(root, 'spec/source-manifest.json'), 'utf8'));
 const importedSpecDigest = createHash('sha256').update(specificationBytes).digest('hex');
 const expectedImportedDigest = manifest.files.find((entry: { name: string }) => entry.name === 'ALife-Framework-v3.0-Master-Spec.json')?.sha256;
@@ -39,8 +43,8 @@ const artifact = { schema: 'alife-scope-audit/v1', generatedAt: new Date().toISO
   interpretation: 'Complete structural indexing of the JSON source, not proof that prose has been semantically atomized or that cross-format meaning is equivalent. All reference documents remain in scope.',
   summary: { sourceFiles: sourceChecks.length, unchangedSourceFiles: sourceChecks.filter((s: { matches: boolean }) => s.matches).length,
     sourceRecords: items.length, sourceLeaves: items.reduce((n, row) => n + row.leafPointers.length, 0), supplementalRecords: supplemental.records.length,
-    packageSemanticCoverageExhaustive: false, implementationBindings: bindings.length, acceptedRequirements: 0 },
-  groups, sourceChecks, items, supplemental,
+    packageSemanticCoverageExhaustive: false, implementationBindings: bindings.length, supplementalImplementationBindings: supplementalBindings.length, acceptedRequirements: 0 },
+  groups, sourceChecks, items, supplemental, supplementalItems,
 };
 await mkdir(join(root, 'artifacts'), { recursive: true });
 await writeFile(join(root, 'artifacts/scope-audit.json'), JSON.stringify(artifact, null, 2) + '\n');

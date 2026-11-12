@@ -113,14 +113,19 @@
   {
     "sourceKey": "/milestones_dag_100/7",
     "implementation": [
-      "src/biology/adapter.ts"
+      "src/biology/adapter.ts",
+      "src/biology/runtime-organs.ts",
+      "src/worker.ts"
     ],
     "tests": [
-      "tests/biology-adapter.test.ts"
+      "tests/biology-adapter.test.ts",
+      "tests/biology-runtime-organs.test.ts",
+      "tests/biology-runtime-organs-review.test.ts",
+      "browser-tests/lab.spec.ts"
     ],
     "status": "partial",
     "limits": [
-      "Complete organ integration and permissions pending."
+      "Eight actual runtime adapters, conservative stimuli and bounded controller edits work in JS/WASM/browser. Future organs and protected edit permissions remain open."
     ]
   },
   {
@@ -211,14 +216,20 @@
   {
     "sourceKey": "/milestones_dag_100/14",
     "implementation": [
-      "src/biology/metabolism.ts"
+      "src/biology/metabolism.ts",
+      "src/assays/foraging-world.ts",
+      "src/assays/foraging.ts",
+      "src/assays/foraging-budget.ts",
+      "src/assays/foraging-development.ts"
     ],
     "tests": [
-      "tests/biology-metabolism.test.ts"
+      "tests/biology-metabolism.test.ts",
+      "tests/assays-foraging.test.ts",
+      "tests/assays-foraging-budget.test.ts"
     ],
     "status": "partial",
     "limits": [
-      "Embodied foraging and paired hypoglycemia test remain open."
+      "Abstract local-sensing paid foraging and paired tuning evidence exist;20/24 earlier TTC contacts but primary benefit p=.5. Soft-body integration and protected qualification remain open."
     ]
   }
 ]

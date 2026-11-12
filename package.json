@@ -23,6 +23,7 @@
     "assay:pilot": "node scripts/pilot-physiology.ts",
     "assay:fission": "node scripts/pilot-fission.ts",
     "assay:causal": "node scripts/causal-sweep.ts",
+    "assay:evaluate-family": "node scripts/evaluate-family.ts",
     "assay:frozen": "node scripts/run-frozen.ts",
     "profile:allocations": "node scripts/profile-allocations.ts",
     "wasm:build": "node scripts/build-wasm.ts"

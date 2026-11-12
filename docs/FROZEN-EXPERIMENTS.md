@@ -7,6 +7,7 @@ npm run assay:frozen -- causal-sweep
 npm run assay:frozen -- pilot-physiology
 npm run assay:frozen -- pilot-fission
 npm run assay:frozen -- pilot-foraging
+npm run assay:frozen -- tune-foraging
 npm run assay:frozen -- benchmark-multirate
 ```
 

@@ -1,14 +1,18 @@
-import { EnergyLedger, POOL } from '../biology/ledger.ts';
+import { EnergyLedger, POOL, DEFAULT_POOLS } from '../biology/ledger.ts';
 import { Metabolism, BIO } from '../biology/metabolism.ts';
 import { PhysiologyIntegrator } from '../biology/integrator.ts';
 import { randomUnit, WORLD_EXOG } from '../core/philox.ts';
 import { validateSeed } from '../core/seeds.ts';
+import { FORAGING_WORLD_PARAMETERS, assertForagingChallenge } from './foraging-budget.ts';
+import type { ForagingChallenge } from './foraging-budget.ts';
+export { FORAGING_WORLD_PARAMETERS } from './foraging-budget.ts';
+export type ForagingPartition = 'practice' | 'tuning';
 
 export const FORAGING_ARMS = Object.freeze(['intact', 'ttc-lesion', 'sham', 'simple'] as const);
 export type ForagingArm = typeof FORAGING_ARMS[number];
 export const FORAGING_REGIMES = Object.freeze(['distributed', 'scarcity', 'scarcity-load'] as const);
 export type ForagingRegime = typeof FORAGING_REGIMES[number];
-export const FORAGING_WORLD_VERSION = 2;
+export const FORAGING_WORLD_VERSION = 3;
 export const FORAGING_WORLD_SLOTS = 64;
 export const FORAGE = Object.freeze({
   POSITION: 0, HEADING: 1, SEARCHING: 2, FIRST_SEARCH: 3, FIRST_TTC_SEARCH: 4,
@@ -18,17 +22,13 @@ export const FORAGE = Object.freeze({
   SEED: 18, ARM: 19, REGIME: 20, BASAL: 21, FIRST_SEARCH_BLOOD: 22,
   TIME: 23, CONTACT_INDEX: 24, SENSOR_ENERGY: 25, PULSE_PHASE: 26,
   FIRST_TTC_BLOOD: 27, ACTIVE_PATCHES: 28, MODEL_VERSION: 29,
-});
-export const FORAGING_WORLD_PARAMETERS = Object.freeze({
-  dt: 0.05, circumference: 32, contactRadius: 0.35, sensorRange: 1.5,
-  speed: 0.25, travelKjPerSecond: 0.00015, sensorKjPerSecond: 0.000005,
-  ttcHorizon: 30, reactiveBlood: 0.016, reactiveGut: 0.002, reactiveStores: 0.02,
-  simpleBlood: 0.03, simpleGut: 0.005, pulseFactor: 4, pulsePeriod: 90, pulseDuration: 30,
+  PARTITION: 30, CHALLENGE: 31, CIRCUMFERENCE: 56, PULSE_FACTOR: 57,
+  PULSE_PERIOD: 58, PULSE_DURATION: 59, HORIZON: 60, PATCH_ENDOWMENT: 61, ATP_RESERVE: 62,
 });
 const P = FORAGING_WORLD_PARAMETERS;
 
 /** Abstract 1D ring, not a soft-body implementation. Every mutable value is in
- * the caller-owned 64-float view (32 state + 8 position + 8 energy + 8 correction + 8 reserved).
+ * the caller-owned 64-float view (32 state + 8 position + 8 energy + 8 correction + 8 configuration).
  * Only a short-range signed cue and food contact are exposed to the controller.
  */
 export class LocalForagingWorld {
@@ -50,8 +50,17 @@ export class LocalForagingWorld {
     this.integrator = new PhysiologyIntegrator(metabolism);
   }
 
-  initialize(seed: number, arm: ForagingArm, regime: ForagingRegime): void {
-    validateSeed(seed, 'practice');
+  initialize(seed: number, arm: ForagingArm, regime: ForagingRegime, partition: ForagingPartition = 'practice', challenge?: ForagingChallenge): void {
+    if (partition !== 'practice' && partition !== 'tuning') throw new Error('Foraging is restricted to explicit Practice or Tuning modes');
+    validateSeed(seed, partition);
+    if (challenge) {
+      if (partition !== 'tuning' || regime !== 'scarcity-load') throw new Error('Prospective challenge requires explicit Tuning scarcity-load mode');
+      assertForagingChallenge(challenge);
+      if (this.ledger.value(POOL.PATCH) !== challenge.patchEnergyKj) throw new Error('Challenge patch endowment does not match ledger');
+      for (let pool = POOL.GUT; pool <= POOL.DISS; pool++) {
+        if (this.ledger.value(pool) !== DEFAULT_POOLS[pool]) throw new Error('Prospective budget requires its declared initial energy state');
+      }
+    }
     const armIndex = FORAGING_ARMS.indexOf(arm), regimeIndex = FORAGING_REGIMES.indexOf(regime);
     if (armIndex < 0 || regimeIndex < 0) throw new Error('Unknown foraging arm or regime');
     const s = this.state; s.fill(0);
@@ -60,13 +69,21 @@ export class LocalForagingWorld {
     s[FORAGE.BASAL] = 0.9 + 0.2 * randomUnit(seed, WORLD_EXOG, 0, 0, 0, 2, 0);
     s[FORAGE.PULSE_PHASE] = 10 + 10 * randomUnit(seed, WORLD_EXOG, 0, 0, 0, 503, 0);
     s[FORAGE.MODEL_VERSION] = FORAGING_WORLD_VERSION;
+    s[FORAGE.PARTITION] = partition === 'practice' ? 0 : 1; s[FORAGE.CHALLENGE] = challenge ? 1 : 0;
+    s[FORAGE.CIRCUMFERENCE] = challenge?.circumference ?? P.circumference;
+    s[FORAGE.PULSE_FACTOR] = challenge?.pulseFactor ?? P.pulseFactor;
+    s[FORAGE.PULSE_PERIOD] = challenge?.pulsePeriod ?? P.pulsePeriod;
+    s[FORAGE.PULSE_DURATION] = challenge?.pulseDuration ?? P.pulseDuration;
+    s[FORAGE.HORIZON] = challenge?.seconds ?? 0;
+    s[FORAGE.PATCH_ENDOWMENT] = this.ledger.value(POOL.PATCH);
+    s[FORAGE.ATP_RESERVE] = challenge?.atpReserveKj ?? 0;
     s[FORAGE.FIRST_SEARCH] = s[FORAGE.FIRST_TTC_SEARCH] = s[FORAGE.FIRST_CONTACT] = -1;
     s[FORAGE.CONTACT_INDEX] = -1; s[FORAGE.MIN_TTC] = 1e6;
     s[FORAGE.INITIAL_PATCH] = this.ledger.value(POOL.PATCH);
-    s[FORAGE.ACTIVE_PATCHES] = regime === 'distributed' ? 8 : 2;
+    s[FORAGE.ACTIVE_PATCHES] = challenge?.patches ?? (regime === 'distributed' ? 8 : 2);
     let remaining = s[FORAGE.INITIAL_PATCH];
     for (let i = 0; i < s[FORAGE.ACTIVE_PATCHES]; i++) {
-      const spacing = P.circumference / s[FORAGE.ACTIVE_PATCHES];
+      const spacing = s[FORAGE.CIRCUMFERENCE] / s[FORAGE.ACTIVE_PATCHES];
       this.positions[i] = (i + 0.5) * spacing + (randomUnit(seed, WORLD_EXOG, 0, 0, 0, 501, i) - 0.5) * spacing * 0.25;
       this.energy[i] = i === s[FORAGE.ACTIVE_PATCHES] - 1 ? remaining : s[FORAGE.INITIAL_PATCH] / s[FORAGE.ACTIVE_PATCHES];
       remaining -= this.energy[i];
@@ -85,8 +102,9 @@ export class LocalForagingWorld {
   }
 
   private displacement(position: number): number {
+    const circumference = this.state[FORAGE.CIRCUMFERENCE];
     const delta = position - this.state[FORAGE.POSITION];
-    return delta - P.circumference * Math.floor((delta + P.circumference * 0.5) / P.circumference);
+    return delta - circumference * Math.floor((delta + circumference * 0.5) / circumference);
   }
 
   /** Samples only within sensorRange. Distant inventories cannot steer action. */
@@ -110,6 +128,7 @@ export class LocalForagingWorld {
 
   step(): void {
     const s = this.state, b = this.metabolism.bio;
+    if (s[FORAGE.HORIZON] > 0 && s[FORAGE.TIME] >= s[FORAGE.HORIZON]) throw new Error('Declared challenge horizon exhausted');
     s[FORAGE.STEPS]++; s[FORAGE.TIME] = s[FORAGE.STEPS] * P.dt;
     if (!this.metabolism.alive) return;
     const sensorPaid = this.ledger.transfer(POOL.ATP, POOL.HEAT, P.sensorKjPerSecond * P.dt);
@@ -137,7 +156,7 @@ export class LocalForagingWorld {
       const paid = this.ledger.transfer(POOL.ATP, POOL.KINETIC, requested);
       const distance = P.speed * P.dt * paid / requested;
       const next = s[FORAGE.POSITION] + s[FORAGE.HEADING] * distance;
-      s[FORAGE.POSITION] = next - P.circumference * Math.floor(next / P.circumference);
+      s[FORAGE.POSITION] = next - s[FORAGE.CIRCUMFERENCE] * Math.floor(next / s[FORAGE.CIRCUMFERENCE]);
       s[FORAGE.DISTANCE] += distance; s[FORAGE.TRAVEL_ENERGY] += paid;
       this.ledger.transfer(POOL.KINETIC, POOL.HEAT, paid);
       contact = this.sense();
@@ -147,8 +166,8 @@ export class LocalForagingWorld {
       if (s[FORAGE.FIRST_CONTACT] < 0) s[FORAGE.FIRST_CONTACT] = s[FORAGE.TIME];
     }
     s[FORAGE.CONTACT_INDEX] = contact;
-    const phase = (s[FORAGE.TIME] + s[FORAGE.PULSE_PHASE]) % P.pulsePeriod;
-    b[BIO.BASAL_MULTIPLIER] = s[FORAGE.BASAL] * (s[FORAGE.REGIME] === 2 && phase < P.pulseDuration ? P.pulseFactor : 1);
+    const phase = (s[FORAGE.TIME] + s[FORAGE.PULSE_PHASE]) % s[FORAGE.PULSE_PERIOD];
+    b[BIO.BASAL_MULTIPLIER] = s[FORAGE.BASAL] * (s[FORAGE.REGIME] === 2 && phase < s[FORAGE.PULSE_DURATION] ? s[FORAGE.PULSE_FACTOR] : 1);
     const before = this.ledger.value(POOL.PATCH);
     this.integrator.step(P.dt, contact >= 0);
     const consumed = before - this.ledger.value(POOL.PATCH);
@@ -168,20 +187,32 @@ export class LocalForagingWorld {
     }
     if (s[FORAGE.MODEL_VERSION] !== FORAGING_WORLD_VERSION || !Number.isInteger(s[FORAGE.ARM]) || s[FORAGE.ARM] < 0 || s[FORAGE.ARM] >= 4 ||
         !Number.isInteger(s[FORAGE.REGIME]) || s[FORAGE.REGIME] < 0 || s[FORAGE.REGIME] >= 3 ||
-        s[FORAGE.POSITION] < 0 || s[FORAGE.POSITION] >= P.circumference || ![-1, 1].includes(s[FORAGE.HEADING]) ||
+        s[FORAGE.POSITION] < 0 || s[FORAGE.POSITION] >= s[FORAGE.CIRCUMFERENCE] || ![-1, 1].includes(s[FORAGE.HEADING]) ||
         (s[FORAGE.SEARCHING] !== 0 && s[FORAGE.SEARCHING] !== 1) || !Number.isInteger(s[FORAGE.STEPS]) || s[FORAGE.STEPS] < 0 ||
-        s[FORAGE.TIME] !== s[FORAGE.STEPS] * P.dt || s[FORAGE.ACTIVE_PATCHES] !== (s[FORAGE.REGIME] === 0 ? 8 : 2) ||
+        s[FORAGE.TIME] !== s[FORAGE.STEPS] * P.dt || !Number.isInteger(s[FORAGE.ACTIVE_PATCHES]) || s[FORAGE.ACTIVE_PATCHES] < 2 || s[FORAGE.ACTIVE_PATCHES] > 8 ||
         s[FORAGE.MIN_TTC] > 1e6 || s[FORAGE.BASAL] < 0.9 || s[FORAGE.BASAL] > 1.1 ||
+        s[FORAGE.PULSE_PHASE] < 10 || s[FORAGE.PULSE_PHASE] >= 20 ||
         !Number.isInteger(s[FORAGE.CONTACT_INDEX]) || s[FORAGE.CONTACT_INDEX] < -1 || s[FORAGE.CONTACT_INDEX] >= s[FORAGE.ACTIVE_PATCHES]) throw new Error('Invalid foraging discrete state');
     for (const slot of [FORAGE.FIRST_SEARCH, FORAGE.FIRST_TTC_SEARCH, FORAGE.FIRST_CONTACT]) {
       if (s[slot] !== -1 && (s[slot] < 0 || s[slot] > s[FORAGE.TIME])) throw new Error('Invalid foraging event time');
     }
     for (const slot of [FORAGE.TTC_STARTS, FORAGE.REACTIVE_STARTS, FORAGE.SIMPLE_STARTS]) if (!Number.isInteger(s[slot])) throw new Error('Invalid foraging event count');
-    validateSeed(s[FORAGE.SEED], 'practice');
+    if (![0, 1].includes(s[FORAGE.PARTITION]) || ![0, 1].includes(s[FORAGE.CHALLENGE])) throw new Error('Invalid foraging mode');
+    validateSeed(s[FORAGE.SEED], s[FORAGE.PARTITION] === 0 ? 'practice' : 'tuning');
+    if (s[FORAGE.CHALLENGE] === 1) {
+      if (s[FORAGE.PARTITION] !== 1 || s[FORAGE.REGIME] !== 2 || s[FORAGE.TIME] > s[FORAGE.HORIZON]) throw new Error('Invalid challenge mode or time');
+      if (s[FORAGE.PATCH_ENDOWMENT] !== s[FORAGE.INITIAL_PATCH] ||
+          Math.abs(this.ledger.state[0] - s[FORAGE.PATCH_ENDOWMENT] - 0.5) > 1e-12) throw new Error('Challenge budget endowment disagrees with initial energy');
+      assertForagingChallenge({ id: 'restored-explicit-configuration', seconds: s[FORAGE.HORIZON], circumference: s[FORAGE.CIRCUMFERENCE],
+        patches: s[FORAGE.ACTIVE_PATCHES], patchEnergyKj: s[FORAGE.PATCH_ENDOWMENT], pulseFactor: s[FORAGE.PULSE_FACTOR],
+        pulsePeriod: s[FORAGE.PULSE_PERIOD], pulseDuration: s[FORAGE.PULSE_DURATION], atpReserveKj: s[FORAGE.ATP_RESERVE] });
+    } else if (s[FORAGE.CIRCUMFERENCE] !== P.circumference || s[FORAGE.PULSE_FACTOR] !== P.pulseFactor ||
+        s[FORAGE.PULSE_PERIOD] !== P.pulsePeriod || s[FORAGE.PULSE_DURATION] !== P.pulseDuration || s[FORAGE.HORIZON] !== 0 ||
+        s[FORAGE.ATP_RESERVE] !== 0 || s[FORAGE.ACTIVE_PATCHES] !== (s[FORAGE.REGIME] === 0 ? 8 : 2)) throw new Error('Legacy regime configuration changed');
     if (((this.metabolism.bio[BIO.LESION_BITS] & 64) !== 0) !== (s[FORAGE.ARM] === 1 || s[FORAGE.ARM] === 3)) throw new Error('Foraging/physiology TTC intervention mismatch');
     let remaining = 0;
     for (let i = 0; i < 8; i++) {
-      if (this.patchValue(i) < 0 || this.positions[i] < 0 || this.positions[i] >= P.circumference) throw new Error('Invalid spatial patch inventory');
+      if (this.patchValue(i) < 0 || this.positions[i] < 0 || this.positions[i] >= s[FORAGE.CIRCUMFERENCE]) throw new Error('Invalid spatial patch inventory');
       remaining += this.patchValue(i);
     }
     if (Math.abs(remaining - this.ledger.value(POOL.PATCH)) > 1e-12 ||

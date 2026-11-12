@@ -45,7 +45,10 @@ export class Simulation {
   get foodAvailable(): boolean { return this.arena.world[FOOD] === 1; }
   get lesion(): LesionName { return LESIONS[this.arena.world[LESION]]; }
 
-  setFood(enabled: boolean): void { this.arena.world[FOOD] = enabled ? 1 : 0; }
+  setFood(enabled: boolean): void {
+    if (typeof enabled !== 'boolean') throw new TypeError('Food switch must be boolean');
+    this.arena.world[FOOD] = enabled ? 1 : 0;
+  }
   setLesion(name: string): void {
     const next = LESIONS.indexOf(name as LesionName);
     if (next < 0) throw new RangeError('Unknown lesion.');

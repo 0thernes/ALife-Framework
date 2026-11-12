@@ -1,0 +1,16 @@
+[
+  {
+    "sourceKey": "/diagram_supplements/SF-SVG-001",
+    "implementation": ["src/core/frame-governor.ts", "src/ui/app.ts"],
+    "tests": ["tests/core-frame-governor.test.ts", "browser-tests/lab.spec.ts"],
+    "status": "partial",
+    "limits": ["Browser chart throttling and hysteresis are implemented; measured work omits full paint/GPU cost. No3D particle renderer, complete hardware budget qualification or nonurgent UI-I/O policy is implemented."]
+  },
+  {
+    "sourceKey": "/diagram_supplements/SF-SVG-002",
+    "implementation": ["src/connectome/bridge.ts"],
+    "tests": ["tests/connectome-bridge.test.ts"],
+    "status": "partial",
+    "limits": ["Bounded allocating signal utility with explicit normalization and keyed quantization, ATP cost and paired interventions. Active-brain coupling, topology installation, snapshot integration and functional acceptance remain open."]
+  }
+]

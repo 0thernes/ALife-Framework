@@ -3,6 +3,7 @@ import type { Telemetry, WorkerOutput as WorkerEvent } from '../protocol.ts';
 import { decodeTelemetry } from '../core/telemetry-codec.ts';
 import type { TelemetrySchema } from '../core/telemetry-codec.ts';
 import { SharedTelemetryReader } from '../core/telemetry-transport.ts';
+import { FrameGovernor } from '../core/frame-governor.ts';
 
 type Milestone = { id: string; title: string; status: 'implemented' | 'partial' | 'planned'; note: string };
 type Sample = { t: number; blood: number; stores: number; atp: number };
@@ -20,6 +21,7 @@ root.innerHTML = `
       <button class="nav-item" id="tab-physiology" role="tab" aria-selected="false" aria-controls="view-physiology" data-view="physiology" tabindex="-1"><span class="nav-icon">⌁</span> Physiology <span class="nav-number">02</span></button>
       <button class="nav-item" id="tab-milestones" role="tab" aria-selected="false" aria-controls="view-milestones" data-view="milestones" tabindex="-1"><span class="nav-icon">▤</span> Milestones <span class="nav-number">03</span></button>
       <button class="nav-item" id="tab-record" role="tab" aria-selected="false" aria-controls="view-record" data-view="record" tabindex="-1"><span class="nav-icon">↗</span> Run record <span class="nav-number">04</span></button>
+      <button class="nav-item" id="tab-requirements" role="tab" aria-selected="false" aria-controls="view-requirements" data-view="requirements" tabindex="-1"><span class="nav-icon">≡</span> Requirements <span class="nav-number">05</span></button>
     </nav>
     <div class="rail-bottom"><span class="tiny-label">BUILD DIRECTION</span><strong>A living system,<br>one invariant at a time.</strong><div class="rail-version"><span class="status-dot"></span> Framework v3.0</div><p>Foundation prototype<br>Scientific gates remain open.</p></div>
   </aside>
@@ -64,12 +66,23 @@ root.innerHTML = `
       <section id="view-physiology" class="view" role="tabpanel" aria-labelledby="tab-physiology" hidden><div class="section-intro"><h2>Inside the reduced model</h2><p>Live state from the simulation worker. These variables describe the implemented model; they are not empirical biological measurements.</p></div><div class="physiology-grid"><article class="panel"><div class="panel-heading"><div><span class="section-kicker">PHYSIOLOGICAL VARIABLES</span><h2>State register</h2></div><span class="small-pill">LIVE</span></div><div id="bio-grid" class="bio-grid"><p class="empty-copy">Waiting for worker telemetry.</p></div></article><article class="panel"><div class="panel-heading"><div><span class="section-kicker">INTEGER CLOCK</span><h2>Five deterministic gears</h2></div></div><div class="gear-header"><span>Gear / interval</span><span>Calls</span></div><div id="gear-list"></div><div class="model-note"><strong>Clock time is simulation time.</strong><p>Rendering and wall-clock pacing do not change a completed tick. Performance and step-halving targets need separate measurements.</p></div></article></div></section>
       <section id="view-milestones" class="view" role="tabpanel" aria-labelledby="tab-milestones" hidden><div class="section-intro"><h2>A visible path from foundations to life</h2><p>The first 15 milestones define the bootstrap target. Implementation status is separate from acceptance or scientific qualification.</p></div><div class="milestone-summary"><div><strong id="implemented-count">0</strong><span>Implemented</span></div><div><strong id="partial-count">0</strong><span>Partial</span></div><div><strong id="planned-count">100</strong><span>Planned</span></div><div class="milestone-warning">Source suite sign-offs<strong>0 / 825</strong></div></div><article class="panel milestone-panel"><div class="panel-heading"><div><span class="section-kicker">FRAMEWORK v3.0</span><h2>Milestone register</h2></div><label class="inline-field">Show <select id="milestone-filter"><option value="first">First 15</option><option value="all">All milestones</option></select></label></div><div id="milestone-list"><p class="empty-copy">Loading the source milestone register.</p></div></article></section>
       <section id="view-record" class="view" role="tabpanel" aria-labelledby="tab-record" hidden><div class="section-intro"><h2>Make a run reproducible</h2><p>Save authoritative state as a versioned binary checkpoint. Telemetry and browser charts are observations, not simulation state.</p></div><div class="record-grid"><article class="panel"><div class="panel-heading"><div><span class="section-kicker">CANONICAL STATE</span><h2>Checkpoint & replay</h2></div></div><p class="panel-description">A checkpoint preserves the seed, tick and simulation arena. Loading replaces the current experiment.</p><div class="snapshot-buttons"><button id="save-snapshot" class="button button-primary" disabled>↓ Save .alifebin</button><button id="load-snapshot" class="button button-secondary">↑ Load checkpoint</button><input id="snapshot-file" type="file" accept=".alifebin" hidden /></div><dl class="run-metadata"><div><dt>Backend</dt><dd id="backend-value">—</dd></div><div><dt>Seed partition</dt><dd>Practice · 100–999</dd></div><div><dt>Checkpoint tick</dt><dd id="snapshot-tick">Not saved</dd></div><div><dt>SHA-256</dt><dd id="snapshot-hash" class="hash">No checkpoint saved in this session.</dd></div></dl></article><article class="panel"><div class="panel-heading"><div><span class="section-kicker">BROWSER SESSION</span><h2>Experiment log</h2></div></div><ol id="event-log" class="event-log"><li><time>—</time><span>Waiting for the simulation worker.</span></li></ol><div class="panel-footnote"><span>Local session only · latest 30 events</span></div></article></div></section>
-      <footer class="page-footer"><span>ALIFE / GENESIS LAB</span><span>Observe. Perturb. Reproduce.</span><span id="footer-mode">Practice mode · CPU reference</span></footer>
+      <section id="view-requirements" class="view" role="tabpanel" aria-labelledby="tab-requirements" hidden><p class="empty-copy">Loading the complete source index.</p></section>
+      <footer class="page-footer"><span>ALIFE / GENESIS LAB</span><span>Observe. Perturb. Reproduce.</span><span id="footer-mode">Practice mode · awaiting backend</span></footer>
     </main>
   </div>`;
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 const setText = (id: string, value: string) => { $(id).textContent = value; };
+const physiologicalControls = document.createElement('article');
+physiologicalControls.className = 'panel organ-controls';
+physiologicalControls.innerHTML = `<div class="panel-heading"><div><span class="section-kicker">PHYSIOLOGY EXPERIMENTS</span><h2>Change the metabolic conditions</h2></div></div>
+  <div class="organ-controls-row"><label class="inline-field">Blood target <input id="blood-target" type="number" min="0.005" max="0.08" step="0.001" value="0.04" aria-label="Blood energy target in kilojoules" /> kJ</label>
+  <label class="inline-field">Basal demand <input id="basal-load" type="number" min="0.1" max="10" step="0.05" value="1" aria-label="Basal demand multiplier" /> ×</label>
+  <button id="apply-conditions" class="button button-secondary" disabled>Apply conditions</button></div>
+  <div class="organ-controls-row"><label class="inline-field">Nutrient bolus <input id="nutrient-bolus" type="number" min="0" max="0.5" step="0.01" value="0.02" aria-label="Nutrient bolus in kilojoules" /> kJ</label>
+  <button id="give-bolus" class="button button-secondary" disabled>Move nutrient into gut</button></div>
+  <p class="panel-description">A bolus transfers available patch energy into the gut. It is limited by the remaining supply. Conditions are saved with the checkpoint.</p>`;
+$('view-physiology').prepend(physiologicalControls);
 const worker = new Worker(new URL('../worker.ts', import.meta.url), { type: 'module' });
 let current: Telemetry | undefined;
 let telemetrySchema: TelemetrySchema | undefined;
@@ -77,11 +90,14 @@ let telemetryReader: SharedTelemetryReader | undefined;
 let telemetryPayload: Float64Array | undefined;
 let renderedSequence = 0;
 let lastSharedPoll = 0;
+const frameGovernor = new FrameGovernor({ budgetMs: 1000 / 60 });
+let observerWorkMs = 0, chartDirty = true, governorLabelAt = 0;
 let milestones: Milestone[] = [];
 const samples: Sample[] = [];
 const events: { time: string; message: string }[] = [];
 let initialized = false;
 let selectedView = 'overview';
+let requirementsLoading: Promise<void> | null = null;
 const chart = $<HTMLCanvasElement>('trace-chart');
 const chartColors = ['#9fbea7', '#d8b377', '#cf927e'];
 const names = ['Substrate', 'Gut', 'Blood', 'Stores', 'ATP', 'Tissue', 'Kinetic', 'Elastic', 'Detritus', 'Physical heat', 'Numerical damping'];
@@ -115,6 +131,7 @@ function selectView(view: string) {
     physiology: ['Physiology', 'Coupling creates consequence.', 'Inspect the variables that turn nutrient uptake into a living-state trajectory.'],
     milestones: ['Milestones', 'Build what can be tested.', 'An explicit implementation register, anchored to the v3.0 source specification.'],
     record: ['Run record', 'A result you can revisit.', 'Capture authoritative state and keep a record of the questions you asked.'],
+    requirements: ['Requirements', 'Keep the whole contract visible.', 'Explore the supplied source, code mappings, and the acceptance work that remains.'],
   };
   for (const button of document.querySelectorAll<HTMLButtonElement>('.nav-item')) {
     const active = button.dataset.view === view;
@@ -124,7 +141,11 @@ function selectView(view: string) {
   for (const panel of document.querySelectorAll<HTMLElement>('.view')) panel.hidden = panel.id !== `view-${view}`;
   const title = titles[view]!;
   setText('page-name', title[0]); setText('page-title', title[1]); setText('page-subtitle', title[2]);
-  if (view === 'overview') requestAnimationFrame(drawChart);
+  if (view === 'overview') chartDirty = true;
+  if (view === 'requirements' && !requirementsLoading) {
+    requirementsLoading = import('./requirements-view.ts').then(({ mountRequirements }) => mountRequirements($('view-requirements')))
+      .catch(failure => { requirementsLoading = null; error(`Source index could not load: ${failure instanceof Error ? failure.message : String(failure)}`); });
+  }
 }
 const navButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.nav-item'));
 navButtons.forEach((button, index) => {
@@ -163,6 +184,21 @@ $('snapshot-file').addEventListener('change', async () => {
   input.value = '';
 });
 $('milestone-filter').addEventListener('change', renderMilestones);
+$('apply-conditions').addEventListener('click', () => {
+  const target = Number($<HTMLInputElement>('blood-target').value), multiplier = Number($<HTMLInputElement>('basal-load').value);
+  if (!Number.isFinite(target) || target < 0.005 || target > 0.08 || !Number.isFinite(multiplier) || multiplier < 0.1 || multiplier > 10) {
+    error('Choose a blood target from 0.005 to 0.08 kJ and basal multiplier from 0.1 to 10.'); return;
+  }
+  send({ type: 'organ-write', organ: 'controller', port: 'bloodSetpoint', value: target, unit: 'kJ' });
+  send({ type: 'organ-write', organ: 'controller', port: 'basalMultiplier', value: multiplier, unit: '1' });
+  addEvent(`Requested blood target ${target} kJ and basal demand ${multiplier}×.`);
+});
+$('give-bolus').addEventListener('click', () => {
+  const delta = Number($<HTMLInputElement>('nutrient-bolus').value);
+  if (!Number.isFinite(delta) || delta < 0 || delta > 0.5) { error('Choose a nutrient bolus from 0 to 0.5 kJ.'); return; }
+  send({ type: 'organ-stimulus', organ: 'digestion', port: 'gut', delta, unit: 'kJ' });
+  addEvent(`Requested ${delta} kJ transfer from patch into gut.`);
+});
 
 function renderMilestones() {
   setText('implemented-count', String(milestones.filter(m => m.status === 'implemented').length));
@@ -219,6 +255,7 @@ function renderBio(data: Telemetry) {
   });
 }
 function receiveTelemetry(data: Telemetry) {
+  const workStart = performance.now();
   if (current && (data.tick < current.tick || data.seed !== current.seed)) samples.length = 0;
   current = data;
   if (!initialized) { initialized = true; addEvent('Simulation worker connected. Practice experiment ready.'); }
@@ -227,6 +264,10 @@ function receiveTelemetry(data: Telemetry) {
   $<HTMLButtonElement>('step').disabled = data.running;
   $<HTMLButtonElement>('reset').disabled = false;
   $<HTMLButtonElement>('save-snapshot').disabled = false;
+  $<HTMLButtonElement>('apply-conditions').disabled = false;
+  $<HTMLButtonElement>('give-bolus').disabled = !data.alive;
+  if (document.activeElement !== $('blood-target')) $<HTMLInputElement>('blood-target').value = String(data.bio.BLOOD_SETPOINT);
+  if (document.activeElement !== $('basal-load')) $<HTMLInputElement>('basal-load').value = String(data.bio.BASAL_MULTIPLIER);
   setText('run-status', data.running ? 'Simulation running' : 'Simulation paused');
   $('run-dot').classList.toggle('waiting', !data.running);
   setText('seed-label', String(data.seed)); setText('time-value', data.timeSeconds.toFixed(2));
@@ -236,6 +277,7 @@ function receiveTelemetry(data: Telemetry) {
   setText('phase-value', data.phase); setText('alive-caption', data.alive ? 'Viable in the reduced model' : 'Irreversible death · reset to restart');
   $('phase-value').classList.toggle('bad-value', !data.alive);
   setText('arena-value', (data.arenaBytes / 1024).toFixed(1)); setText('backend-value', data.backend);
+  setText('footer-mode', `Practice mode · ${data.backend.includes('compiled WASM') ? 'WASM kernel' : 'JavaScript reference'}`);
   $<HTMLInputElement>('food').checked = data.foodAvailable;
   $<HTMLSelectElement>('lesion').value = data.lesion || 'none';
   if (document.activeElement !== $('seed-input')) $<HTMLInputElement>('seed-input').value = String(data.seed);
@@ -246,7 +288,8 @@ function receiveTelemetry(data: Telemetry) {
   else { samples.push(sample); if (samples.length > 360) samples.shift(); }
   $('chart-empty').hidden = samples.length > 1;
   setText('trace-window', samples.length > 1 ? `${samples[0]!.t.toFixed(1)}–${sample.t.toFixed(1)} s` : 'No elapsed samples');
-  if (selectedView === 'overview') drawChart();
+  chartDirty = true;
+  observerWorkMs += performance.now() - workStart;
 }
 
 function drawChart() {
@@ -342,9 +385,25 @@ function pollSharedTelemetry(now: number): void {
       showTransportGaps(telemetryReader.gapCount, telemetryReader.retryMisses);
     } catch (e) { error(e instanceof Error ? e.message : String(e)); }
   }
+  const decision = frameGovernor.observe(document.hidden ? null : observerWorkMs, now);
+  observerWorkMs = 0;
+  if (selectedView === 'overview' && chartDirty && decision.drawCharts) {
+    const workStart = performance.now(); drawChart(); chartDirty = false;
+    observerWorkMs += performance.now() - workStart;
+  }
+  if (now - governorLabelAt >= 500) {
+    governorLabelAt = now;
+    let label = document.getElementById('governor-summary');
+    if (!label) {
+      const row = document.createElement('div'), term = document.createElement('dt');
+      term.textContent = 'Observer governor'; label = document.createElement('dd'); label.id = 'governor-summary';
+      row.append(term, label); document.querySelector('.run-metadata')?.append(row);
+    }
+    label.textContent = `Band ${decision.band} · charts ≤${decision.chartsHz} Hz · observer work EMA ${(decision.fastEmaMs ?? 0).toFixed(2)} ms / ${frameGovernor.budgetMs.toFixed(2)} ms budget`;
+  }
   requestAnimationFrame(pollSharedTelemetry);
 }
 requestAnimationFrame(pollSharedTelemetry);
 worker.addEventListener('error', event => { error(`Simulation worker failed: ${event.message}`); setText('run-status', 'Worker error'); });
-new ResizeObserver(() => { if (selectedView === 'overview') drawChart(); }).observe(chart.parentElement!);
+new ResizeObserver(() => { chartDirty = true; }).observe(chart.parentElement!);
 window.addEventListener('beforeunload', () => worker.terminate());

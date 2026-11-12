@@ -9,14 +9,14 @@ const notes: Record<string, string> = {
   M005: 'Bounded10ms integration repairs observed false survival and yields measured19.6x median speed gain. Full-state chemical and near-death convergence still fails; experimental solver work remains separate.',
   M006: 'Versioned binary snapshots and replay with sparse XOR fallback. Cross-OS deterministic-math certification pending.',
   M007: 'Guarded0–10-qubit register, gate/measurement operations and dephased classical control tested. Energetic organ coupling, canonical snapshot integration and qualified control experiment remain open.',
-  M008: 'Unit-tagged ports and finite-state guards; full multi-organ integration and edit permissions pending.',
+  M008: 'Eight typed adapters now bind actual JS/WASM organs; bounded controller edits and conservative gut stimuli are exposed in the browser and replayed in snapshots. Future organs and protected edit permissions remain open.',
   M009: 'Captured-source8-part causal sweep catches a disconnected mutant;7 mechanisms affect downstream pools, TTC has no witness in6 tested trials. All-parts gate and future-organ scope remain open.',
   M010: 'Source scanner and negative-control tests. Host isolation and originality review cannot be established by a scanner.',
   M011: '20-species/32-reaction coupled chemistry and actual conservative two-arena fission. 24 practice pairs show three-cycle dependence; protected assays and interactive colony integration remain open.',
   M012: 'Bounded implicit Michaelis uptake with ATP inhibition and shock checks; physiological calibration pending.',
   M013: 'Three-phase reserve use with practice paired protein-sparing measurements. Protected power-sized acceptance remains open.',
   M014: 'Nonnegative antithetic rails with a +25% basal-load practice comparison against P-only control. Protected acceptance and seasonal rheostasis remain open.',
-  M015: 'TTC and three satiety signals affect intake; nutrient-rich practice assay gives no TTC causal lift. Active scarcity and embodied-foraging evidence remain open.',
+  M015: 'Finite local-sensing foraging world pays ATP for movement and sensing. TTC causes earlier search/contact in20/24 tuning pairs, but primary benefit is not established (p=.5); protected and embodied-creature acceptance remain open.',
 };
 
 export const milestones: MilestoneStatus[] = catalogue.milestones.map(m => ({

@@ -1,0 +1,565 @@
+{
+  "schema": "alife-foundation-receipt/v1",
+  "generatedAt": "2026-11-12T04:32:18.865Z",
+  "sourceDigest": "efa48f53b938c01d55b460b92b15dfd8cea864a1d8c40bb2c3705c0678c181e7",
+  "environment": {
+    "node": "v25.8.2",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX"
+  },
+  "sourceFiles": [
+    {
+      "path": "browser-tests/lab.spec.ts",
+      "sha256": "cb39a08dcbf757af4839671f7d98c5e54c2c71480f897464e53db9dcbcdf1347"
+    },
+    {
+      "path": "index.html",
+      "sha256": "aefa3cac192780d3333adc5b9a534a85ebd2a57e44a6d24b61c6418967f7ff0b"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "d3b80286536e7c2ea0352ff405bcc904901ceecc97e08d402e1cb0048405f054"
+    },
+    {
+      "path": "package.json",
+      "sha256": "1a5fb96703c892d3f5e3b166b51e19268dcc3089790a39ca324df7e7f76a8f9a"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "032bd36141b8aea045ed59bcb09f46235f051719c07bb2b368a563fc2dae40b5"
+    },
+    {
+      "path": "scripts/audit-formats.py",
+      "sha256": "1ef8888b60d5afa75aad858b9ad9f3c01398370da9b55f57cd5421b5d8c74f56"
+    },
+    {
+      "path": "scripts/audit-scope.ts",
+      "sha256": "f7db4303676ad6e9882f4c1f56c1e59423308e726011bbd3bc1d816e8c12d3ec"
+    },
+    {
+      "path": "scripts/benchmark-experimental-integrator.ts",
+      "sha256": "a4a2a3e8ff341e7c6c62bdd5c1d6e652cda5f77a6f3b8b690405b3140e95ac3b"
+    },
+    {
+      "path": "scripts/benchmark-multirate.ts",
+      "sha256": "854e45e7cb65022c088a147092f2c7df148f4527b067ad01d145c6b299f303b8"
+    },
+    {
+      "path": "scripts/build-wasm.ts",
+      "sha256": "80ec55d0aec3693be836d09495f44744879cb1a976644441c5b65a8ddb83980c"
+    },
+    {
+      "path": "scripts/causal-sweep.ts",
+      "sha256": "07bf09f5c35a5809c7f32b92b4cdc8c18b76402c8b440f00fd7dfbb19a678252"
+    },
+    {
+      "path": "scripts/diagnose-integration.ts",
+      "sha256": "d683b88540a1d6cc1a1d9bae1244b3c6c2f2895ddf36344cc314efdbcb96701a"
+    },
+    {
+      "path": "scripts/evaluate-family.ts",
+      "sha256": "bd8f7dae2cdf73dcb69279f197b6b695e82a752b8ad2e04b0cc1962410fe9733"
+    },
+    {
+      "path": "scripts/evidence-run.ts",
+      "sha256": "f031e3853a4cd9bfc9824efdc2c42b01a5a0dd19b984f936ef49ab6c7f28ed48"
+    },
+    {
+      "path": "scripts/evidence-store.ts",
+      "sha256": "f6c980a77d00caf2297dfd0a98b85eb16f13ffd546ad381a192e03f26812ad7b"
+    },
+    {
+      "path": "scripts/experiment-integration.ts",
+      "sha256": "1d8b3f6d331b7ffc1d4d490e07d23d893703cc8d31392f21ef0c73dd573bbf2d"
+    },
+    {
+      "path": "scripts/experiments/midpoint-chemistry.ts",
+      "sha256": "d23878e70a1e8f51a26f25354929a1fd20e6ae7d224a387fd16e1d8df40468f8"
+    },
+    {
+      "path": "scripts/frozen-experiment.ts",
+      "sha256": "411a487f7dcdace521b9f7b7f8bdc9a4de8f55d7a7e5a4d5654e0432373d694b"
+    },
+    {
+      "path": "scripts/headless.ts",
+      "sha256": "fbfea1f551a2afd562e42237e8681821defcbf02ea156907b9756b8b1d28416c"
+    },
+    {
+      "path": "scripts/import-spec.ts",
+      "sha256": "df1b07f492dfd665b2ae8207743f5e0c958c2796dfeed0b84c9de8e40d36e84a"
+    },
+    {
+      "path": "scripts/pilot-fission.ts",
+      "sha256": "a58a4e7e38ca80ff808c3319d2ffc78c3836368c86b1487a0dff303e25f22ada"
+    },
+    {
+      "path": "scripts/pilot-foraging.ts",
+      "sha256": "993dd4f4685e237347fa332b5db02ac50496da185e19115b20c263f34fd64e76"
+    },
+    {
+      "path": "scripts/pilot-physiology.ts",
+      "sha256": "7b8aaf38fa181496517b468781ed99a531d779dc08a1dce7a0ba0910f947aa17"
+    },
+    {
+      "path": "scripts/profile-allocations.ts",
+      "sha256": "af3386d675204fecdf2d84d64acd0cb871698aa0e7cabc6650540459ddb2ede5"
+    },
+    {
+      "path": "scripts/profile-browser-allocations.ts",
+      "sha256": "adea2163f5a35527fcf9372095bc467b8691b7060b30c0acad31d195616905cb"
+    },
+    {
+      "path": "scripts/run-frozen.ts",
+      "sha256": "ee2ebcddccf76f8c69c01fc18de3dfe1b3375bd95f94a09fe50af697ab86ba3b"
+    },
+    {
+      "path": "scripts/scan.ts",
+      "sha256": "a205765902d3032673fea1e246bb809c2087498ac41e81f136dcb91fcf230ec7"
+    },
+    {
+      "path": "scripts/source-policy.ts",
+      "sha256": "c2318133c16a179808f00b8e2f174fb8f459db336b4c277e74cdc6dc69e278fc"
+    },
+    {
+      "path": "scripts/tune-foraging.ts",
+      "sha256": "72f6f2b45fe416dd6ff78f7e0fe37af33c1bb64b088e89ff8604dcbf5a49de1f"
+    },
+    {
+      "path": "src/assays/causal-sweep.ts",
+      "sha256": "e3b1c37d6403373f2b68bfefd720228081d16604e4631c40c609ce82a4acef2f"
+    },
+    {
+      "path": "src/assays/convergence.ts",
+      "sha256": "e998703a971b656c4fbb0a838857714f75463d28111560436bbcdbd22609a2d1"
+    },
+    {
+      "path": "src/assays/family-evaluation.ts",
+      "sha256": "467994bd05bd22769a0d0921c01237bee2898a991985fe56e063465ddade335d"
+    },
+    {
+      "path": "src/assays/foraging-budget.ts",
+      "sha256": "bea471908a1b2de0122c56b06f7b7681b14ac8aa2c270c4aa5131d70d8cff280"
+    },
+    {
+      "path": "src/assays/foraging-development.ts",
+      "sha256": "7f46e00148812516a51a241a47fb94fc3224c681b1c2fbadb48d314fa286de04"
+    },
+    {
+      "path": "src/assays/foraging-world.ts",
+      "sha256": "9b8ba103b170869ec2b03544542bb9768ceee0566577718e094064ad63b58285"
+    },
+    {
+      "path": "src/assays/foraging.ts",
+      "sha256": "e0057802126cd1753e2adf2d85971bc64f66091649c5f1fa75bf7379cc357d6e"
+    },
+    {
+      "path": "src/assays/integration-contract.ts",
+      "sha256": "70bcbfc02f31349e18bb6d1446e2f567006cc15d7a492fbb490586f630082738"
+    },
+    {
+      "path": "src/assays/multirate.ts",
+      "sha256": "1d8b72b9bfc9cfeb43f734746347b42867dc65513c850fa913c1bd28588a74da"
+    },
+    {
+      "path": "src/assays/physiology.ts",
+      "sha256": "1017fe19203f5086cce881f1694cd927b52d2140284a6693e1daf534ade55c87"
+    },
+    {
+      "path": "src/assays/seed-registry.ts",
+      "sha256": "981a8c1b8f57e2fd83de9f6e1803919ab703a0b39a9b05abc4e81d82d7e12a80"
+    },
+    {
+      "path": "src/assays/statistics.ts",
+      "sha256": "1affc14b3a9c81e003f3a32a5ce050b98b8de4310e74c9939915ff1fab3744f8"
+    },
+    {
+      "path": "src/biology/adapter.ts",
+      "sha256": "81c6a99c05ec3cc8c27549653b3f9e610e8921e80f22617d7a20aac4f0ad2d35"
+    },
+    {
+      "path": "src/biology/chemistry.ts",
+      "sha256": "8eda0b149d99054be279ab22dbe5f04f451c0d4e64791d9b59e41db65aadbb50"
+    },
+    {
+      "path": "src/biology/fission.ts",
+      "sha256": "f188f33885783e856978d0a52efa723c48c93c6c070a2b3a71b69bce3fb46386"
+    },
+    {
+      "path": "src/biology/integrator.ts",
+      "sha256": "ed2ed461a9cdc9360dd4572ae59d475ce575bcc0f64f993f89c5e678c8e5835e"
+    },
+    {
+      "path": "src/biology/ledger.ts",
+      "sha256": "912044db9368c4e29fb5f724a7c5792953b1f83e854a13b4650ab4726282904e"
+    },
+    {
+      "path": "src/biology/metabolism.ts",
+      "sha256": "8921825ed2d50748856aa6d628e0145a029632693d97ab9300cbf39aa9c809a3"
+    },
+    {
+      "path": "src/biology/runtime-organs.ts",
+      "sha256": "cba5443ba97f737aca5f04e24b108ec419caee0bbd1e29bc0008c764aa1ea60a"
+    },
+    {
+      "path": "src/connectome/block-graph.ts",
+      "sha256": "4b2e48a586e58cedc69eddcf8ea6a378fce79369c34be2b4c99b8ec58ecc3882"
+    },
+    {
+      "path": "src/connectome/bridge.ts",
+      "sha256": "c296f8054d1ce7ba686e9b6214137bfb1427cba393b712b51d93baa33f53667e"
+    },
+    {
+      "path": "src/connectome/common.ts",
+      "sha256": "40e118eb0f9b66fdcf2562d98b1836f78750d09613c7506030aeb32851c6d275"
+    },
+    {
+      "path": "src/connectome/csr.ts",
+      "sha256": "b9be1334f1d321d671bc3b6633d88b7df511133225320842f90ea8bfe125c9a1"
+    },
+    {
+      "path": "src/connectome/float16.ts",
+      "sha256": "fd1d176cf966189b54fe1f73c3f6f2e4f588aa8da80137cae566aecc0df31a7b"
+    },
+    {
+      "path": "src/connectome/norm-guard.ts",
+      "sha256": "32aa078e085ab1543a76c34524d36faf3ed9477e48259fd6fbe00bf8cb07ced2"
+    },
+    {
+      "path": "src/connectome/packed.ts",
+      "sha256": "99842e5e0f61f9fa62d1e95270f997b06980d7084fcc91e50006f9a492a7a6e1"
+    },
+    {
+      "path": "src/core/arena.ts",
+      "sha256": "b9e15691b1abd83c22614bbff121b787c9df3d1733e510c8949875191d925102"
+    },
+    {
+      "path": "src/core/capabilities.ts",
+      "sha256": "d1d0974facecb03940bd5ffbe4acdc5896dfdf029429a9f74342981aaf371e0f"
+    },
+    {
+      "path": "src/core/frame-governor.ts",
+      "sha256": "e7bf2bff6ff6a3f97081d50021a68538f94330fe44e161d288c47c3967517868"
+    },
+    {
+      "path": "src/core/math.ts",
+      "sha256": "3f35a608abee77d37719c68846749e67ccff081abdbcc868d75e87b10da2214b"
+    },
+    {
+      "path": "src/core/philox.ts",
+      "sha256": "9969bd40f9ba9be11b7e5bdb7067850875ce449774bfe7aa7ab7d032252a833e"
+    },
+    {
+      "path": "src/core/quantum-operations.ts",
+      "sha256": "4a23d099a0549c87ea5606627e888ef711d969d605d5c4b50a68a4231d78f570"
+    },
+    {
+      "path": "src/core/quantum.ts",
+      "sha256": "f36da655ee632c9e45a5027cef53c034b1917faca23e7c6ca3e820ec6b7012f3"
+    },
+    {
+      "path": "src/core/scheduler.ts",
+      "sha256": "d19be9f5c55a8b4e7b562cfd8af264d4659e2962acd22de70fcca936702f5e3f"
+    },
+    {
+      "path": "src/core/seeds.ts",
+      "sha256": "6f5d12871ad06673e3a2d7e94c3950691cbad0fa1317ba10785b07ae506160ea"
+    },
+    {
+      "path": "src/core/snapshot.ts",
+      "sha256": "bd1cb6d06f9f6c05e353fda7063f0c943431ce14974f5bcb42d14aa8cae3230b"
+    },
+    {
+      "path": "src/core/telemetry-codec.ts",
+      "sha256": "12d7d7f119ce3d6c4e5b7f5591e10943e590ad4820437c2205091e3f03f01caa"
+    },
+    {
+      "path": "src/core/telemetry-transport.ts",
+      "sha256": "469f898eb051cf44c6fd76af2481e6b4a1e995f20fcc271d2af7ea263a111212"
+    },
+    {
+      "path": "src/core/wasm-memory.ts",
+      "sha256": "466ab13765e310e5bf9cee7b27ca86f91d66ccb8698696b7d92ea506801a8189"
+    },
+    {
+      "path": "src/core/wasm-runtime.ts",
+      "sha256": "745b3b5f19f8cc4cec54831936f61473d89b00001bd3a93cfdac4ccf94565f50"
+    },
+    {
+      "path": "src/protocol.ts",
+      "sha256": "0d585cb0ca0cb5047bee90e7469cd69f379d9878a21f037ea1e2582c954eaa02"
+    },
+    {
+      "path": "src/simulation.ts",
+      "sha256": "1138c81c9213d9dd3f5674c6ba6b29979035ddcf1b11b81549ab5d9725686a24"
+    },
+    {
+      "path": "src/spec/catalogue.json",
+      "sha256": "928717eda53de5155abb1a05f431d0af5470159e7d22df6aae2b3eb7cfacc353"
+    },
+    {
+      "path": "src/spec/scope.ts",
+      "sha256": "0980befcd87c368e3334b5f892f9f57940f5c9234182c7850a97ad2b865e5a60"
+    },
+    {
+      "path": "src/spec/status.ts",
+      "sha256": "fe18622fb3b5db19882e47ffb443d332f9e1e8a3a2c1ffaa316134ebb6e7902c"
+    },
+    {
+      "path": "src/ui/app.ts",
+      "sha256": "026606d63cbe222d4c99b08e08e902ba124e047b10a0576ff7d9eb807ab4c000"
+    },
+    {
+      "path": "src/ui/requirements-view.ts",
+      "sha256": "b6e5a931e21da47ff43eb9641fc3e567eb3d1f5064036910dccb50a8994be549"
+    },
+    {
+      "path": "src/ui/styles.css",
+      "sha256": "a43d9f96efceedc5ff24f7471c3e23a9b6388f2c3b88faeb6b3f632988eea43b"
+    },
+    {
+      "path": "src/worker.ts",
+      "sha256": "4bb2508c78251a18987a14bc2394ec9bef90f138f2b16f9a2372c8d4a984d631"
+    },
+    {
+      "path": "tests/assays-causal-sweep.test.ts",
+      "sha256": "16da22be64f98ba29f07d299abd3e0f5a7657a2fded1dd29a505ee9ba106b0bb"
+    },
+    {
+      "path": "tests/assays-convergence.test.ts",
+      "sha256": "f36041925ab263793c1527c52f65390d67d2a1361409858b13bc7d7910c49091"
+    },
+    {
+      "path": "tests/assays-family-review.test.ts",
+      "sha256": "7825a858b9c60df3adaee75a9b7df510955013a5dd90169f2f6484cc38e8d22e"
+    },
+    {
+      "path": "tests/assays-family.test.ts",
+      "sha256": "ccc3548086927f3b545f41a3ab7a2e5107a11f60f28ea7306df67ba50f219e4e"
+    },
+    {
+      "path": "tests/assays-foraging-budget.test.ts",
+      "sha256": "90c54dfbe51707c78120192f51dff66a657cdc71d521c862f5214f55e9614f98"
+    },
+    {
+      "path": "tests/assays-foraging.test.ts",
+      "sha256": "e173475684a6c81dcc247b2f5fefcd498edcd611886ef090fff5c021ba5f385d"
+    },
+    {
+      "path": "tests/assays-review.test.ts",
+      "sha256": "0c188983b704ce89f4950845450ce7467624f5bfc6a9643f646f50ec8ce89c0f"
+    },
+    {
+      "path": "tests/assays-seeds.test.ts",
+      "sha256": "468fc191700a20aa4825858ccd7dfeb7342b8fcd0d5be2f7c9ae583ff04e7933"
+    },
+    {
+      "path": "tests/assays-statistics.test.ts",
+      "sha256": "4577be394c1b28c440aef60af9fc10635504644f33697ac787fd38f7c4c9a086"
+    },
+    {
+      "path": "tests/biology-adapter.test.ts",
+      "sha256": "a18c27545f00401e657bf5876f58af0cc465c3e30cc478b33aca93df602bcffd"
+    },
+    {
+      "path": "tests/biology-chemistry.test.ts",
+      "sha256": "1aa060674724fd12a7c66851097c4ac973c542dd0d7d46266445674bd38b37ca"
+    },
+    {
+      "path": "tests/biology-fission-pilot.test.ts",
+      "sha256": "1df86e5e4badcf9cf321464db0ae558516e1fa70c5a0b4b602af19e879eb582e"
+    },
+    {
+      "path": "tests/biology-fission.test.ts",
+      "sha256": "9c0b3bf5132bd46e59cb1e9683852a06c633a71a91153922cd538a50064b3e12"
+    },
+    {
+      "path": "tests/biology-integrator.test.ts",
+      "sha256": "905dea1dc372f6e82815edcd142afcbfa454842dc883103af8cea55c7c5b0f19"
+    },
+    {
+      "path": "tests/biology-ledger.test.ts",
+      "sha256": "9cdab6d158e516b64253bcc07f17513047a3be5af826b1d748c679e3a84b722c"
+    },
+    {
+      "path": "tests/biology-metabolism.test.ts",
+      "sha256": "6b092aea8a0cd4fef2e5f406d7e75dfdc83e94910cefaebbebc5a06bc6358bd2"
+    },
+    {
+      "path": "tests/biology-runtime-organs-review.test.ts",
+      "sha256": "618813bbd01bc5d64c551b6e2cbd2e25212356cf5f88ba3cbffbab8ffbd85ba3"
+    },
+    {
+      "path": "tests/biology-runtime-organs.test.ts",
+      "sha256": "0f2bd3feeb8734b0db8fde1396122f45b537d1975684b9550d2e2371c5609f86"
+    },
+    {
+      "path": "tests/capabilities.test.ts",
+      "sha256": "96e5db1da97aee758ff56b8d60f39e1dee3db85e50eb302ecce9e084dda095d7"
+    },
+    {
+      "path": "tests/connectome-bridge.test.ts",
+      "sha256": "49c3b55cf1ed57a7d5041bd034b01409392a5b546c09f3f3b2779d41603c25f7"
+    },
+    {
+      "path": "tests/connectome-codecs.test.ts",
+      "sha256": "f676a1cb3590aaeb89c2a5a54af0433bbe85cb0366bacf2fd9b3b61c3bb26e80"
+    },
+    {
+      "path": "tests/connectome-graphs.test.ts",
+      "sha256": "65a070b9177fabd10bdcfbee80409697271b17afd03dd5db4be68fe5e248dea6"
+    },
+    {
+      "path": "tests/connectome-memory-receipt.ts",
+      "sha256": "e449e1d05b6a3e657d66281cfab5404797abb5357ee67fb00db10f9bddfbae4e"
+    },
+    {
+      "path": "tests/connectome-norm.test.ts",
+      "sha256": "a1eaa03ed320d4b1a3fcf06ce5544b4e8060d90af10ef33ede938bf4a78110ec"
+    },
+    {
+      "path": "tests/core-arena.test.ts",
+      "sha256": "127202d6479ea3fb727a814adac10941f7c96da92600b01d42a2ac164a9296e8"
+    },
+    {
+      "path": "tests/core-frame-governor.test.ts",
+      "sha256": "db534ec64b184ef15e23215b83e72d7769aa2c95e995854ce0d27eaaa8ff0aab"
+    },
+    {
+      "path": "tests/core-math.test.ts",
+      "sha256": "155ad67eff53b1d745f47a126b7d8a08bf79a8f137e8876628740adc24ebd5f2"
+    },
+    {
+      "path": "tests/core-memory.test.ts",
+      "sha256": "e215205d882d3dd3201a5972bb888b03be8dafb908508fa92435735bf4455348"
+    },
+    {
+      "path": "tests/core-philox.test.ts",
+      "sha256": "a369b2db9d612e247d47c90935f92739c60a7fd75f5648a8a15fa281bb4a4ce6"
+    },
+    {
+      "path": "tests/core-quantum-operations.test.ts",
+      "sha256": "cfd7f9b8ccf996ec1a076edb1403902d692ec19e68eaef8ad88a0d503b5e3482"
+    },
+    {
+      "path": "tests/core-snapshot.test.ts",
+      "sha256": "57e77eea76a8add661cba180ae4075070d1a1cba08ee921f19fc2dd42eaa8a44"
+    },
+    {
+      "path": "tests/core-telemetry-codec.test.ts",
+      "sha256": "7d09057c49c29bd35fcc0beb880d7cc161c7411075a5eb2edafba1145e8a013e"
+    },
+    {
+      "path": "tests/core-telemetry.test.ts",
+      "sha256": "237c68e69fe07247e24c33091a436823aa2cd62ff6b423b21c6235fc1ce20c8c"
+    },
+    {
+      "path": "tests/core-wasm-helpers.test.ts",
+      "sha256": "33c4bfb82e134362f92a0d1ed54af1dcff5b2648c18d72eb2897b491d55c6748"
+    },
+    {
+      "path": "tests/core-wasm-runtime.test.ts",
+      "sha256": "c6ceff9e6f368da42fa6db09884f15b6d3da843f4415e12f73bb6c5e71c80198"
+    },
+    {
+      "path": "tests/experimental-integration.test.ts",
+      "sha256": "1d6309db1f8562c6b22985dd1ab587b1c0f04bf74107e74dfebddd253ae338dd"
+    },
+    {
+      "path": "tests/frozen-experiment.test.ts",
+      "sha256": "cca5720932bafc7f773b057993f14c7f606964b20db138b3e3bbefefb148d0d6"
+    },
+    {
+      "path": "tests/independent-review.test.ts",
+      "sha256": "d602d0e3b74344a2fc4c3f47f8fea1457b3accf901f77bb0fd16e6fde464a7dd"
+    },
+    {
+      "path": "tests/multirate.test.ts",
+      "sha256": "ecb8f0b67fa86d34e30e83a2a9fe4adc08561ca780d40d0d50cee5ce9da8fa0b"
+    },
+    {
+      "path": "tests/physiology-assays.test.ts",
+      "sha256": "ef9cdfc5c9838c21c6ee032272aed5b92d0da70d5a26364db5039efc585d763b"
+    },
+    {
+      "path": "tests/policy.test.ts",
+      "sha256": "e3734a65a8bc847257423b6b1e3a3e6da5b7746fcfbf3e23cb8a506fcc699e28"
+    },
+    {
+      "path": "tests/scope.test.ts",
+      "sha256": "84804cb59a9eb8dc766c2481bbac1f5741c4f0621da210a962ff8af0d2aa404e"
+    },
+    {
+      "path": "tests/simulation.test.ts",
+      "sha256": "f4de8e49eeda62bb156af1f0de7d4076f344ca73cba85fbfbe96aec19c0de945"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "7bc6b601c42f093d04cdd48ba4b8465bd02c1ae89ba9bcb056c2f7e4044ff6ea"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "0ef5e07fde63f9ceacd7baaf6d8c157f074fd5ffd0f61851e1504567cb5920af"
+    }
+  ],
+  "specSource": {
+    "name": "ALife-Framework-v3.0-Master-Spec.json",
+    "bytes": 1458615,
+    "sha256": "15ad46d2fab9f3f59f904cc96f4cb0ff5644a8ea3139c5dcc04324e364adb908"
+  },
+  "run": {
+    "seed": 442,
+    "partition": "practice",
+    "ticks": 120000,
+    "simulatedSeconds": 60,
+    "gearCalls": [
+      120000,
+      12000,
+      1200,
+      60,
+      1
+    ],
+    "arenaBytes": 21936
+  },
+  "result": {
+    "replayEqual": true,
+    "observerEqual": true,
+    "leakRejected": true,
+    "relativeEnergyDrift": 0,
+    "alive": true,
+    "phase": "fed",
+    "snapshotSha256": "c623f080d71ce33acf45dfb875cecd7422108db3b7e0a2dc64fdd3a821a4c7a6",
+    "snapshotBytes": 21984,
+    "midpointXorBytes": 943,
+    "pools": {
+      "E_patch": 0.4699743716309297,
+      "E_gut": 0.0256208443524407,
+      "E_blood": 0.03998916976407475,
+      "E_stores": 0.15052290218312947,
+      "E_atp": 0.019995536650776774,
+      "E_tissue": 0.257161739349664,
+      "E_kinetic": 0,
+      "E_elastic": 0,
+      "E_detritus": 0.0032765036324526745,
+      "E_heat_phys": 0.03345893243653195,
+      "E_diss_num": 0
+    }
+  },
+  "measurement": {
+    "wallMs": 68.41290000000001,
+    "ticksPerSecond": 1754055.1562643885,
+    "scope": "Single local JS run including one midpoint serialization and restore; not the M005 paired speed comparison or zero-allocation evidence."
+  },
+  "qualification": {
+    "suiteChecksPassed": 0,
+    "suiteChecksTotal": 825,
+    "milestonesQualified": 0,
+    "releaseGatesPassed": 0,
+    "stagePromotion": "blocked on acceptance evidence"
+  },
+  "limits": [
+    "Practice-only prototype; no held-out seeds consumed.",
+    "Energy accounting is not a chemical mass-balance proof.",
+    "No cross-OS parity, WASM/GPU, embodied creature, biological effect-size qualification or whole-framework release claim."
+  ]
+}

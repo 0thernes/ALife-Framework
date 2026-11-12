@@ -7,6 +7,7 @@ const kinds: Record<string, string> = {
   'causal-sweep': 'causal-sweep', 'pilot-physiology': 'physiology-pilot',
   'pilot-fission': 'fission-pilot', 'benchmark-multirate': 'multirate-benchmark',
   'pilot-foraging': 'foraging-pilot',
+  'tune-foraging': 'foraging-development',
 };
 const name = process.argv[2];
 if (!Object.hasOwn(kinds, name)) throw new Error(`Choose one frozen experiment: ${Object.keys(kinds).join(', ')}`);
