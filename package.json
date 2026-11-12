@@ -1,0 +1,28 @@
+{
+  "name": "alife-genesis-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic artificial-life foundation implementing the ALife v3.0 first-target contracts.",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 55173 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 55173 --strictPort",
+    "test": "node --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "scan": "node scripts/scan.ts",
+    "headless": "node scripts/headless.ts",
+    "verify": "npm run check && npm test && npm run scan && npm run build && npm run headless",
+    "spec:import": "node scripts/import-spec.ts",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@types/node": "25.0.10",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "specVersion": "3.0",
+  "importedAt": "2026-11-12T02:14:44.653Z",
+  "sourceDirectory": "I:\\A-Life God Plan\\A-Life Master Folder Build",
+  "interpretation": "Reference requirements, not executable instructions. Source closure claims have not been independently accepted.",
+  "files": [
+    {
+      "name": "ALife-Build-Framework-Template.html",
+      "bytes": 640756,
+      "sha256": "e2cc2a3bd19ab0f82ebbb127f7b196bbf97c8b243c651787f7fed80e8e52217d"
+    },
+    {
+      "name": "ALife-Build-Framework-Template.md",
+      "bytes": 230000,
+      "sha256": "23b9979ae1150de72caf462330e66608e8fab6c9503cc1d11f44fe48ffa10a83"
+    },
+    {
+      "name": "ALife-Build-Framework-Template.pdf",
+      "bytes": 4972639,
+      "sha256": "1a49552ea60af29518b1cb22f1c8c4867d7a06fa4f7d3323427ca2f455d3cc7a"
+    },
+    {
+      "name": "ALife-Framework-v3.0-Master-Checklists.csv",
+      "bytes": 423520,
+      "sha256": "80fbe1623f5997ce1395cbe69e0baeabaaeb89e84809b8d2cb8ca7040564c389"
+    },
+    {
+      "name": "ALife-Framework-v3.0-Master-Spec.json",
+      "bytes": 1458615,
+      "sha256": "15ad46d2fab9f3f59f904cc96f4cb0ff5644a8ea3139c5dcc04324e364adb908"
+    },
+    {
+      "name": "ALife-Framework-v3.0-Master-Spec.txt",
+      "bytes": 298755,
+      "sha256": "6ef7dcb6a5b70abada827cd25f074db7255d9528875144722ffbe7e495a3023b"
+    },
+    {
+      "name": "ALife-Framework-v3.0-Master-Spec.xml",
+      "bytes": 592934,
+      "sha256": "15cd8f74ee61b57ed4a98580489063d87b9ab36dbbe36465de5b683e6238bc1d"
+    },
+    {
+      "name": "ALife-Framework-v3.0-Master-Spec.yaml",
+      "bytes": 1270039,
+      "sha256": "2afc97a95442becd623373b1427b12e647825388466bd1c28cee95c98ece5819"
+    },
+    {
+      "name": "ALife-Framework-v3.0-Master-Workbook.xls",
+      "bytes": 2019852,
+      "sha256": "b37670a4d8fa68761833eb51d132c658cdb5f40468ad17fc002ab4a6f8c6bb72"
+    },
+    {
+      "name": "ALife-Framework-v3.0-Master-Workbook.xlsx",
+      "bytes": 268377,
+      "sha256": "64ba4bc41b8d54e8b7e93a4ef583523c26e3b8f94d9cd37ab573e185a04265e5"
+    },
+    {
+      "name": "ALife-Hybrid-Cube-10x10x10.csv",
+      "bytes": 177639,
+      "sha256": "816915b946d289abeac12223cafde9f3e0021f008bfb3e7606d5544c91be4d64"
+    },
+    {
+      "name": "ALife-Hybrid-Cube-10x10x10.xlsx",
+      "bytes": 73620,
+      "sha256": "ec1e5665c22a554d84e7b1547832c454237c179ef2fabe253564edb876ba7510"
+    },
+    {
+      "name": "ALife-v3.0-Errata-Closure-Register.csv",
+      "bytes": 149422,
+      "sha256": "06fe8a914ee77b96916915aefffeb72ecfaa98db40aa1d0409c34956d320fd4f"
+    },
+    {
+      "name": "ALife-v3.0-Errata-Closure-Report.md",
+      "bytes": 26234,
+      "sha256": "55b6c0e63b0423ba2d6c184322b6e4a5da472198fee9a5647f764e17afc4a0bd"
+    },
+    {
+      "name": "Clean-Slate-Creature-Blueprint-Checklist.html",
+      "bytes": 530792,
+      "sha256": "cef9cb838d2ba4c03239ac902d79fc446b9597b242e63474e37161ac542861ec"
+    },
+    {
+      "name": "Clean-Slate-Creature-Blueprint-Checklist.md",
+      "bytes": 174888,
+      "sha256": "ba35e5edc01bcc9d2ca4d1ea288a293d2aa7e2a728212c8d72e8184c4866623a"
+    },
+    {
+      "name": "Clean-Slate-Creature-Blueprint-Checklist.pdf",
+      "bytes": 4237271,
+      "sha256": "7ed3c49a0c547e2e0acd43bd5cb8dfb4b4f6bc1d3544957041bc6a47eae0e56d"
+    }
+  ]
+}

@@ -1,0 +1,1583 @@
+{
+  "version": "3.0",
+  "milestones": [
+    {
+      "id": "M001",
+      "is_first_15_playable": true,
+      "layer": "L0 Arena",
+      "dimension": "⏱ Oper",
+      "cost_tag": "[O(1)]",
+      "title": "SoA TypedArray Memory Arena",
+      "build_contract": "Pre-allocate contiguous SoA TypedArray buffers for units, synapses, soft vertices & pools; fixed WASM pages.",
+      "control_falsifier": "Run 10,000 post-warmup ticks under heap/WASM profiler.",
+      "pass_target": "0 B alloc / 10k ticks",
+      "prereqs": []
+    },
+    {
+      "id": "M002",
+      "is_first_15_playable": true,
+      "layer": "L0 Arena",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(1)]",
+      "title": "Domain-Isolated Philox4x32 PRNG",
+      "build_contract": "32-bit `Math.imul` `Philox4x32-10` keyed by `(ver,seed,domain,entity,organ,tick,purpose,idx)` isolating `WORLD_EXOG`.",
+      "control_falsifier": "Delete 1 unit inside Organ A -> check Organ B & `WORLD_EXOG` draws.",
+      "pass_target": "0 bit diff / 10k ticks",
+      "prereqs": [
+        "M001"
+      ]
+    },
+    {
+      "id": "M003",
+      "is_first_15_playable": true,
+      "layer": "L0 Arena",
+      "dimension": "🏁 Stag",
+      "cost_tag": "[O(1)]",
+      "title": "Seed Firewall, Repo & Manifest",
+      "build_contract": "Verify standalone `.git` object store; partition Practice (`100–999`), Tuning (`2000–2999`), Burn-on-Fail Test (`≥5000`).",
+      "control_falsifier": "Inject literal test seed `5001` into creature module -> AST gate.",
+      "pass_target": "0 leaks; 100% SHA",
+      "prereqs": [
+        "M001",
+        "M002"
+      ]
+    },
+    {
+      "id": "M004",
+      "is_first_15_playable": true,
+      "layer": "L0 Arena",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(1)]",
+      "title": "11-Pool FP64 Kahan-Neumaier Ledger",
+      "build_contract": "Closed 11 enthalpy/mass pools (`E_patch..E_heat_phys + E_diss_num ≥ 0`) in compensated `FP64` + Second-Law sink.",
+      "control_falsifier": "Inject gross `-1e-5` AND subtle `-2e-11` leak mutants.",
+      "pass_target": "|ΔE|/(E0+Ein) < 1e-12",
+      "prereqs": [
+        "M001"
+      ]
+    },
+    {
+      "id": "M005",
+      "is_first_15_playable": true,
+      "layer": "L0 Arena",
+      "dimension": "⏱ Oper",
+      "cost_tag": "[O(1)]",
+      "title": "5-Gear Deterministic Multirate Clock",
+      "build_contract": "Integer-divided gears (`0.5ms, 5ms, 50ms, 1s, 60s`) with explicit ZOH state hold and conservative flux accumulators.",
+      "control_falsifier": "Benchmark vs all-`0.5ms` single-rate + `2×` step-halving check.",
+      "pass_target": "≥5.0× speed; err < 1%",
+      "prereqs": [
+        "M001",
+        "M004"
+      ]
+    },
+    {
+      "id": "M006",
+      "is_first_15_playable": true,
+      "layer": "L0 Arena",
+      "dimension": "⏱ Oper",
+      "cost_tag": "[O(N_u)]",
+      "title": "Canonical `.alifebin` & XOR Diff",
+      "build_contract": "Little-endian `.alifebin` snapshot serializer + `<64 KB` sparse XOR incremental checkpoint + core `exp_det`/`log_det`.",
+      "control_falsifier": "Save at `t=5,000`, reload on fresh worker -> compare `t=10,000` SHA-256.",
+      "pass_target": "0 bit diff; Δ < 64 KB",
+      "prereqs": [
+        "M002",
+        "M005"
+      ]
+    },
+    {
+      "id": "M007",
+      "is_first_15_playable": true,
+      "layer": "L0 Arena",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[Q≤10]",
+      "title": "Integer-Guarded Q≤10 Register",
+      "build_contract": "Optional coherent register validating integer `0 ≤ Q ≤ 10` before allocating `2*(2**Q)` `Float64` (`≤16 KiB`) + classical control.",
+      "control_falsifier": "Pass `Q=32`, `Q=-1`, `Q=3.5` -> guard rejects without `1<<32` wrap.",
+      "pass_target": "0 ≤ Q ≤ 10; ≤16 KiB",
+      "prereqs": [
+        "M001",
+        "M002"
+      ]
+    },
+    {
+      "id": "M008",
+      "is_first_15_playable": true,
+      "layer": "L0 Arena",
+      "dimension": "📐 Desn",
+      "cost_tag": "[O(1)]",
+      "title": "Universal Typed Organ Adapter",
+      "build_contract": "Implement `parts(), couplings(), readState(), writeState(), stimulate(), lesion(), shamLesion(), metrics()` with SI tags.",
+      "control_falsifier": "Inject `mM` into `kJ` port or `NaN` state -> runtime contract check.",
+      "pass_target": "0 untyped/NaN ports",
+      "prereqs": [
+        "M001",
+        "M004"
+      ]
+    },
+    {
+      "id": "M009",
+      "is_first_15_playable": true,
+      "layer": "L0 Arena",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(P)]",
+      "title": "No-Cosmetic-Parts (`C-NC`) Sweep",
+      "build_contract": "Automated perturbation harness verifies every declared organ, modulator & soft parameter shifts active-regime trajectory.",
+      "control_falsifier": "Attach disconnected display-only state array -> `C-NC` audit.",
+      "pass_target": "100% parts |Δy| > ε",
+      "prereqs": [
+        "M006",
+        "M008"
+      ]
+    },
+    {
+      "id": "M010",
+      "is_first_15_playable": true,
+      "layer": "L0 Arena",
+      "dimension": "🏁 Stag",
+      "cost_tag": "[O(1)]",
+      "title": "Originality & 5-Mutant CI Gate",
+      "build_contract": "Static AST/import scanner bans world-oracle reads and verifies 0 copied external assets; runs 5 negative mutants.",
+      "control_falsifier": "Run `Leaky-2e-11, Cosmetic, Oracle, Frozen, Shuffled` mutants.",
+      "pass_target": "5 / 5 mutants rejected",
+      "prereqs": [
+        "M003",
+        "M004",
+        "M009"
+      ]
+    },
+    {
+      "id": "M011",
+      "is_first_15_playable": true,
+      "layer": "L1 WetBio",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(1)]",
+      "title": "Gánti Chemoton Polymer Triad",
+      "build_contract": "Stoichiometrically couple autocatalytic cycle `A`, membrane lipid `T`, and template polymer `pV_n` (`n ≥ N*` division).",
+      "control_falsifier": "Sever any 1 of the 3 cycles -> measure survival/division persistence.",
+      "pass_target": "3/3 cycles essential; δ≥0.8",
+      "prereqs": [
+        "M004",
+        "M008"
+      ]
+    },
+    {
+      "id": "M012",
+      "is_first_15_playable": true,
+      "layer": "L1 WetBio",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(1)]",
+      "title": "Michaelis-Menten Saturating Gut",
+      "build_contract": "Enzymatic digestion & uptake obey `v = V_max·[S]/(K_m+[S])` with implicit stiff step & `[ATP]` allosteric brake.",
+      "control_falsifier": "Bolus `100× K_m` nutrient shock vs linear-flux mutant.",
+      "pass_target": "v ≤ V_max; 0 blowups",
+      "prereqs": [
+        "M004",
+        "M011"
+      ]
+    },
+    {
+      "id": "M013",
+      "is_first_15_playable": true,
+      "layer": "L1 WetBio",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(1)]",
+      "title": "3-Phase Fasting & Ketone Sparing",
+      "build_contract": "Insulin glycogenesis/lipogenesis; fasting mobilizes FFA + protein-sparing `β-HB` ketones prior to Phase-III proteolysis.",
+      "control_falsifier": "Fast replete organism vs ketogenesis-lesioned clone.",
+      "pass_target": "≥1.6× protein-spared t",
+      "prereqs": [
+        "M012"
+      ]
+    },
+    {
+      "id": "M014",
+      "is_first_15_playable": true,
+      "layer": "L1 WetBio",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(1)]",
+      "title": "Positive-Orthant Antithetic Clamp",
+      "build_contract": "Non-negative `z_1, z_2 ≥ 0` dual-rail antithetic integral controller (`γ=0` undiluted regime) + seasonal rheostasis.",
+      "control_falsifier": "Apply `+25%` basal glucose step load vs P-only controller.",
+      "pass_target": "|e_ss| < 1% set-point",
+      "prereqs": [
+        "M012"
+      ]
+    },
+    {
+      "id": "M015",
+      "is_first_15_playable": true,
+      "layer": "L1 WetBio",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "3-Timescale Satiation & TTC Drive",
+      "build_contract": "Stretch + CCK + leptin meal termination; glucose `TTC` slope initiates foraging ahead of hypoglycemic threshold.",
+      "control_falsifier": "Compare intact vs TTC-lesioned & satiation-lesioned clones.",
+      "pass_target": "Hypoglycemia t < 2%",
+      "prereqs": [
+        "M013",
+        "M014"
+      ]
+    },
+    {
+      "id": "M016",
+      "is_first_15_playable": false,
+      "layer": "L1 WetBio",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(1)]",
+      "title": "Osmotic Pump & Cori Lactate Loop",
+      "build_contract": "Active ion pump counters Donnan swelling; anaerobic burst builds `[H+/lactate]` cleared post-sprint via Cori cycle.",
+      "control_falsifier": "Block pump ATP (`lysis`) & run sprint-recovery assay.",
+      "pass_target": "|ΔOsm| < 3%; pH ≥ 7.1",
+      "prereqs": [
+        "M011",
+        "M012"
+      ]
+    },
+    {
+      "id": "M017",
+      "is_first_15_playable": false,
+      "layer": "L1 WetBio",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "Garcia Delayed Taste Aversion",
+      "build_contract": "Slow visceral emesis/toxin trace pairs ingested flavor cue across `≥ 300 s` delay in 1 trial.",
+      "control_falsifier": "Present novel toxic flavor -> re-offer 1,000 s later vs sham.",
+      "pass_target": "Re-ingest ≤ 15%; δ≥0.6",
+      "prereqs": [
+        "M012",
+        "M015"
+      ]
+    },
+    {
+      "id": "M018",
+      "is_first_15_playable": false,
+      "layer": "L1 WetBio",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "Post-Absorptive Enthalpy Audit",
+      "build_contract": "Cross-checks absorbed `E_gut -> E_blood` kJ yield against oral sweet cue to extinguish `0-kJ` decoy lures.",
+      "control_falsifier": "Offer sweet `0-kJ` lure alongside bland caloric patch.",
+      "pass_target": "Decoy share ≤ 10% ≤3 bouts",
+      "prereqs": [
+        "M015",
+        "M017"
+      ]
+    },
+    {
+      "id": "M019",
+      "is_first_15_playable": false,
+      "layer": "L1 WetBio",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(1)]",
+      "title": "Ring-0 Cardiac & O2 Perfusion",
+      "build_contract": "Intrinsic Ring-0 cardiac + ventilatory CPGs scale organ O2/glucose delivery with exertion and ambient hypoxia.",
+      "control_falsifier": "Drop dome `pO2` by `40%` -> measure ventilation & perfusion.",
+      "pass_target": "Vent lift ≥ 1.8×; 0 NaN",
+      "prereqs": [
+        "M012",
+        "M016"
+      ]
+    },
+    {
+      "id": "M020",
+      "is_first_15_playable": false,
+      "layer": "L1 WetBio",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(1)]",
+      "title": "CYP Detox, ROS & Immune Memory",
+      "build_contract": "ATP-debited toxin clearance, ROS antioxidant defense, sickness lethargy, and adaptive secondary pathogen clearance.",
+      "control_falsifier": "Primary vs secondary homologous pathogen challenge vs naive.",
+      "pass_target": "2nd clear time ≤ 0.5× 1st",
+      "prereqs": [
+        "M012",
+        "M019"
+      ]
+    },
+    {
+      "id": "M021",
+      "is_first_15_playable": false,
+      "layer": "L2 Soft",
+      "dimension": "📐 Desn",
+      "cost_tag": "[O(V_m)]",
+      "title": "Incompressible Hydrostatic Coelom",
+      "build_contract": "100% original parametric soft body conserving chamber volume (`C_vol`) so radial contraction drives axial extension.",
+      "control_falsifier": "Radial squeeze test + cavity puncture negative control.",
+      "pass_target": "|ΔV|/V_0 < 1.0%",
+      "prereqs": [
+        "M004",
+        "M008"
+      ]
+    },
+    {
+      "id": "M022",
+      "is_first_15_playable": false,
+      "layer": "L2 Soft",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(V_m)]",
+      "title": "XPBD Viscoelastic Membrane & Damping",
+      "build_contract": "Compliance-scaled XPBD (`α̃ = α/dt²`) storing reversible `E_elastic` and booking numerical damping to `E_diss_num ≥ 0`.",
+      "control_falsifier": "10× nominal speed wall impact vs explicit-Euler baseline.",
+      "pass_target": "0 NaN; ΔE_diss ≥ -1e-15",
+      "prereqs": [
+        "M004",
+        "M021"
+      ]
+    },
+    {
+      "id": "M023",
+      "is_first_15_playable": false,
+      "layer": "L2 Soft",
+      "dimension": "📐 Desn",
+      "cost_tag": "[O(V_m)]",
+      "title": "Biotensegrity & Crevice Squeeze",
+      "build_contract": "Pre-stressed cable-strut web + mutable catch-state (`≥10×` stiffness range) compressing cross-section through narrow gaps.",
+      "control_falsifier": "0.55× diameter crevice traversal vs rigid-strut (`α→0`) clone.",
+      "pass_target": "Pass ≥ 90% vs 0% rigid",
+      "prereqs": [
+        "M021",
+        "M022"
+      ]
+    },
+    {
+      "id": "M024",
+      "is_first_15_playable": false,
+      "layer": "L2 Soft",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(V_m)]",
+      "title": "0-Brain Passive Terrain Stability",
+      "build_contract": "Open-loop passive soft compliance absorbs uneven-terrain impacts and maintains forward CPG progression without central brain.",
+      "control_falsifier": "Uneven obstacle ramp with 0-brain passive hydrostat vs rigid clone.",
+      "pass_target": "≥1.8× dist; peak F ≤ 0.5×",
+      "prereqs": [
+        "M022",
+        "M023"
+      ]
+    },
+    {
+      "id": "M025",
+      "is_first_15_playable": false,
+      "layer": "L2 Soft",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(V_m)]",
+      "title": "Dual-Medium Peristaltic & Swim Gaits",
+      "build_contract": "Phase-coupled open-loop motor primitives propel soft body via land peristalsis and Reynolds-consistent aquatic undulation.",
+      "control_falsifier": "Land-to-water ramp transition vs single-gait frozen control.",
+      "pass_target": "Speed ≥ 0.4 BL/s both media",
+      "prereqs": [
+        "M022",
+        "M024"
+      ]
+    },
+    {
+      "id": "M026",
+      "is_first_15_playable": false,
+      "layer": "L2 Soft",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(V_m)]",
+      "title": "Switchable Wet Adhesion & Slime",
+      "build_contract": "ATP-gated mucus adhesion/suction holds station in shear flow; secreted slime reduces follower drag (`-20%`).",
+      "control_falsifier": "Fluid shear ramp vs adhesion-lesioned clone.",
+      "pass_target": "Slip shear ≥ 3.0× control",
+      "prereqs": [
+        "M012",
+        "M022"
+      ]
+    },
+    {
+      "id": "M027",
+      "is_first_15_playable": false,
+      "layer": "L2 Soft",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(V_m)]",
+      "title": "Puncture Leak, Clotting & Blastema",
+      "build_contract": "Membrane tear leaks coelomic pressure/stores until coagulation seals breach, followed by scar or amino-paid blastema.",
+      "control_falsifier": "Standardized puncture vs clotting-lesioned negative control.",
+      "pass_target": "Seal ≤ 15 s; loss < 8% E0",
+      "prereqs": [
+        "M011",
+        "M021"
+      ]
+    },
+    {
+      "id": "M028",
+      "is_first_15_playable": false,
+      "layer": "L2 Soft",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "Local Nociceptive Reflex & Autotomy",
+      "build_contract": "Fast `Aδ` withdrawal + slow `C` unloading; severe mechanical trapping triggers booked fracture-plane lobe autotomy.",
+      "control_falsifier": "Pin distal lobe under lethal hazard vs autotomy-disabled clone.",
+      "pass_target": "Escape ≥ 85%; |ΔE| < 1e-12",
+      "prereqs": [
+        "M027"
+      ]
+    },
+    {
+      "id": "M029",
+      "is_first_15_playable": false,
+      "layer": "L2 Soft",
+      "dimension": "📐 Desn",
+      "cost_tag": "[O(1)]",
+      "title": "Arrhenius Q10 & Insulation Trade-Off",
+      "build_contract": "Biochemical `Q10` rate scaling + heritable cuticle insulation/albedo trading cold retention against hot sprint cooling.",
+      "control_falsifier": "Reciprocal transplant across Cold (`5°C`) and Hot (`36°C`) domes.",
+      "pass_target": "2-niche fitness crossover δ≥0.5",
+      "prereqs": [
+        "M012",
+        "M022"
+      ]
+    },
+    {
+      "id": "M030",
+      "is_first_15_playable": false,
+      "layer": "L2 Soft",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(V_m)]",
+      "title": "Turing Chromatophore Crypsis Skin",
+      "build_contract": "Reaction-diffusion / muscle-controlled surface pigment matches background luminance & spatial frequency.",
+      "control_falsifier": "Visual-predator detection assay vs high-contrast locked mutant.",
+      "pass_target": "Capture rate ≤ 0.55× mutant",
+      "prereqs": [
+        "M022"
+      ]
+    },
+    {
+      "id": "M031",
+      "is_first_15_playable": false,
+      "layer": "L3 Sense",
+      "dimension": "📐 Desn",
+      "cost_tag": "[O(R)]",
+      "title": "Unified Typed Omnimodal Bus",
+      "build_contract": "All simulated & `.sensorlog` transducers implement `(id, dim, gear, atp_cost, noise, read)` into flat SoA arena.",
+      "control_falsifier": "Hot-lesion any 1 modality during run -> check survival & stability.",
+      "pass_target": "0 crashes; graceful ≥70%",
+      "prereqs": [
+        "M008",
+        "M021"
+      ]
+    },
+    {
+      "id": "M032",
+      "is_first_15_playable": false,
+      "layer": "L3 Sense",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(V_m)]",
+      "title": "Continuum Skin Strain & Slip Sheet",
+      "build_contract": "Surface mechanoreceptor array encodes stretch `ε`, curvature `κ`, contact pressure, and tangential slip velocity.",
+      "control_falsifier": "Apply sudden load slip to gripped stone vs slip-blind control.",
+      "pass_target": "Grip recovery ≤ 35 ms",
+      "prereqs": [
+        "M022",
+        "M031"
+      ]
+    },
+    {
+      "id": "M033",
+      "is_first_15_playable": false,
+      "layer": "L3 Sense",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(R)]",
+      "title": "Active Saccades & Motion Parallax",
+      "build_contract": "Foveal ray fan + active lateral peering triangulates metric 3D target distance from optic bearing-rate.",
+      "control_falsifier": "Depth-gap jump/reach vs peering-immobilized control.",
+      "pass_target": "Range RMSE ≤ 12%; δ≥0.5",
+      "prereqs": [
+        "M025",
+        "M031"
+      ]
+    },
+    {
+      "id": "M034",
+      "is_first_15_playable": false,
+      "layer": "L3 Sense",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "Bilateral Plume Chemotaxis & Taste",
+      "build_contract": "Paired anterior chemoreceptors compute concentration + arrival-lag gradients in turbulent odor plumes + oral taste.",
+      "control_falsifier": "Turbulent plume source localization vs crossed-antenna sham.",
+      "pass_target": "Source hit ≥ 80% vs ≤25%",
+      "prereqs": [
+        "M017",
+        "M031"
+      ]
+    },
+    {
+      "id": "M035",
+      "is_first_15_playable": false,
+      "layer": "L3 Sense",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(B)]",
+      "title": "Log-Cochlea & Lateral-Line Array",
+      "build_contract": "Log-spaced spectral filterbank + surface hydrodynamic wake array localizing unseen moving agents in darkness.",
+      "control_falsifier": "Dark ambush-predator approach vs deaf/lateral-line-lesioned arm.",
+      "pass_target": "Azimuth MAE ≤ 18°; δ≥0.5",
+      "prereqs": [
+        "M031"
+      ]
+    },
+    {
+      "id": "M036",
+      "is_first_15_playable": false,
+      "layer": "L3 Sense",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(R)]",
+      "title": "ATP-Priced Nocturnal Active Sense",
+      "build_contract": "Active electro-/echolocation pulses engage automatically in dark/turbid zones and silence in lit open water.",
+      "control_falsifier": "Dark obstacle maze vs pulse-disabled & always-on wasteful clones.",
+      "pass_target": "Collisions ≤ 10%; ≥35% ATP save",
+      "prereqs": [
+        "M031",
+        "M035"
+      ]
+    },
+    {
+      "id": "M037",
+      "is_first_15_playable": false,
+      "layer": "L3 Sense",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(1)]",
+      "title": "Topographic Visceral Insula Map",
+      "build_contract": "Dedicated interoceptive bus carries live pressure, 11-pool fuel margins, `pO2`, osmolarity, pH, and cytokines.",
+      "control_falsifier": "Permute visceral channels across organs (`Shuffled` arm).",
+      "pass_target": "Homeostatic survival δ≥0.6",
+      "prereqs": [
+        "M016",
+        "M031"
+      ]
+    },
+    {
+      "id": "M038",
+      "is_first_15_playable": false,
+      "layer": "L3 Sense",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(S²)]",
+      "title": "Földiák Decorrelation & Reafference",
+      "build_contract": "Anti-Hebbian lateral whitening reduces cross-channel redundancy and subtracts self-motion sensory predictions.",
+      "control_falsifier": "Measure pairwise channel correlation & self-motion residual.",
+      "pass_target": "Mean |r_ij| ≤ 0.15; cancel ≥70%",
+      "prereqs": [
+        "M031",
+        "M032"
+      ]
+    },
+    {
+      "id": "M039",
+      "is_first_15_playable": false,
+      "layer": "L3 Sense",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(1)]",
+      "title": "Attenuated In-World Field Senses",
+      "build_contract": "Dipole compass + inverse-distance noisy peer bioelectric/wave sense with strict per-sample ATP debit.",
+      "control_falsifier": "Compare intact navigation/coordination vs temporal-shuffle stream.",
+      "pass_target": "δ_pair ≥ 0.33 vs shuffle=chance",
+      "prereqs": [
+        "M031"
+      ]
+    },
+    {
+      "id": "M040",
+      "is_first_15_playable": false,
+      "layer": "L3 Sense",
+      "dimension": "⏱ Oper",
+      "cost_tag": "[O(1)]",
+      "title": "Immutable `.sensorlog` Replay Ring",
+      "build_contract": "Sandboxed Practice hardware transducer tap writing timestamped `.sensorlog` packets for bit-exact Test replay.",
+      "control_falsifier": "Replay 10,000-tick `.sensorlog` across 2 threads/OSes.",
+      "pass_target": "SHA-256 0-bit diff",
+      "prereqs": [
+        "M006",
+        "M031"
+      ]
+    },
+    {
+      "id": "M041",
+      "is_first_15_playable": false,
+      "layer": "L4 Neural",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(k·E)]",
+      "title": "Packed CSR Event-Driven Spiking Core",
+      "build_contract": "Balanced E/I LIF/AdEx/sLTC sheets in 32-synapse packed `int4`/`b1.58` blocks (`k ≈ 1–4%` active rows, ATP/spike).",
+      "control_falsifier": "Silent vs active metabolic audit + dense-matrix equivalence check.",
+      "pass_target": "k ∈ [1%,4%]; |ΔE| < 1e-12",
+      "prereqs": [
+        "M004",
+        "M005",
+        "M031"
+      ]
+    },
+    {
+      "id": "M042",
+      "is_first_15_playable": false,
+      "layer": "L4 Neural",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(E)]",
+      "title": "Adaptive sLTC / CfC Liquid Constants",
+      "build_contract": "State- and modulator-gated time constants `τ(x,I)` spanning `5 ms` to `60 s` without stiff ODE sub-step blowup.",
+      "control_falsifier": "Multi-timescale cue integration vs fixed-`τ` matched baseline.",
+      "pass_target": "Accuracy lift ≥ +20%; δ≥0.45",
+      "prereqs": [
+        "M041"
+      ]
+    },
+    {
+      "id": "M043",
+      "is_first_15_playable": false,
+      "layer": "L4 Neural",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(N_u)]",
+      "title": "Two-Compartment Apical dCaAP XOR",
+      "build_contract": "Segregated basal drive + apical context calcium plateau solving single-layer nonlinear anti-coincidence/XOR.",
+      "control_falsifier": "Contextual XOR task: intact vs apical-dendrite cut & sham cut.",
+      "pass_target": "XOR Acc ≥ 0.90 vs ≤0.55 cut",
+      "prereqs": [
+        "M041"
+      ]
+    },
+    {
+      "id": "M044",
+      "is_first_15_playable": false,
+      "layer": "L4 Neural",
+      "dimension": "📐 Desn",
+      "cost_tag": "[O(N_u)]",
+      "title": "Peripheral Ganglia & 50% Spike Offload",
+      "build_contract": "Autonomous `int4` CfC limb/gut ganglia survive brain cut AND compliant body offloads `≥50%` central spikes/m (`SOFT08`).",
+      "control_falsifier": "1) Decerebrate survival; 2) Compliant vs stiff `α→0` at equal speed/fail.",
+      "pass_target": "≥50% spike/m save @ ≥speed",
+      "prereqs": [
+        "M024",
+        "M041",
+        "M042"
+      ]
+    },
+    {
+      "id": "M045",
+      "is_first_15_playable": false,
+      "layer": "L4 Neural",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(k·E)]",
+      "title": "Homeostatic iSTDP, BCM & `‖W‖_2` Clamp",
+      "build_contract": "Fast inhibitory STDP + sliding BCM threshold + contractive norm `‖W‖_2 ≤ 0.99` + degenerate path survival.",
+      "control_falsifier": "Randomly ablate `20%` of Ring-1 synapses vs non-homeostatic net.",
+      "pass_target": "0 runaway; ≥75% foraging kept",
+      "prereqs": [
+        "M041"
+      ]
+    },
+    {
+      "id": "M046",
+      "is_first_15_playable": false,
+      "layer": "L4 Neural",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(1)]",
+      "title": "7 Precursor-Limited Neuromodulators",
+      "build_contract": "Dietary precursor-bounded `DA, 5-HT, NE, ACh, Glu, GABA, eCB` + slow peptide bus causally shifting routing.",
+      "control_falsifier": "Clamp/deplete each of 7 channels -> measure preregistered signature.",
+      "pass_target": "7 / 7 directional shifts p_H≤0.05",
+      "prereqs": [
+        "M020",
+        "M041"
+      ]
+    },
+    {
+      "id": "M047",
+      "is_first_15_playable": false,
+      "layer": "L4 Neural",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(k·E)]",
+      "title": "Bounded Eligibility, e-prop & BTSP",
+      "build_contract": "Fixed-ring sparse `pre×post` eligibility (`≤5%` syn) + `e-prop` + one-shot `1–5 s` plateau BTSP place writing.",
+      "control_falsifier": "Delayed-reward T-maze (`3 s` gap) vs zero-trace Hebbian control.",
+      "pass_target": "Solve ≤ 15 trials; δ_pair ≥ 0.5",
+      "prereqs": [
+        "M041",
+        "M046"
+      ]
+    },
+    {
+      "id": "M048",
+      "is_first_15_playable": false,
+      "layer": "L4 Neural",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(N_u)]",
+      "title": "PV+ Gamma Coherence & Delay Tuning",
+      "build_contract": "Gap-junction PV+ interneuron syncytium + adaptive integer axonal delays phase-locking bound features.",
+      "control_falsifier": "Cross-modal binding under distractor noise vs jittered-delay sham.",
+      "pass_target": "PLV ≥ 0.45; bind lift ≥ +18%",
+      "prereqs": [
+        "M041",
+        "M043"
+      ]
+    },
+    {
+      "id": "M049",
+      "is_first_15_playable": false,
+      "layer": "L4 Neural",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(1)]",
+      "title": "SCN Circadian × Adenosine Flip-Flop",
+      "build_contract": "Photoperiod-entrained SCN oscillator × Process-S sleep pressure driving Wake, NREM-SWS, and phasic REM.",
+      "control_falsifier": " Light phase-shift jetlag + constant-dark free-run vs SCN lesion.",
+      "pass_target": "Entrains ≤ 3 d; period 24±1h",
+      "prereqs": [
+        "M041",
+        "M046"
+      ]
+    },
+    {
+      "id": "M050",
+      "is_first_15_playable": false,
+      "layer": "L4 Neural",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(E)]",
+      "title": "Size-Scaled NREM SHY & Pruning",
+      "build_contract": "Slow-wave multiplicative weight renormalization & complement pruning scaled proportionally to current synapse count.",
+      "control_falsifier": "Sleep-deprived clone vs NREM-permitted clone across 3 diurnal cycles.",
+      "pass_target": "Weight norm CV ≤ 10%; +25% ret",
+      "prereqs": [
+        "M045",
+        "M049"
+      ]
+    },
+    {
+      "id": "M051",
+      "is_first_15_playable": false,
+      "layer": "L5 Memory",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(D)]",
+      "title": "Theta-Gamma 4-Slot Working Memory",
+      "build_contract": "Phase-multiplexed oscillatory buffer + glial calcium bridge holding `4–7` ordered items across `10 s` silent gaps.",
+      "control_falsifier": "Ordered serial recall + 5th/8th item overload capacity curve.",
+      "pass_target": "≥85% @ 4 items; predictable drop",
+      "prereqs": [
+        "M048"
+      ]
+    },
+    {
+      "id": "M052",
+      "is_first_15_playable": false,
+      "layer": "L5 Memory",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(k·E)]",
+      "title": "Fusi Metaplastic Cascade Retention",
+      "build_contract": "Discrete biochemical synapse depth states yielding power-law retention across sequential Task A -> B -> C training.",
+      "control_falsifier": "Task-A retention after Task-B/C vs single-state plastic baseline.",
+      "pass_target": "Task-A LCB_95% > -0.05; δ≥0.5",
+      "prereqs": [
+        "M047",
+        "M050"
+      ]
+    },
+    {
+      "id": "M053",
+      "is_first_15_playable": false,
+      "layer": "L5 Memory",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(k·E)]",
+      "title": "2% SDR Expansion & Configural XOR",
+      "build_contract": "Kenyon-inspired `2%` k-WTA sparse expansion + fan-in normalization solving negative patterning (`A+, B+, AB-`).",
+      "control_falsifier": "Configural `AB-` discrimination vs dense linear readout baseline.",
+      "pass_target": "AB- Acc ≥ 0.88 vs ≤0.52 linear",
+      "prereqs": [
+        "M041",
+        "M047"
+      ]
+    },
+    {
+      "id": "M054",
+      "is_first_15_playable": false,
+      "layer": "L5 Memory",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(M·D)]",
+      "title": "Modern Hopfield + VSA CA3 Recall",
+      "build_contract": "Log-sum-exp continuous Hopfield + algebraic VSA `(Place ⊗ Cue ⊗ Payoff)` completing `50%`-masked episodes.",
+      "control_falsifier": "Cue completion at `50%` bit/feature occlusion vs Hopfield lesion.",
+      "pass_target": "Cosine ≥ 0.90 vs ≤0.45 lesion",
+      "prereqs": [
+        "M051",
+        "M053"
+      ]
+    },
+    {
+      "id": "M055",
+      "is_first_15_playable": false,
+      "layer": "L5 Memory",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(M·D)]",
+      "title": "Prioritized NREM & Counterfactual REM",
+      "build_contract": "NREM replays high-TD-error transitions; REM synthesizes novel trajectory recombinations for zero-shot shortcutting.",
+      "control_falsifier": "Detour shortcut test post-sleep vs shuffled-replay sleep control.",
+      "pass_target": "Zero-shot shortcut ≥ 75%; δ≥0.45",
+      "prereqs": [
+        "M050",
+        "M054"
+      ]
+    },
+    {
+      "id": "M056",
+      "is_first_15_playable": false,
+      "layer": "L5 Memory",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "Perceptual & REM Reality Monitoring",
+      "build_contract": "`HOT-1` source tag discriminates real sensory experience counts from REM counterfactual uncertainty (`N45`).",
+      "control_falsifier": "Inject unvisited high-payoff REM rollout -> test morning certainty.",
+      "pass_target": "False-visit rate ≤ 5%; AUROC≥0.85",
+      "prereqs": [
+        "M055"
+      ]
+    },
+    {
+      "id": "M057",
+      "is_first_15_playable": false,
+      "layer": "L5 Memory",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(D)]",
+      "title": "Kamin Blocking & Conditioned Inhib.",
+      "build_contract": "Competitive prediction-error update exhibits Kamin blocking (`A+` blocks `B` in `AB+`), extinction, and spontaneous recovery.",
+      "control_falsifier": "Classic 2-stage Kamin blocking protocol vs non-competitive Hebbian.",
+      "pass_target": "Blocked cue V_B ≤ 0.25·V_ctrl",
+      "prereqs": [
+        "M047",
+        "M053"
+      ]
+    },
+    {
+      "id": "M058",
+      "is_first_15_playable": false,
+      "layer": "L5 Memory",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(K)]",
+      "title": "Latent Regime Context Switching",
+      "build_contract": "Unexpected-surprise (`NE`) detector spawns/recalls latent context slots upon abrupt world-rule reversals without erasure.",
+      "control_falsifier": "Repeated A <-> B rule reversals vs single-context learner.",
+      "pass_target": "Re-adapt ≤ 2 trials vs ≥12",
+      "prereqs": [
+        "M046",
+        "M054"
+      ]
+    },
+    {
+      "id": "M059",
+      "is_first_15_playable": false,
+      "layer": "L5 Memory",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(D)]",
+      "title": "Toroidal Grid & 45-Tick Permanence",
+      "build_contract": "Continuous hex/ring attractor path integration + landmark phase reset + occluded moving-prey trajectory tracking.",
+      "control_falsifier": "Track prey behind opaque barrier for `45` Gear-1 ticks (`225 ms+`).",
+      "pass_target": "Intercept err ≤ 1.5 BL; δ≥0.5",
+      "prereqs": [
+        "M033",
+        "M054"
+      ]
+    },
+    {
+      "id": "M060",
+      "is_first_15_playable": false,
+      "layer": "L5 Memory",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(D)]",
+      "title": "Memory Reconsolidation & Checkpoint",
+      "build_contract": "Safe reminder labilizes outdated fear trace (`N19`); ATP-paid `<64 KB` cortical save restores post-trauma (`N15`).",
+      "control_falsifier": "Trauma shock corrupting policy -> rollback vs disabled-save arm.",
+      "pass_target": "100% Ring-1 hash / ≥85% skill",
+      "prereqs": [
+        "M006",
+        "M052"
+      ]
+    },
+    {
+      "id": "M061",
+      "is_first_15_playable": false,
+      "layer": "L6 Exec",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(M_m)]",
+      "title": "Global Workspace & Lags 2–5 Blink",
+      "build_contract": "Up-tree tournament ignites global down-tree broadcast (`K_ws` slots), exhibiting **lags 2–5 blink with lag-1 sparing**.",
+      "control_falsifier": "Rapid dual-target stream (`T1, T2`) across lags 1..8 + hub lesion.",
+      "pass_target": "Lag 2–5 drop ≥25%; |Lag1-8|≤10%",
+      "prereqs": [
+        "M048",
+        "M051"
+      ]
+    },
+    {
+      "id": "M062",
+      "is_first_15_playable": false,
+      "layer": "L6 Exec",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(M_m)]",
+      "title": "Multiplicative Urgency-Gated EFE",
+      "build_contract": "Expected-free-energy arbiter scales epistemic curiosity by `σ((TTC - TTC_crit)/τ)` so low-fuel agents prioritize food.",
+      "control_falsifier": "High-novelty decoy trap vs food patch at `20%` vs `90%` reserves.",
+      "pass_target": "Starve rate ≤ 3% vs ≥45% add.",
+      "prereqs": [
+        "M015",
+        "M061"
+      ]
+    },
+    {
+      "id": "M063",
+      "is_first_15_playable": false,
+      "layer": "L6 Exec",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(D)]",
+      "title": "Endogenous & Social Attention Schema",
+      "build_contract": "`AST-1` forward model forecasts own spotlight transitions and infers conspecific gaze obstruction/targets.",
+      "control_falsifier": "Step attentional distractor + peer visual-occlusion competition.",
+      "pass_target": "Spotlight MSE -35%; gaze δ≥0.4",
+      "prereqs": [
+        "M033",
+        "M061"
+      ]
+    },
+    {
+      "id": "M064",
+      "is_first_15_playable": false,
+      "layer": "L6 Exec",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(D)]",
+      "title": "Calibrated HOT Confidence Opt-Out",
+      "build_contract": "`HOT-2/3` reliability monitor achieves low calibration error and triggers scan/opt-out on ambiguous high-loss traps.",
+      "control_falsifier": "Variable-SNR hazard discrimination with safe low-payoff opt-out.",
+      "pass_target": "ECE ≤ 0.08; survival +30% vs blind",
+      "prereqs": [
+        "M056",
+        "M061"
+      ]
+    },
+    {
+      "id": "M065",
+      "is_first_15_playable": false,
+      "layer": "L6 Exec",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(G_p)]",
+      "title": "0-Trial Outcome Devaluation Arbiter",
+      "build_contract": "Model-based tree immediately suppresses actions toward newly sated/poisoned outcomes before re-experiencing action.",
+      "control_falsifier": "Offline LiCl-like outcome devaluation vs dorsolateral habit clone.",
+      "pass_target": "0-trial press drop ≥ 65%; δ≥0.5",
+      "prereqs": [
+        "M017",
+        "M062"
+      ]
+    },
+    {
+      "id": "M066",
+      "is_first_15_playable": false,
+      "layer": "L6 Exec",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(G_p²)]",
+      "title": "Riemannian Danger-Geodesic Planner",
+      "build_contract": "Plans trajectories on learned latent graph weighted by metric harm cost `d_s·(1 + λ·p_harm)`.",
+      "control_falsifier": "Shortest-path lava/predator corridor vs longer safe detour.",
+      "pass_target": "Hazard damage ≤ 0.3× greedy",
+      "prereqs": [
+        "M059",
+        "M065"
+      ]
+    },
+    {
+      "id": "M067",
+      "is_first_15_playable": false,
+      "layer": "L6 Exec",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(G_p)]",
+      "title": "Counterfactual Regret & Subgoals",
+      "build_contract": "Evaluates unchosen branch counterfactuals to accelerate policy switch and identifies graph-bottleneck doorways.",
+      "control_falsifier": "Multi-room bottleneck maze + suboptimal-arm counterfactual cue.",
+      "pass_target": "Steps-to-goal ≤ 0.55× flat RL",
+      "prereqs": [
+        "M066"
+      ]
+    },
+    {
+      "id": "M068",
+      "is_first_15_playable": false,
+      "layer": "L6 Exec",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(1)]",
+      "title": "Pre-Motor Visceral 'Free Won't' Veto",
+      "build_contract": "Hyperdirect pre-execution check aborts motor commands within `50 ms` if forward visceral model predicts lethal breach.",
+      "control_falsifier": "Lure over sharp hazard when coelomic integrity `< 35%` vs sham veto.",
+      "pass_target": "Veto latency ≤ 50ms; death -70%",
+      "prereqs": [
+        "M028",
+        "M061"
+      ]
+    },
+    {
+      "id": "M069",
+      "is_first_15_playable": false,
+      "layer": "L6 Exec",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(1)]",
+      "title": "Unlearnable-Noise Humility Gate",
+      "build_contract": "Online entropy/runs test flags pure-chance (`I(X;Y) ≈ 0`) channels, halting active-sense ATP & synaptic churn.",
+      "control_falsifier": "50/50 Bernoulli decoy lever alongside learnable patch.",
+      "pass_target": "Noise Δw & ATP ≤ 0.25× naive",
+      "prereqs": [
+        "M007",
+        "M064"
+      ]
+    },
+    {
+      "id": "M070",
+      "is_first_15_playable": false,
+      "layer": "L6 Exec",
+      "dimension": "📐 Desn",
+      "cost_tag": "[O(k·E)]",
+      "title": "Ring-0 Guarded Tokenless WSE-12",
+      "build_contract": "All 10 `WSE-OP` operators live with Tier-0 `‖W‖_2 ≤ 0.99` guard, `<16 KB` diff, bit-exact rollback, and `Ring-0` write trap.",
+      "control_falsifier": "Attempt endogenous `Ring-0` edit + norm-overflow edit + rollback.",
+      "pass_target": "100% Ring-0 blocked; 0-bit undo",
+      "prereqs": [
+        "M006",
+        "M045",
+        "M064"
+      ]
+    },
+    {
+      "id": "M071",
+      "is_first_15_playable": false,
+      "layer": "L7 Self",
+      "dimension": "🪜 Ordr",
+      "cost_tag": "[O(1)]",
+      "title": "4-Timescale Affective Architecture",
+      "build_contract": "Causally nested fast emotions (`<5s`), peptide moods (`min`), peer attitudes (`hours`), and heritable temperament.",
+      "control_falsifier": "Perturb each timescale + compare vs flat scalar-reward ablation.",
+      "pass_target": "4 distinct τ bands; δ_pair ≥ 0.4",
+      "prereqs": [
+        "M046",
+        "M062"
+      ]
+    },
+    {
+      "id": "M072",
+      "is_first_15_playable": false,
+      "layer": "L7 Self",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "Context-Gated Play, Care & Defense",
+      "build_contract": "Surplus-ATP juvenile play, kin-distress caregiving, toxin disgust, and immediate play suppression under threat/fasting.",
+      "control_falsifier": "Introduce predator looming or drop stores `<30%` during play.",
+      "pass_target": "Play drops ≥ 95% within 200 ms",
+      "prereqs": [
+        "M071"
+      ]
+    },
+    {
+      "id": "M073",
+      "is_first_15_playable": false,
+      "layer": "L7 Self",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(D)]",
+      "title": "Efference-Copy Self-Recognition (`AE-2`)",
+      "build_contract": "Zero-oracle contingent sensorimotor forward model distinguishes own limb/reflection from delayed or peer motion.",
+      "control_falsifier": "Contingent mirror/shadow mark assay vs `250 ms`-delayed sham.",
+      "pass_target": "Self-contingent d' ≥ 1.8",
+      "prereqs": [
+        "M038",
+        "M063"
+      ]
+    },
+    {
+      "id": "M074",
+      "is_first_15_playable": false,
+      "layer": "L7 Self",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(D)]",
+      "title": "Trajectory-Curvature & Glitch Caution",
+      "build_contract": "High hidden-state curvature `κ(t)` and visceral enthalpy-prediction residuals trigger braking and active re-scan.",
+      "control_falsifier": "Enter perturbed-physics / zero-calorie anomaly zone vs blind clone.",
+      "pass_target": "Brake latency ≤ 3 steps; δ≥0.45",
+      "prereqs": [
+        "M018",
+        "M064"
+      ]
+    },
+    {
+      "id": "M075",
+      "is_first_15_playable": false,
+      "layer": "L7 Self",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "Sandboxed Physical Lever Mastery",
+      "build_contract": "Discovers rate-limited in-world physical mechanisms (stone dams, shade canopies) with `0` host/DOM/FS access.",
+      "control_falsifier": "Security sandbox escape fuzzing + in-world lever utility test.",
+      "pass_target": "0 escapes; lever lift δ ≥ 0.45",
+      "prereqs": [
+        "M010",
+        "M066"
+      ]
+    },
+    {
+      "id": "M076",
+      "is_first_15_playable": false,
+      "layer": "L7 Self",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(D)]",
+      "title": "Metric-Preconditioned & Winding State",
+      "build_contract": "Diagonal Fisher/QGT natural-gradient update + integer winding invariant preventing micro-noise mood chatter.",
+      "control_falsifier": "Noisy non-stationary tracking vs unpreconditioned Euclidean step.",
+      "pass_target": "Chatter flips -60%; MSE -20%",
+      "prereqs": [
+        "M047",
+        "M071"
+      ]
+    },
+    {
+      "id": "M077",
+      "is_first_15_playable": false,
+      "layer": "L7 Self",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(k·E)]",
+      "title": "Salience-Ordered Famine Triage (`N100`)",
+      "build_contract": "Phase-III energy crisis down-clocks associative spheres (`N94`) and sheds trivia tags before core survival engrams.",
+      "control_falsifier": "Severe fast + refeed recovery vs random-synapse-drop control.",
+      "pass_target": "Core skill ≥ 85% vs ≤40% rand",
+      "prereqs": [
+        "M013",
+        "M052"
+      ]
+    },
+    {
+      "id": "M078",
+      "is_first_15_playable": false,
+      "layer": "L7 Self",
+      "dimension": "⚙ Comp",
+      "cost_tag": "[O(N_u)]",
+      "title": "Forked-Snapshot Perturbational `PCI*`",
+      "build_contract": "Computes Lempel-Ziv spatiotemporal response complexity across forked snapshots (`Wake vs NREM-SWS vs Cut`).",
+      "control_falsifier": "24 paired seeds across Wake, SWS, Saturated, and Severed states.",
+      "pass_target": "PCI*_W ≥ 0.35; W-SWS ≥ 0.12",
+      "prereqs": [
+        "M006",
+        "M049",
+        "M061"
+      ]
+    },
+    {
+      "id": "M079",
+      "is_first_15_playable": false,
+      "layer": "L7 Self",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(N_u)]",
+      "title": "Markov Blanket & Traveling Waves",
+      "build_contract": "Conditional sensory/active blanket autonomy (`I(Int;Ext|Blanket)` reduction) + coherent cortical wave propagation.",
+      "control_falsifier": "Topography-scrambled control vs intact sheet wave speed/PLV.",
+      "pass_target": "Wave R² ≥ 0.65 vs ≤0.15 scram",
+      "prereqs": [
+        "M048",
+        "M073"
+      ]
+    },
+    {
+      "id": "M080",
+      "is_first_15_playable": false,
+      "layer": "L7 Self",
+      "dimension": "🏁 Stag",
+      "cost_tag": "[Suite]",
+      "title": "Controlled Butlin-14 + F10 Scorecard",
+      "build_contract": "Evaluates all `14` Butlin indicators + `F1–F10` profile across Intact, Passive, Shuffled, Targeted & Sham lesions.",
+      "control_falsifier": "Locked `N ≥ 24..64` seeds + exact Wilcoxon + Holm FWER `α ≤ 0.05`.",
+      "pass_target": "14/14 p_Holm ≤ 0.05 & δ ≥ 0.33",
+      "prereqs": [
+        "M061",
+        "M064",
+        "M073",
+        "M078"
+      ]
+    },
+    {
+      "id": "M081",
+      "is_first_15_playable": false,
+      "layer": "L8 Onto",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(Cells)]",
+      "title": "Yolk-Conserved Cleavage & Adhesion",
+      "build_contract": "Single yolk-funded zygote divides via GRN + Steinberg differential adhesion + apoptosis into multi-chamber soma/brain.",
+      "control_falsifier": "Perturb adhesion/GRN gene + audit zygote-to-hatchling `FP64` kJ.",
+      "pass_target": "|ΔE| < 1e-12; sort ARI ≥ 0.80",
+      "prereqs": [
+        "M011",
+        "M021"
+      ]
+    },
+    {
+      "id": "M082",
+      "is_first_15_playable": false,
+      "layer": "L8 Onto",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(k·E)]",
+      "title": "Critical-Period Overgrowth & Prune",
+      "build_contract": "Juvenile synaptogenesis overshoot refined by early sensory statistics and size-scaled NREM complement pruning.",
+      "control_falsifier": "Early monocular/plume deprivation vs normal juvenile rearing.",
+      "pass_target": "Selectivity d' ≥ 1.5; -30% wires",
+      "prereqs": [
+        "M050",
+        "M081"
+      ]
+    },
+    {
+      "id": "M083",
+      "is_first_15_playable": false,
+      "layer": "L8 Onto",
+      "dimension": "🏁 Stag",
+      "cost_tag": "[O(1)]",
+      "title": "Kleiber M^0.75 Allometry & Stages",
+      "build_contract": "Basal metabolic rate scales across `Embryo -> Larva -> Adult` as `B ∝ M^(0.75 ± 0.05)` across `≥ 8×` mass range.",
+      "control_falsifier": "Log-log regression of basal `kJ/s` vs mass `M` vs `M^1.0` mutant.",
+      "pass_target": "Slope ∈ [0.70, 0.80]; R² ≥ 0.95",
+      "prereqs": [
+        "M012",
+        "M081"
+      ]
+    },
+    {
+      "id": "M084",
+      "is_first_15_playable": false,
+      "layer": "L8 Onto",
+      "dimension": "🏁 Stag",
+      "cost_tag": "[O(V_m)]",
+      "title": "Blackiston Metamorphosis Retention",
+      "build_contract": "Larva replaces `≥ 80%` somatic muscle/motor map during pupation yet retains conditioned toxin-odor aversion (`N89`).",
+      "control_falsifier": "Blackiston 2008 paradigm vs naive adult & scrambled-CA3 pupa.",
+      "pass_target": "Adult avoid ≥ 0.70 vs ≤0.20 ctrl",
+      "prereqs": [
+        "M017",
+        "M054",
+        "M081"
+      ]
+    },
+    {
+      "id": "M085",
+      "is_first_15_playable": false,
+      "layer": "L8 Onto",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(Cells)]",
+      "title": "Bioelectric `V_mem` Polarity & Molt",
+      "build_contract": "Gap-junction voltage gradient guides anterior/posterior blastema regeneration; armored morphs survive soft ecdysis.",
+      "control_falsifier": "Amputate posterior lobe with intact vs clamped `V_mem` gradient.",
+      "pass_target": "Correct polarity ≥ 90% vs ≤30%",
+      "prereqs": [
+        "M027",
+        "M081"
+      ]
+    },
+    {
+      "id": "M086",
+      "is_first_15_playable": false,
+      "layer": "L8 Onto",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(1)]",
+      "title": "Cryptobiotic Vitrification Survival",
+      "build_contract": "Pre-drought trehalose vitrification drops metabolic burn `< 2%` basal and restores viability + memory upon rehydration.",
+      "control_falsifier": "10,000-s desiccation freeze vs vitrification-lesioned clone.",
+      "pass_target": "Revive ≥ 90% vs 0% lesion",
+      "prereqs": [
+        "M029",
+        "M052"
+      ]
+    },
+    {
+      "id": "M087",
+      "is_first_15_playable": false,
+      "layer": "L8 Onto",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(1)]",
+      "title": "Disposable-Soma Senescence Trade-Off",
+      "build_contract": "Heritable ATP allocation split between somatic repair and early fecundity generates Pareto lifespan-reproduction front.",
+      "control_falsifier": "Compare high-repair vs high-fecundity genotypes across niches.",
+      "pass_target": "Spearman ρ(fec, span) ≤ -0.55",
+      "prereqs": [
+        "M015",
+        "M081"
+      ]
+    },
+    {
+      "id": "M088",
+      "is_first_15_playable": false,
+      "layer": "L8 Onto",
+      "dimension": "🌊 Proc",
+      "cost_tag": "[O(G)]",
+      "title": "Stress Evolvability & F1 Thrift Mark",
+      "build_contract": "Chronic cortisol elevates canalized germline variance; maternal famine sets `1–2` gen reversible thrift mark (`N48`).",
+      "control_falsifier": "F1 famine survival + F3 washout check vs non-epigenetic clone.",
+      "pass_target": "F1 span +25%; F3 washout <5%",
+      "prereqs": [
+        "M013",
+        "M081"
+      ]
+    },
+    {
+      "id": "M089",
+      "is_first_15_playable": false,
+      "layer": "L8 Onto",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "Recombination & Zahavi/MHC Mate Choice",
+      "build_contract": "Meiotic crossover + ATP-honest condition display + MHC dissimilarity avoidance preventing inbred depression.",
+      "control_falsifier": "Choice test: replete outbred vs depleted or sibling suitor.",
+      "pass_target": "Outbred replete pref ≥ 0.72",
+      "prereqs": [
+        "M020",
+        "M081"
+      ]
+    },
+    {
+      "id": "M090",
+      "is_first_15_playable": false,
+      "layer": "L8 Onto",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(1)]",
+      "title": "Compensated Nursing & Baldwin Effect",
+      "build_contract": "Maternal-to-juvenile `FP64` lactation (`|ΔE|<1e-12`), Trivers weaning transition, and `≥20`-gen Baldwin assimilation.",
+      "control_falsifier": "Audit parent+offspring kJ sum + innate trial-to-learn at Gen 25.",
+      "pass_target": "|ΔE|/(E0+Ein)<1e-12; -40% trials",
+      "prereqs": [
+        "M004",
+        "M082",
+        "M089"
+      ]
+    },
+    {
+      "id": "M091",
+      "is_first_15_playable": false,
+      "layer": "L9 Eco",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(N+C)]",
+      "title": "`O(N_pop+C_pairs)` Closed Biosphere",
+      "build_contract": "Uniform spatial-hash collisions, solar primary growth, waste gardens, carcass lysis, and dome-wide `FP64` closure.",
+      "control_falsifier": "Scale `N_pop` `25 -> 200` at constant density + audit 11-pool kJ.",
+      "pass_target": "Slope ≤ 1.15× linear; <1e-12",
+      "prereqs": [
+        "M004",
+        "M020",
+        "M022"
+      ]
+    },
+    {
+      "id": "M092",
+      "is_first_15_playable": false,
+      "layer": "L9 Eco",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "ATP-Honest Calls & Dialect Divergence",
+      "build_contract": "Proportional-ATP vocal/chromatophore signaling, observational foraging, and allopatric group dialect separation.",
+      "control_falsifier": "Zero-cost bluff mutant invasion test + 2-island dialect classifier.",
+      "pass_target": "Bluff extinct; dialect Acc ≥ 0.80",
+      "prereqs": [
+        "M035",
+        "M091"
+      ]
+    },
+    {
+      "id": "M093",
+      "is_first_15_playable": false,
+      "layer": "L9 Eco",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "Kin Alarm, Trophallaxis & Reciprocity",
+      "build_contract": "MHC-gated alarm calls, caloric regurgitation to starving kin/reciprocators, and chronic-defector boycott (`N60`).",
+      "control_falsifier": "Iterated sharing with reciprocator vs 100%-defector clone.",
+      "pass_target": "Defector share drops ≤ 15%",
+      "prereqs": [
+        "M089",
+        "M092"
+      ]
+    },
+    {
+      "id": "M094",
+      "is_first_15_playable": false,
+      "layer": "L9 Eco",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(1)]",
+      "title": "Elder Demonstration & Sentinel Sleep",
+      "build_contract": "Experienced adult slows actions for naive young (`N55`); huddled clusters stagger circadian phase for sentinel watch.",
+      "control_falsifier": "Nocturnal predator raids on staggered cluster vs synchronous-sleep.",
+      "pass_target": "Ambush mortality ≤ 0.60× sync",
+      "prereqs": [
+        "M049",
+        "M092"
+      ]
+    },
+    {
+      "id": "M095",
+      "is_first_15_playable": false,
+      "layer": "L9 Eco",
+      "dimension": "🎯 Func",
+      "cost_tag": "[O(N+C)]",
+      "title": "Conformable Tool Use & Spoilage Cache",
+      "build_contract": "Soft grip displaces barrier stones to unlock recessed caches; episodic age tracking skips rotted caches (`N76`).",
+      "control_falsifier": "Recessed stone-blocked cache + fresh-vs-spoiled retrieval test.",
+      "pass_target": "Unlock ≥ 80%; fresh pick ≥ 85%",
+      "prereqs": [
+        "M023",
+        "M054",
+        "M066"
+      ]
+    },
+    {
+      "id": "M096",
+      "is_first_15_playable": false,
+      "layer": "L9 Eco",
+      "dimension": "🪜 Ordr",
+      "cost_tag": "[O(N+C)]",
+      "title": "Swarm Gradient Pooling & Zooid Castes",
+      "build_contract": "Collective threat blanket, distributed noisy-gradient pooling (`N57`), slime corridors, and optional colonial zooids.",
+      "control_falsifier": "Noisy moving plume tracking: 16-agent swarm vs 16 solo clones.",
+      "pass_target": "Swarm RMSE ≤ 0.65× solo",
+      "prereqs": [
+        "M026",
+        "M091"
+      ]
+    },
+    {
+      "id": "M097",
+      "is_first_15_playable": false,
+      "layer": "L9 Eco",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(N+C)]",
+      "title": "3-Guild Food Web & Zoopharmacognosy",
+      "build_contract": "Persistent primary patches, grazers, predators, manipulative parasites, and learned bitter medicinal self-cure.",
+      "control_falsifier": "50,000-s 3-guild coexistence + infected medicinal-patch choice.",
+      "pass_target": "3 guilds > 0 @ 50ks; load -60%",
+      "prereqs": [
+        "M018",
+        "M020",
+        "M091"
+      ]
+    },
+    {
+      "id": "M098",
+      "is_first_15_playable": false,
+      "layer": "L9 Eco",
+      "dimension": "🔄 Syst",
+      "cost_tag": "[O(N+C)]",
+      "title": "Daisyworld Albedo, Bridges & QD Map",
+      "build_contract": "Biotic albedo thermal buffering, enthalpy-exact archipelago migration, and MAP-Elites guild illumination.",
+      "control_falsifier": "Solar luminosity ramp (`0.8–1.2×`) + cross-dome migration kJ audit.",
+      "pass_target": "ΔT_core ≤ 0.5× barren; <1e-12",
+      "prereqs": [
+        "M029",
+        "M091"
+      ]
+    },
+    {
+      "id": "M099",
+      "is_first_15_playable": false,
+      "layer": "L10 Ops",
+      "dimension": "⏱ Oper",
+      "cost_tag": "[O(1)]",
+      "title": "19-Tab SeqLock Center & Governor Gate",
+      "build_contract": "`SharedArrayBuffer` 3-retry `SeqLock`, 19 tabs, decoupled lossless export, and contiguous render-only Tier-1 Governor.",
+      "control_falsifier": "10,000 Tier-1 ticks: all 19 tabs open + exporting vs headless.",
+      "pass_target": "SHA-256 0-bit diff; ≤16.7ms",
+      "prereqs": [
+        "M006",
+        "M091"
+      ]
+    },
+    {
+      "id": "M100",
+      "is_first_15_playable": false,
+      "layer": "L10 Ops",
+      "dimension": "🏁 Stag",
+      "cost_tag": "[Gate]",
+      "title": "Unified 825-Check & 13-Gate CI Sign-Off",
+      "build_contract": "Single headless CI command verifying `.git`, 5 mutants, Tier budgets, `1e-12` ledger, Holm FWER, and provenance.",
+      "control_falsifier": "Inject any 1 mutant, leak, or unprobed format -> CI exit code.",
+      "pass_target": "13 / 13 gates pass; 0 leaks",
+      "prereqs": [
+        "M010",
+        "M070",
+        "M080",
+        "M090",
+        "M099"
+      ]
+    }
+  ],
+  "releaseGates": [
+    {
+      "gate_id": "GATE-01",
+      "status": "☐ Not Yet",
+      "name": "Standalone Git & Burn-on-Fail Seed Firewall",
+      "criterion": "Healthy `.git` object store (`HEAD` SHA), disjoint Practice/Tuning/Test seeds, 0 test-seed literals in creature code."
+    },
+    {
+      "gate_id": "GATE-02",
+      "status": "☐ Not Yet",
+      "name": "10,000-Tick Zero-Alloc SoA & Tier RAM Fit",
+      "criterion": "`0` heap allocs, `0` `BigInt` boxes, `0` WASM `memory.grow`, and `0` lossless-ring drops across `10,000` ticks within Tier RAM."
+    },
+    {
+      "gate_id": "GATE-03",
+      "status": "☐ Not Yet",
+      "name": "11-Pool FP64 First-Law & Second-Law Closure",
+      "criterion": "`|ΔE| / (E_0 + E_in,cum) < 1e-12`, `ΔE_diss_num ≥ -1e-15`, and `0` heat-to-ATP backflow across organism + dome."
+    },
+    {
+      "gate_id": "GATE-04",
+      "status": "☐ Not Yet",
+      "name": "5 Anti-LARP Mutants (`Leaky-2e-11..Shuffled`)",
+      "criterion": "`Leaky (-2e-11), Cosmetic, Oracle, Frozen, Shuffled` negative mutants `100%` automatically caught & rejected."
+    },
+    {
+      "gate_id": "GATE-05",
+      "status": "☐ Not Yet",
+      "name": "Wet Chemoton, Antithetic & 3-Phase Fasting",
+      "criterion": "Gánti `A/T/pV_n` closure, positive-orthant antithetic `|e_ss| < 1%`, and `≥1.6×` ketone protein-sparing survival."
+    },
+    {
+      "gate_id": "GATE-06",
+      "status": "☐ Not Yet",
+      "name": "XPBD Soft Hydrostat & Passive Compliance",
+      "criterion": "`|ΔV|/V_0 < 1%`, `0` impact `NaN`s, `≥90%` narrow-crevice pass, and `≥1.8×` 0-brain uneven-ramp distance (`M024`)."
+    },
+    {
+      "gate_id": "GATE-07",
+      "status": "☐ Not Yet",
+      "name": "Packed Multi-Precision Brain & 50% Offload",
+      "criterion": "Peripheral `int4` ganglia survive brain cut; `S2S` bridges verified; `≥50%` neural spikes/m offload at equal speed (`M044`)."
+    },
+    {
+      "gate_id": "GATE-08",
+      "status": "☐ Not Yet",
+      "name": "Controlled Multi-Arm & Holm-Bonferroni FWER",
+      "criterion": "Power-sized `N ≥ 24..120`, Sham-Lesion + Competent Baseline, exact Wilcoxon `p_Holm ≤ 0.05` (FWER), `δ_pair ≥ 0.33`, `LCB_95% > -Δ_NI`."
+    },
+    {
+      "gate_id": "GATE-09",
+      "status": "☐ Not Yet",
+      "name": "Ring-0 Immutable Tokenless WSE-12 Rollback",
+      "criterion": "`‖W‖_2 ≤ 0.99` Tier-0 guard, `<16 KB` edit diff, domain-scoped `0-bit` rollback hash, and hardware-read-only `Ring-0`."
+    },
+    {
+      "gate_id": "GATE-10",
+      "status": "☐ Not Yet",
+      "name": "Ontogeny, Blackiston Metamorphosis & Heredity",
+      "criterion": "Yolk-conserved cleavage (`<1e-12`), Kleiber `M^0.75`, and `≥70%` adult toxin-odor retention after `≥80%` muscle remap (`M084`)."
+    },
+    {
+      "gate_id": "GATE-11",
+      "status": "☐ Not Yet",
+      "name": "10,000-Tick Observer Independence & Governor",
+      "criterion": "Tier-1 `UI-open + exporting == headless` SHA-256 hash (`0` bit diff) + contiguous Governor holding `T_frame(Tier)`."
+    },
+    {
+      "gate_id": "GATE-12",
+      "status": "☐ Not Yet",
+      "name": "100% Clean-Room Non-Copy Originality",
+      "criterion": "Zero copied external 3D meshes, body silhouettes, sprites, connectome dumps, or source files."
+    },
+    {
+      "gate_id": "GATE-13",
+      "status": "☐ Not Yet",
+      "name": "Provenance, Citation & Errata Audit Closure",
+      "criterion": "All primary citations (`CIT-01..15`), backend capability manifests, and `ALF-001..092` + `Parts A–K` closure checks green."
+    }
+  ],
+  "checklistCount": 825
+}

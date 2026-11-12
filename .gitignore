@@ -1,0 +1,9 @@
+node_modules/
+dist/
+artifacts/
+*.log
+*.alifebin
+*.cpuprofile
+test-results/
+playwright-report/
+.DS_Store
