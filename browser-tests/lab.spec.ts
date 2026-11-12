@@ -260,13 +260,24 @@ test('9 Suites (825 Checks: 14 Butlin, 10 Frameworks, 25 CQM, 100 Freak, 500 Lif
   await expect(page.locator('#world-hash-line')).toContainText('Frame 0');
   await page.locator('#world-step-50').click();
   await expect(page.locator('#world-hash-line')).toContainText('Frame 50');
-  const hashLine = (await page.locator('#world-hash-line').textContent()) ?? '';
-  const match = /First-Law \|ΔE\|=([0-9.eE+-]+)/.exec(hashLine);
-  expect(match).toBeTruthy();
-  expect(Number(match![1])).toBeLessThan(1e-12);
+  const hashLine50 = (await page.locator('#world-hash-line').textContent()) ?? '';
+  const match50 = /First-Law \|ΔE\|=([0-9.eE+-]+)/.exec(hashLine50);
+  expect(match50).toBeTruthy();
+  expect(Number(match50![1])).toBeLessThan(1e-12);
   await expect(page.locator('#world-events-list')).toContainText('squeezed_crevice');
-  await expect(page.locator('#world-events-list')).toContainText('learned_garcia_aversion');
+  await expect(page.locator('#world-events-list')).toContainText('sampled_toxic_berry');
+  // Real-time visceral physics: at 2.5s (Frame 50), slow GI lumen->portal trace has NOT yet induced aversion!
+  await expect(page.locator('#world-events-list')).not.toContainText('learned_garcia_aversion');
+
+  // Advance +1,600 frames (80s real simulated time = 1,650 frames total) to verify real-time 15s enthalpy audit & slow GI aversion
+  await page.locator('#world-step-1600').click();
+  await expect(page.locator('#world-hash-line')).toContainText('Frame 1650');
+  const hashLine1650 = (await page.locator('#world-hash-line').textContent()) ?? '';
+  const match1650 = /First-Law \|ΔE\|=([0-9.eE+-]+)/.exec(hashLine1650);
+  expect(match1650).toBeTruthy();
+  expect(Number(match1650![1])).toBeLessThan(1e-12);
   await expect(page.locator('#world-events-list')).toContainText('audited_sweet_decoy');
+  await expect(page.locator('#world-events-list')).toContainText('learned_garcia_aversion');
   await mkdir('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/genesis-lab-creature-world.png', fullPage: true });
 

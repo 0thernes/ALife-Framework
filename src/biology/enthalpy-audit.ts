@@ -155,8 +155,37 @@ export class EnthalpyAudit {
     };
   }
 
+  /**
+   * Starts an asynchronous real-time feeding bout whose post-absorptive enthalpy audit
+   * integrates naturally across subsequent `stepDigestionAndSense(dt, true)` frames without fast-forwarding.
+   */
+  beginFeedingBout(source: number, volumeUnits: number, trueKjPerUnit: number, isDecoy = false): number {
+    if (!Number.isInteger(source) || source < 0 || source >= ENTHALPY_SOURCE_COUNT) throw new RangeError('Invalid source index');
+    if (!Number.isFinite(volumeUnits) || volumeUnits <= 0 || !Number.isFinite(trueKjPerUnit) || trueKjPerUnit < 0) {
+      throw new RangeError('Invalid bout volume or caloric density');
+    }
+    this.assertValid();
+    const s = this.state;
+    if (s[EAUDIT.ACTIVE_SOURCE] >= 0) {
+      return 0; // Previous post-absorptive portal audit window still integrating
+    }
+    const gutBeforeIngestion = this.ledger.value(POOL.GUT);
+    const requestedKj = volumeUnits * trueKjPerUnit;
+    const ingestedKj = requestedKj > 0 ? this.ledger.transfer(POOL.PATCH, POOL.GUT, requestedKj) : 0;
+
+    s[EAUDIT.ACTIVE_SOURCE] = source;
+    s[EAUDIT.BOUT_VOLUME_UNITS] = volumeUnits;
+    s[EAUDIT.BOUT_GUT_START_KJ] = gutBeforeIngestion;
+    s[EAUDIT.BOUT_BLOOD_REALIZED_KJ] = 0;
+    s[EAUDIT.BOUT_ELAPSED] = 0;
+    s[EAUDIT.TOTAL_BOUTS] += 1;
+    if (isDecoy) s[EAUDIT.DECOY_CHOICES] += 1;
+    s[EAUDIT.VOLUME_BASE + source] += volumeUnits;
+    return ingestedKj;
+  }
+
   /** Step gut->blood absorption and portal enthalpy integration for dt seconds. */
-  stepDigestionAndSense(dt: number): number {
+  stepDigestionAndSense(dt: number, autoCommitWhenWindowElapsed = false): number {
     if (!Number.isFinite(dt) || dt <= 0 || dt > 5) throw new RangeError('Invalid enthalpy audit dt');
     this.assertValid();
     const s = this.state;
@@ -175,6 +204,9 @@ export class EnthalpyAudit {
       s[EAUDIT.BOUT_BLOOD_REALIZED_KJ] += absorbedKj;
       s[EAUDIT.BOUT_ELAPSED] += dt;
       s[EAUDIT.YIELD_BASE + s[EAUDIT.ACTIVE_SOURCE]] += absorbedKj;
+      if (autoCommitWhenWindowElapsed && s[EAUDIT.BOUT_ELAPSED] >= P.boutAuditDurationSeconds) {
+        this.commitPostIngestiveUpdate();
+      }
     }
     return absorbedKj;
   }

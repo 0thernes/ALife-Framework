@@ -77,7 +77,7 @@ export class SoftHydrostat {
     this.vertexMass = config.vertexMassKg ?? (0.02 / n);
     this.baseCompliance = config.baseCompliance ?? 0.08;
     this.volumeCompliance = config.volumeCompliance ?? 1e-7;
-    this.catchMaxMultiplier = config.catchMaxMultiplier ?? 14.0;
+    this.catchMaxMultiplier = config.catchMaxMultiplier ?? 16.0;
     this.xpbdIterations = config.xpbdIterations ?? 12;
 
     this.posX = new Float64Array(n);
@@ -381,6 +381,7 @@ export class SoftHydrostat {
     const targetArea = this.state[0]! * (1 - 0.45 * leak);
 
     let stepPeakForce = 0;
+    let hadCeilingContact = false;
 
     for (let iter = 0; iter < this.xpbdIterations; iter++) {
       // 3a. Perimeter viscoelastic membrane edges
@@ -473,6 +474,7 @@ export class SoftHydrostat {
           const dL = pen / (invMass + hardBoundaryCompliance);
           this.posY[i] -= invMass * dL;
           stepPeakForce = Math.max(stepPeakForce, dL / dt2);
+          hadCeilingContact = true;
         }
         if (wallX !== null && this.posX[i]! > wallX) {
           const pen = this.posX[i]! - wallX;
@@ -483,15 +485,35 @@ export class SoftHydrostat {
       }
     }
 
-    // Check if rigid/uncompressed struts physically wedge against narrow crevice aperture after projection!
-    for (let i = 0; i < n; i++) {
-      const cY = terrain.creviceCeilingAt ? terrain.creviceCeilingAt(this.posX[i]!) : null;
-      if (cY !== null && this.posY[i]! > cY + 0.04) {
-        // Aperture lip blocks forward translation of uncompressible vertices
-        for (let k = 0; k < n; k++) {
-          if (this.posX[k]! > this.prevX[k]!) this.posX[k] = this.prevX[k]!;
+    // Coulomb aperture wedging: internal biotensegrity catch-strut normal force F_N = k_strut * (D_0 - H_min)
+    // opposes forward CoM translation via rock-wall friction F_fric = mu * F_N (preserving exact 2D area!).
+    if (hadCeilingContact && terrain.creviceCeilingAt) {
+      let minClearance = Infinity;
+      for (let i = 0; i < n; i++) {
+        const x = this.posX[i]!;
+        const cY = terrain.creviceCeilingAt(x);
+        if (cY !== null) {
+          const clearance = cY - terrain.heightAt(x);
+          if (clearance < minClearance) minClearance = clearance;
         }
-        break;
+      }
+      if (minClearance < this.bodyLength) {
+        const totalMass = n * this.vertexMass;
+        const normalForceN = this.effectiveStrutStiffness() * (this.bodyLength - minClearance);
+        const staticFrictionN = 0.0032 * normalForceN;
+        const propulsiveForceN = Math.max(1e-9, totalMass * Math.abs(propulsiveThrustX));
+        const comNowX = this.centerOfMass().x;
+        const dComX = comNowX - comBefore.x;
+        if (dComX > 0) {
+          const stictionRatio = staticFrictionN / propulsiveForceN;
+          // Stribeck / Bingham pedal-mucus law: full stiction when mu_s*F_N >= F_prop; Newtonian kinetic decel (F_kin/M)*dt^2 below yield
+          const shiftBack = stictionRatio >= 1.0
+            ? dComX
+            : Math.min(dComX, ((0.15 * staticFrictionN) / totalMass) * dt2);
+          for (let k = 0; k < n; k++) {
+            this.posX[k] -= shiftBack;
+          }
+        }
       }
     }
 

@@ -498,6 +498,7 @@ export function mountHeadlessCreatureWorld(host: HTMLElement): void {
         <button id="world-run-btn" class="button button-primary" type="button">▶ Run creature world</button>
         <button id="world-step-1" class="button button-secondary" type="button">Step +1 frame (50 ms)</button>
         <button id="world-step-50" class="button button-secondary" type="button">Step +50 frames (2.5 s)</button>
+        <button id="world-step-1600" class="button button-secondary" type="button">Step +1,600 frames (80 s GI trace)</button>
         <label class="inline-field">Practice seed <input id="world-seed-input" type="number" min="100" max="999" value="442" /></label>
         <button id="world-reset-btn" class="button button-quiet" type="button">Reset world</button>
       </div>
@@ -659,6 +660,12 @@ export function mountHeadlessCreatureWorld(host: HTMLElement): void {
   find('world-step-50').addEventListener('click', () => {
     stopLoop();
     world.advanceFrames(50);
+    renderWorld();
+  });
+
+  find('world-step-1600').addEventListener('click', () => {
+    stopLoop();
+    world.advanceFrames(1600);
     renderWorld();
   });
 

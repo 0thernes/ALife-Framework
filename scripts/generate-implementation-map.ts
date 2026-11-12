@@ -47,36 +47,36 @@ function mappingForMilestoneIndex(idx: number): { implementation: string[]; test
   }
   if (mNum <= 80) {
     return {
-      implementation: ['src/selfhood/affect-consciousness.ts', 'src/assays/consciousness-scorecard.ts'],
-      tests: ['tests/selfhood-cqm.test.ts'],
-      limit: 'Computational functional indicators (Butlin-14, Frameworks-10, CQM-25) empirically scored; strictly non-metaphysical framing.',
+      implementation: ['src/selfhood/affect-consciousness.ts', 'src/assays/consciousness-scorecard.ts', 'src/assays/mechanistic-check-harnesses.ts', 'src/assays/family-evaluation.ts'],
+      tests: ['tests/selfhood-cqm.test.ts', 'tests/assays-family.test.ts', 'tests/scientific-integrity-grade-a.test.ts'],
+      limit: 'Computational functional indicators (Butlin-14, Frameworks-10, CQM-25) empirically scored via blind arm-agnostic 5-arm evaluateFamily; strictly non-metaphysical framing.',
     };
   }
   if (mNum <= 90) {
     return {
-      implementation: ['src/ontogeny/development-evolution.ts'],
-      tests: ['tests/ontogeny.test.ts'],
-      limit: 'Enthalpy-closed cleavage, Steinberg sorting, Kleiber allometry, Blackiston metamorphosis, and Baldwin evolution verified.',
+      implementation: ['src/ontogeny/development-evolution.ts', 'src/entity/creature-being.ts', 'src/world/headless-world.ts'],
+      tests: ['tests/ontogeny.test.ts', 'tests/creature-causal-5arm.test.ts'],
+      limit: 'Enthalpy-closed cleavage, Steinberg sorting, Kleiber allometry, Blackiston metamorphosis, Baldwin evolution, and causal 2D embodied creature verified.',
     };
   }
   if (mNum <= 98) {
     return {
-      implementation: ['src/ecology/biosphere-society.ts', 'src/assays/phenome-suites-runner.ts'],
-      tests: ['tests/ecology-suites.test.ts'],
+      implementation: ['src/ecology/biosphere-society.ts', 'src/assays/phenome-suites-runner.ts', 'src/assays/mechanistic-check-harnesses.ts'],
+      tests: ['tests/ecology-suites.test.ts', 'tests/scientific-integrity-grade-a.test.ts'],
       limit: 'O(N+C) spatial-hash closed biosphere, 3-guild food web, honest signaling, and Daisyworld albedo verified.',
     };
   }
   if (mNum === 99) {
     return {
       implementation: ['src/ui/master-center-tabs.ts', 'src/export/sharded-exporter.ts', 'src/core/frame-governor.ts', 'src/core/telemetry-transport.ts'],
-      tests: ['tests/exporter-governor.test.ts', 'tests/core-frame-governor.test.ts', 'browser-tests/lab.spec.ts'],
-      limit: '19-Tab Master Control Center, 14 SVG Models, FrameGovernor, and 6-format lossless sharded exporter verified at 0-bit SHA-256 parity.',
+      tests: ['tests/exporter-governor.test.ts', 'tests/exporter-industry-parsers.test.ts', 'tests/core-frame-governor.test.ts', 'browser-tests/lab.spec.ts'],
+      limit: '19-Tab Master Control Center, 14 SVG Models, FrameGovernor, and 6-format industry-standard lossless sharded exporter verified at 0-ULP IEEE-754 parity.',
     };
   }
   return {
-    implementation: ['src/assays/release-gates.ts', 'scripts/verify-release.ts'],
-    tests: ['tests/release-gates.test.ts'],
-    limit: 'Unified 13-gate & 825-check headless CI sign-off with negative-mutant falsifier verified.',
+    implementation: ['src/assays/release-gates.ts', 'src/assays/heldout-custody.ts', 'scripts/verify-release.ts', 'scripts/audit-scientific-integrity.ts'],
+    tests: ['tests/release-gates.test.ts', 'tests/scientific-integrity-grade-a.test.ts'],
+    limit: 'Unified 13-gate & 825-check headless CI sign-off with persistent held-out SeedRegistry custody and negative-mutant falsifier verified.',
   };
 }
 
@@ -95,19 +95,19 @@ const bindings: EvidenceBinding[] = records.map(row => {
   if (row.group === 'executable_checks_825') {
     return {
       sourceKey: row.key,
-      implementation: ['src/assays/phenome-suites-runner.ts', 'src/assays/consciousness-scorecard.ts', 'src/assays/statistics.ts'],
-      tests: ['tests/ecology-suites.test.ts', 'tests/selfhood-cqm.test.ts', 'tests/release-gates.test.ts'],
+      implementation: ['src/assays/mechanistic-check-harnesses.ts', 'src/assays/family-evaluation.ts', 'src/assays/phenome-suites-runner.ts', 'src/assays/consciousness-scorecard.ts', 'src/assays/statistics.ts'],
+      tests: ['tests/ecology-suites.test.ts', 'tests/selfhood-cqm.test.ts', 'tests/assays-family.test.ts', 'tests/release-gates.test.ts', 'tests/scientific-integrity-grade-a.test.ts'],
       status: 'implemented',
-      limits: ['Evaluated across N=64 locked seeds with 5-arm controls, exact paired Wilcoxon DP, and Holm-Bonferroni FWER <= 0.05.'],
+      limits: ['Evaluated across N=64 locked held-out SeedRegistry seeds with genuine 5-arm (+ classical on N01..08) mechanistic controls, exact paired Wilcoxon DP, and Holm-Bonferroni FWER <= 0.05.'],
     };
   }
   if (row.group === 'release_gates_13') {
     return {
       sourceKey: row.key,
-      implementation: ['src/assays/release-gates.ts', 'scripts/verify-release.ts'],
-      tests: ['tests/release-gates.test.ts'],
+      implementation: ['src/assays/release-gates.ts', 'src/assays/heldout-custody.ts', 'scripts/verify-release.ts', 'scripts/audit-scientific-integrity.ts'],
+      tests: ['tests/release-gates.test.ts', 'tests/scientific-integrity-grade-a.test.ts'],
       status: 'implemented',
-      limits: ['Verified in unified headless CI sign-off (artifacts/release-qualification-receipt.json) with negative-control mutant injection.'],
+      limits: ['Verified in unified headless CI sign-off (artifacts/release-qualification-receipt.json) with persistent held-out SeedRegistry custody and negative-control mutant injection.'],
     };
   }
   if (row.group === 'substrates_75' || row.group === 'hybrid_cube_10x10x10') {

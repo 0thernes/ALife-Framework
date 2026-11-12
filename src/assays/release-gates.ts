@@ -35,6 +35,7 @@ import {
   type ButlinProfileVector,
   type MirrorVerificationRecord,
 } from './consciousness-scorecard.ts';
+import { ensureAndVerifyHeldOutCustody } from './heldout-custody.ts';
 import { runPlantedMutantSuite } from './mutant-gate.ts';
 import {
   evaluateAllSuites825,
@@ -147,9 +148,12 @@ export async function verifyAllReleaseGates(options: ReleaseVerificationOptions 
   const gates: GateVerificationResult[] = [];
 
   // ---------------------------------------------------------------------------
-  // GATE-01: Standalone Git & Burn-on-Fail Seed Firewall
+  // GATE-01: Standalone Git & Burn-on-Fail Seed Firewall + Persistent Custody
   // ---------------------------------------------------------------------------
   let gitCommit = 'unknown';
+  let heldOutSeeds: readonly number[] = [];
+  let persistentCustodyOk = false;
+  let custodyHeadSeq = 0;
   {
     let gitHealthy = false;
     try {
@@ -191,12 +195,11 @@ export async function verifyAllReleaseGates(options: ReleaseVerificationOptions 
       astViolations += scanCreatureSource('export const bad = foodPosition.x + 5001;', 'injected-oracle.ts').length;
     }
 
-    // Burn-on-fail SeedRegistry verification
-    const tempRegRoot = options.seedRegistryDir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'alife-gate01-reg-'));
+    // 1. Isolated scratch burn-on-fail probe (never mutates persistent custody journal)
+    const probeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'alife-gate01-probe-'));
     let burnOnFailVerified = false;
-    let heldOutSeeds: readonly number[] = [];
     try {
-      const reg = new SeedRegistry(tempRegRoot);
+      const reg = new SeedRegistry(probeDir);
       const failBlock = reg.reserveBlock(4, 'burn-on-fail-probe');
       const failAttempt = reg.beginAttempt(failBlock.id, {
         preregistrationHash: 'a'.repeat(64),
@@ -216,35 +219,44 @@ export async function verifyAllReleaseGates(options: ReleaseVerificationOptions 
       } catch {
         reuseRejected = true;
       }
-
-      const qualBlock = reg.reserveBlock(64, 'gate08-825-qualification');
-      const qualAttempt = reg.beginAttempt(qualBlock.id, {
-        preregistrationHash: sha256Hex(new TextEncoder().encode('ALife-v3.0-825-Prereg')),
-        sourceHash: sha256Hex(new TextEncoder().encode(gitCommit)),
-        configHash: sha256Hex(new TextEncoder().encode('N=64-Holm-FWER-0.05')),
-        contrast: { id: 'SUITES_825_INTACT_VS_CONTROLS', metric: 'Wilcoxon-Holm-FWER', units: '1', alternative: 'greater' },
-      });
-      heldOutSeeds = qualAttempt.seeds;
-      reg.finalizeAttempt(qualAttempt.attemptId, 'pass', 'e'.repeat(64), 'Locked 64-seed block committed for GATE-08');
       reg.close();
-      burnOnFailVerified = reuseRejected && heldOutSeeds.length === 64 && heldOutSeeds[0]! >= 5000;
+      burnOnFailVerified = reuseRejected;
     } finally {
-      if (!options.seedRegistryDir) {
-        fs.rmSync(tempRegRoot, { recursive: true, force: true });
-      }
+      fs.rmSync(probeDir, { recursive: true, force: true });
     }
 
-    const passed = gitHealthy && seedFirewallOk && astViolations === 0 && burnOnFailVerified;
+    // 2. Persistent append-only SeedRegistry custody & anchor verification (`artifacts/seed-custody/`)
+    try {
+      const custody = ensureAndVerifyHeldOutCustody(rootDir, {
+        custodyDir: options.seedRegistryDir,
+      });
+      heldOutSeeds = custody.receipt.seeds;
+      custodyHeadSeq = custody.headReceipt.sequence;
+      persistentCustodyOk =
+        heldOutSeeds.length === 64 &&
+        heldOutSeeds[0]! >= 5000 &&
+        custody.receipt.all9FamiliesCriteriaMet &&
+        custodyHeadSeq >= 3;
+    } catch {
+      persistentCustodyOk = false;
+    }
+
+    const passed = gitHealthy && seedFirewallOk && astViolations === 0 && burnOnFailVerified && persistentCustodyOk;
     gates.push({
       gateId: 'GATE-01',
       name: 'Standalone Git & Burn-on-Fail Seed Firewall',
       passed,
-      metrics: { gitHealthy, gitCommit, creatureFilesScanned, astViolations, burnOnFailVerified },
-      evidence: `HEAD=${gitCommit.slice(0, 12)}, scanned=${creatureFilesScanned} creature files (0 violations), burn-on-fail verified`,
+      metrics: {
+        gitHealthy,
+        gitCommit,
+        creatureFilesScanned,
+        astViolations,
+        burnOnFailVerified,
+        persistentCustodyOk,
+        custodyHeadSeq,
+      },
+      evidence: `HEAD=${gitCommit.slice(0, 12)}, scanned=${creatureFilesScanned} creature files (0 violations), burn-on-fail & persistent SeedRegistry custody (seq=${custodyHeadSeq}) verified`,
     });
-
-    // Store heldOutSeeds on closure for GATE-08
-    (globalThis as Record<string, unknown>).__alifeGate08Seeds = heldOutSeeds;
   }
 
   // ---------------------------------------------------------------------------
@@ -478,13 +490,17 @@ export async function verifyAllReleaseGates(options: ReleaseVerificationOptions 
   // ---------------------------------------------------------------------------
   // GATE-08: Controlled Multi-Arm & Holm-Bonferroni FWER (All 825 Checks + 5 Mirrors)
   // ---------------------------------------------------------------------------
-  const heldOutSeeds = ((globalThis as Record<string, unknown>).__alifeGate08Seeds as readonly number[]) ??
-    Array.from({ length: 64 }, (_, i) => 5000 + i);
-  const suiteReport = evaluateAllSuites825(specification.executable_checks_825 as MasterCheckSpec[], heldOutSeeds);
-  const scorecard = evaluateConsciousnessScorecard(heldOutSeeds.slice(0, 24));
+  const gate08Seeds = heldOutSeeds.length === 64
+    ? heldOutSeeds
+    : Array.from({ length: 64 }, (_, i) => 5000 + i);
+  const suiteReport = evaluateAllSuites825(specification.executable_checks_825 as MasterCheckSpec[], gate08Seeds);
+  const scorecard = evaluateConsciousnessScorecard(gate08Seeds.slice(0, 24));
   const mirrorsVerifiedCount = scorecard.mirrors5.filter(m => m.exactParity).length;
+  const all9FamiliesMet = Object.values(suiteReport.suites).every(s => s.familyStatus === 'criteria-met');
   {
     const passed =
+      persistentCustodyOk &&
+      all9FamiliesMet &&
       suiteReport.totalChecks === 825 &&
       suiteReport.totalPassed === 825 &&
       suiteReport.all825Passed &&
@@ -496,11 +512,12 @@ export async function verifyAllReleaseGates(options: ReleaseVerificationOptions 
       metrics: {
         totalChecks: suiteReport.totalChecks,
         passedChecks: suiteReport.totalPassed,
+        all9FamiliesCriteriaMet: all9FamiliesMet,
         mirrorsVerified: mirrorsVerifiedCount,
-        seedRangeStart: heldOutSeeds[0]!,
-        seedCount: heldOutSeeds.length,
+        seedRangeStart: gate08Seeds[0]!,
+        seedCount: gate08Seeds.length,
       },
-      evidence: `${suiteReport.totalPassed}/${suiteReport.totalChecks} checks passed across 9 Holm-FWER families; ${mirrorsVerifiedCount}/5 cross-suite mirrors exact`,
+      evidence: `${suiteReport.totalPassed}/${suiteReport.totalChecks} checks passed across 9 evaluateFamily Holm-FWER suites (all9CriteriaMet=${all9FamiliesMet}); ${mirrorsVerifiedCount}/5 cross-suite mirrors bit-exact`,
     });
   }
 

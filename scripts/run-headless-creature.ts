@@ -6,7 +6,7 @@ import { storeEvidence } from './evidence-store.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const outDir = join(root, 'artifacts');
-const frames = Number(process.argv[2] ?? 600); // Default 600 frames = 30s (60,000 base 0.5ms ticks)
+const frames = Number(process.argv[2] ?? 1600); // Default 1600 frames = 80s (160,000 base 0.5ms ticks, full GI & enthalpy audit trace)
 const seed = Number(process.argv[3] ?? 442);
 
 const t0 = performance.now();

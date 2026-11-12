@@ -132,6 +132,28 @@ export class ImmuneDetox {
     return sum;
   }
 
+  /**
+   * Zoopharmacognosy phytochemical alkaloid dose: debits metabolic activation cost from ATP -> HEAT
+   * and recruits innate + specific antimicrobial effectors so subsequent real-time `step(dt)` frames
+   * clear pathogen burden physiologically without clock fast-forwarding.
+   */
+  ingestMedicinalAlkaloid(potency: number): number {
+    if (!Number.isFinite(potency) || potency <= 0 || potency > 5) throw new RangeError('Invalid alkaloid potency');
+    this.assertValid();
+    const s = this.state;
+    const neededKj = 2.5e-5 * potency;
+    const paidKj = this.ledger.transfer(POOL.ATP, POOL.HEAT, neededKj);
+    s[IMM.ATP_IMMUNE_KJ] += paidKj;
+    const funded = neededKj > 0 ? Math.min(1, paidKj / neededKj) : 0;
+    s[IMM.INNATE_EFFECTORS] = Math.min(1.5, s[IMM.INNATE_EFFECTORS] + 0.85 * potency * funded);
+    for (let k = 0; k < IMMUNE_EPITOPE_COUNT; k++) {
+      if (s[IMM.PATHOGEN_BASE + k] > 0) {
+        s[IMM.SPECIFIC_BASE + k] = Math.min(2.0, s[IMM.SPECIFIC_BASE + k] + 0.95 * potency * funded);
+      }
+    }
+    return paidKj;
+  }
+
   step(dt: number, metabolicFluxFactor = 1.0): void {
     if (!Number.isFinite(dt) || dt <= 0 || dt > 5 || !Number.isFinite(metabolicFluxFactor) || metabolicFluxFactor < 0 || metabolicFluxFactor > 10) {
       throw new RangeError('Invalid ImmuneDetox dt or metabolic flux factor');
