@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { runScientificIntegrityAudit } from '../scripts/audit-scientific-integrity.ts';
 
-test('Grade-A+ Adversarial Scientific Self-Audit: all 10 Laureate anti-theater invariants pass with falsifiable negative controls', async () => {
+test('Grade-A+ Adversarial Scientific Self-Audit: all 12 Laureate anti-theater invariants pass with falsifiable negative controls', async () => {
   const receipt = await runScientificIntegrityAudit();
 
   assert.equal(receipt.invariants.invariant1ZeroTheaterCodeScan.passed, true, 'Invariant 1 (zero theater wrappers / coprime mixing / puppeteering / clock warps) must pass');
@@ -54,6 +54,23 @@ test('Grade-A+ Adversarial Scientific Self-Audit: all 10 Laureate anti-theater i
   assert.equal(receipt.invariants.invariant10HundredSeedCreatureStressPass.creviceSqueezedCount, 100);
   assert.ok(receipt.invariants.invariant10HundredSeedCreatureStressPass.maxFirstLawResidual < 1e-12);
   assert.ok(receipt.invariants.invariant10HundredSeedCreatureStressPass.maxRelativeVolumeError < 0.01);
+
+  assert.equal(receipt.invariants.invariant11Frontier2026QuantumCouncilAnd25Species.passed, true, 'Invariant 11 (2026 frontier quantum contextuality, RS[15,11] burst recovery & 25 species) must pass');
+  assert.equal(receipt.invariants.invariant11Frontier2026QuantumCouncilAnd25Species.hoggarLinesQuantum, 315);
+  assert.equal(receipt.invariants.invariant11Frontier2026QuantumCouncilAnd25Species.hoggarNchvScore, 189);
+  assert.equal(receipt.invariants.invariant11Frontier2026QuantumCouncilAnd25Species.cegaClassicalMax, 8);
+  assert.equal(receipt.invariants.invariant11Frontier2026QuantumCouncilAnd25Species.cospectralJordanGap, 384);
+  assert.ok(receipt.invariants.invariant11Frontier2026QuantumCouncilAnd25Species.noSignalingMarginalDev < 1e-12);
+  assert.equal(receipt.invariants.invariant11Frontier2026QuantumCouncilAnd25Species.rs32BitBurstUncorrectableBlocks, 0);
+  assert.equal(receipt.invariants.invariant11Frontier2026QuantumCouncilAnd25Species.distinctLineageSpecies, 25);
+
+  assert.equal(receipt.invariants.invariant12HundredForensicPassesAndOmniDome100Seeds.passed, true, 'Invariant 12 (100/100 sequential forensic passes & 100/100 Omni-Dome seeds) must pass');
+  assert.equal(receipt.invariants.invariant12HundredForensicPassesAndOmniDome100Seeds.forensicPassesPassed, 100);
+  assert.ok(receipt.invariants.invariant12HundredForensicPassesAndOmniDome100Seeds.forensicMaxFirstLawResidual < 1e-12);
+  assert.equal(receipt.invariants.invariant12HundredForensicPassesAndOmniDome100Seeds.omniDomeSeedsPassed, 100);
+  assert.ok(receipt.invariants.invariant12HundredForensicPassesAndOmniDome100Seeds.omniDomeMaxFirstLawResidual < 1e-12);
+  assert.ok(receipt.invariants.invariant12HundredForensicPassesAndOmniDome100Seeds.omniDomeMaxCarbonError < 1e-10);
+  assert.ok(receipt.invariants.invariant12HundredForensicPassesAndOmniDome100Seeds.omniDomeMaxNitrogenError < 1e-10);
 
   assert.equal(receipt.allInvariantsPassed, true);
 });

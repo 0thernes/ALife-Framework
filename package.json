@@ -23,6 +23,7 @@
     "test:browser": "playwright test",
     "audit:scope": "node scripts/audit-scope.ts",
     "audit:science": "node scripts/audit-scientific-integrity.ts",
+    "passes:100": "node scripts/run-100-passes.ts",
     "benchmark:multirate": "node scripts/benchmark-multirate.ts",
     "assay:pilot": "node scripts/pilot-physiology.ts",
     "assay:fission": "node scripts/pilot-fission.ts",

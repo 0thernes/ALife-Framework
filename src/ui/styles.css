@@ -63,3 +63,66 @@
 .suite-cat-inline{font-weight:400;color:#8ca499;font-size:10px}
 .suites-pagination{border-right:0;border-top:1px solid var(--border)}
 @media(max-width:480px){.master19-toolbar{padding:14px 14px 0}.master19-subnav{padding:8px 14px}.master19-grid{grid-template-columns:1fr;padding:8px 14px}.master-live-line{margin:0 14px 8px}.exporter-controls .small-note{margin:8px 14px 0}.suites-card-grid{grid-template-columns:1fr;padding:8px 14px}.catalogues-strip{padding:10px 14px 0}.suites-table-panel #suites-search{width:100%!important}}
+
+/* ---------------------------------------------------------------- Tab 10 · Omni-Dome AAA */
+.cosmos-root{display:flex;flex-direction:column;gap:16px;min-width:0}
+.cosmos-intro h2{margin-bottom:6px}
+.cosmos-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:72vh;min-height:260px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1d3340 0%,#0c1315 70%);box-shadow:0 30px 80px -40px rgba(0,0,0,.8),inset 0 0 0 1px rgba(169,197,172,.06)}
+.cosmos-viewport{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;image-rendering:auto}
+.cosmos-viewport:active{cursor:grabbing}
+.cosmos-hud{position:absolute;top:12px;left:12px;max-width:calc(100% - 24px);padding:9px 12px;border-radius:8px;background:rgba(12,19,21,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(169,197,172,.18);font-size:10px;line-height:1.6;color:#d9e5d7;white-space:pre-wrap;pointer-events:none;overflow-wrap:anywhere}
+.cosmos-hud-right{left:auto;right:12px;color:var(--amber);letter-spacing:1px}
+.cosmos-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cosmos-controls input,.cosmos-controls select{padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);min-width:0}
+.cosmos-controls input[type=number]{width:84px}
+.cosmos-lens-bar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.cosmos-lens{padding:9px 6px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:#9fb0ae;font-size:9px;letter-spacing:1.1px;font-weight:600;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cosmos-lens:hover{color:var(--text);border-color:#3b4b4c}
+.cosmos-lens.active{color:#13201a;background:linear-gradient(135deg,#a9c5ac,#d8b377);border-color:transparent}
+.cosmos-lens-panel{padding-bottom:18px;min-width:0}
+.cosmos-lens-panel .panel-description{margin:10px 22px 0}
+.cosmos-kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1px;margin:16px 22px 0;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.cosmos-kv>div{background:var(--surface-alt);padding:10px 12px;min-width:0}
+.cosmos-kv dt{font-size:8px;letter-spacing:1.3px;text-transform:uppercase;color:#7f9694;margin-bottom:5px}
+.cosmos-kv dd{margin:0;font-size:12px;color:var(--text);overflow-wrap:anywhere}
+.cosmos-lens-chart{display:block;width:calc(100% - 44px);max-width:620px;height:auto;margin:16px 22px 0;border:1px solid var(--border);border-radius:8px}
+.cosmos-lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}
+.cosmos-lower>.panel{min-width:0;padding-bottom:18px}
+.cosmos-species-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;padding:14px 18px 0;max-height:340px;overflow:auto}
+.cosmos-species{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-alt);text-align:left;min-width:0}
+.cosmos-species:hover{border-color:#3b4b4c}
+.cosmos-species.active{border-color:var(--sage);background:#23322e}
+.cosmos-swatch{flex:0 0 14px;height:14px;border-radius:50%;box-shadow:0 0 12px currentColor}
+.cosmos-species-text{display:flex;flex-direction:column;min-width:0}
+.cosmos-species-text strong{font-size:11px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cosmos-species-text small{font-size:9px;color:#7f9694;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cosmos-inspector{margin:14px 18px 0;padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-size:10px;line-height:1.7;color:#b9c7c0;overflow-wrap:anywhere}
+.cosmos-inspector strong{display:block;color:var(--text);font-size:12px;margin-bottom:4px}
+.cosmos-wse-body{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 18px 0;align-items:start;min-width:0}
+.cosmos-heatmap{width:192px;height:192px;border-radius:8px;border:1px solid var(--border);background:var(--bg)}
+.cosmos-wse-controls{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-width:0}
+.cosmos-wse-controls .button{padding:8px 10px;font-size:10px}
+.cosmos-wse-controls input[type=range]{width:110px;accent-color:var(--sage)}
+.cosmos-wse-readout{grid-column:1/-1;padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-size:10px;line-height:1.75;color:#b9c7c0;overflow-wrap:anywhere;min-width:0}
+.cosmos-crucible .panel-description{margin:10px 18px}
+.cosmos-crucible>#crucible-run{margin:0 18px}
+.cosmos-crucible-summary{margin:12px 18px 0;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+.cosmos-crucible-summary strong{color:var(--sage)}
+.cosmos-crucible-filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 18px 0}
+.crucible-filter{padding:6px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface-alt);font-size:9px;letter-spacing:.6px;color:#9fb0ae}
+.crucible-filter.active{background:#23322e;border-color:var(--sage);color:var(--text)}
+.cosmos-crucible-table{margin:12px 18px 0;max-height:420px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+.crucible-row{border-bottom:1px solid var(--border)}
+.crucible-row summary{display:grid;grid-template-columns:18px 64px minmax(0,1fr) 80px;gap:8px;align-items:center;padding:8px 10px;font-size:10px;cursor:pointer;list-style:none}
+.crucible-row summary::-webkit-details-marker{display:none}
+.crucible-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crucible-badge{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:9px}
+.crucible-badge.ok{background:#2b4436;color:#bfe3c5}
+.crucible-badge.fail{background:#4a2a26;color:#f0b5a8}
+.crucible-bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sage) var(--imp),#2c383a var(--imp))}
+.crucible-body{padding:4px 12px 10px 36px;font-size:10px;line-height:1.6;color:#b9c7c0}
+.crucible-body p{margin:4px 0;overflow-wrap:anywhere}
+.cosmos-honesty-list{margin:12px 18px 0;padding-left:18px;font-size:11px;line-height:1.75;color:#b9c7c0}
+.cosmos-honesty-list code{font-size:10px;color:var(--amber)}
+@media(max-width:1100px){.cosmos-lower{grid-template-columns:1fr}.cosmos-lens-bar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.cosmos-stage{aspect-ratio:4/5;max-height:none}.cosmos-lens-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.cosmos-wse-body{grid-template-columns:1fr}.cosmos-heatmap{width:100%;height:auto;max-width:192px}.cosmos-kv{grid-template-columns:1fr;margin:14px 14px 0}.cosmos-lens-panel .panel-description{margin:10px 14px 0}.cosmos-lens-chart{width:calc(100% - 28px);margin:14px 14px 0}.cosmos-species-list{grid-template-columns:1fr;padding:12px 12px 0}.crucible-row summary{grid-template-columns:16px 56px minmax(0,1fr);}.crucible-bar{display:none}.cosmos-crucible-table,.cosmos-crucible-summary,.cosmos-crucible-filters{margin-left:12px;margin-right:12px}.cosmos-hud{font-size:9px;padding:7px 9px}}

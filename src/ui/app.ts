@@ -26,6 +26,7 @@ root.innerHTML = `
       <button class="nav-item" id="tab-atlas" role="tab" aria-selected="false" aria-controls="view-atlas" data-view="atlas" tabindex="-1"><span class="nav-icon">◈</span> 14 SVG Models <span class="nav-number">07</span></button>
       <button class="nav-item" id="tab-suites" role="tab" aria-selected="false" aria-controls="view-suites" data-view="suites" tabindex="-1"><span class="nav-icon">✓</span> 9 Suites · 825 <span class="nav-number">08</span></button>
       <button class="nav-item" id="tab-world" role="tab" aria-selected="false" aria-controls="view-world" data-view="world" tabindex="-1"><span class="nav-icon">◎</span> Creature World <span class="nav-number">09</span></button>
+<button class="nav-item" id="tab-cosmos" role="tab" aria-selected="false" aria-controls="view-cosmos" data-view="cosmos" tabindex="-1"><span class="nav-icon">✺</span> Omni-Dome AAA <span class="nav-number">10</span></button>
     </nav>
     <div class="rail-bottom"><span class="tiny-label">BUILD DIRECTION</span><strong>A living system,<br>one invariant at a time.</strong><div class="rail-version"><span class="status-dot"></span> Framework v3.0</div><p>100/100 milestones · 13/13 gates<br>825/825 suite checks qualified.</p></div>
   </aside>
@@ -75,6 +76,7 @@ root.innerHTML = `
       <section id="view-atlas" class="view" role="tabpanel" aria-labelledby="tab-atlas" hidden><p class="empty-copy">Loading the 14 Architecture SVG Models.</p></section>
       <section id="view-suites" class="view" role="tabpanel" aria-labelledby="tab-suites" hidden><p class="empty-copy">Loading all 9 Suites (825 Checks) &amp; Master Catalogues.</p></section>
       <section id="view-world" class="view" role="tabpanel" aria-labelledby="tab-world" hidden><p class="empty-copy">Loading Headless 2D Creature World (Zero 3D).</p></section>
+<section id="view-cosmos" class="view" role="tabpanel" aria-labelledby="tab-cosmos" hidden><p class="empty-copy">Loading the Omni-Dome renderer and 25-species world.</p></section>
       <footer class="page-footer"><span>ALIFE / GENESIS LAB</span><span>Observe. Perturb. Reproduce.</span><span id="footer-mode">Practice mode · awaiting backend</span></footer>
     </main>
   </div>`;
@@ -111,6 +113,7 @@ let masterCenterLoading: Promise<void> | null = null;
 let atlasLoading: Promise<void> | null = null;
 let suitesLoading: Promise<void> | null = null;
 let worldLoading: Promise<void> | null = null;
+let cosmosLoading: Promise<void> | null = null;
 const chart = $<HTMLCanvasElement>('trace-chart');
 const chartColors = ['#9fbea7', '#d8b377', '#cf927e'];
 const names = ['Substrate', 'Gut', 'Blood', 'Stores', 'ATP', 'Tissue', 'Kinetic', 'Elastic', 'Detritus', 'Physical heat', 'Numerical damping'];
@@ -149,6 +152,7 @@ function selectView(view: string) {
     atlas: ['14 SVG Models', 'Visual architecture from kernel to biosphere.', 'Interactive schematics for MODEL 1–14 and supplemental specifications SF-SVG-001..003.'],
     suites: ['9 Suites · 825', 'Every checklist, scorecard, and catalogue verified.', 'Inspect 14 Butlin, 10 Consciousness Frameworks, 25 CQM, 100 Freak, 500 Life, 100 Novel, 12 WSE, 40 Soft, 24 HW, 100 Milestones, 95 Errata, 75 Substrates, and 1,000 Cube cells.'],
     world: ['Creature World', 'Whole-organism life in a headless 2D biome.', 'Step or run AutonomousCreatureBeing across rock crevices, patches, marshes, and day/night cycles (strictly NO 3D).'],
+    cosmos: ['Omni-Dome AAA', 'Twenty-five species under one geodesic sky.', 'A procedural WebGL2 raymarcher observing the live 3-stratum world, with 16 domain lenses, a weight-space programmer, and the 100-pass crucible.'],
   };
   for (const button of document.querySelectorAll<HTMLButtonElement>('.nav-item')) {
     const active = button.dataset.view === view;
@@ -180,6 +184,10 @@ function selectView(view: string) {
   if (view === 'world' && !worldLoading) {
     worldLoading = import('./suites-and-world-view.ts').then(({ mountHeadlessCreatureWorld }) => mountHeadlessCreatureWorld($('view-world')))
       .catch(failure => { worldLoading = null; error(`Headless Creature World could not load: ${failure instanceof Error ? failure.message : String(failure)}`); });
+  }
+  if (view === 'cosmos' && !cosmosLoading) {
+    cosmosLoading = import('./omni-universe-studio.ts').then(({ mountOmniUniverseStudio }) => { mountOmniUniverseStudio($('view-cosmos')); })
+      .catch(failure => { cosmosLoading = null; error(`Omni-Dome studio could not load: ${failure instanceof Error ? failure.message : String(failure)}`); });
   }
 }
 const navButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.nav-item'));

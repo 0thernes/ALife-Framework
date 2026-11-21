@@ -287,3 +287,96 @@ test('9 Suites (825 Checks: 14 Butlin, 10 Frameworks, 25 CQM, 100 Freak, 500 Lif
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('Tab 10 Omni-Dome AAA: WebGL2/Canvas2D viewport, all 16 visual domains, 25-species bestiary, Weight-Space SHA-256 rollback & 100-Pass Forensic Crucible', async ({ page }) => {
+  test.setTimeout(60_000);
+  const errors: string[] = [];
+  const consoleErrors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', msg => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
+  await ready(page);
+
+  await page.locator('#tab-cosmos').click();
+  await expect(page.locator('#cosmos-viewport')).toBeVisible({ timeout: 25_000 });
+  await expect(page.locator('#cosmos-hud')).toContainText('Tick 0');
+
+  // Step the 25-species 3-stratum world by 10 ticks and confirm First-Law closure on live HUD
+  await page.locator('#cosmos-step').click();
+  await expect(page.locator('#cosmos-hud')).toContainText('Tick 10');
+  const hudText = (await page.locator('#cosmos-hud').textContent()) ?? '';
+  const flMatch = /First-Law max \|ΔE\|\/E = ([0-9.eE+-]+)/.exec(hudText);
+  expect(flMatch).toBeTruthy();
+  expect(Number(flMatch![1])).toBeLessThan(1e-12);
+
+  // Verify the rendered viewport canvas actually drew non-uniform pixels (not blank)
+  await page.waitForTimeout(200);
+  const nonBlankPixels = await page.evaluate(() => {
+    const c = document.getElementById('cosmos-viewport') as HTMLCanvasElement | null;
+    if (!c || c.width === 0 || c.height === 0) return false;
+    const url = c.toDataURL('image/png');
+    return url.length > 2000;
+  });
+  expect(nonBlankPixels).toBe(true);
+
+  // Switch through all 16 visual domains and confirm each renders its title cleanly
+  const domains16 = [
+    'WORLD', 'BODY', 'HABITAT', 'ECOLOGY', 'ENVIRONMENT', 'GAME THEORY', 'BIOSPHERE', 'DOME',
+    'AQUATICS', 'SPACE', 'MATERIALS', 'CYCLE OF LIFE', 'PLATFORMS', 'SENSORIES', 'CHEMISTRY', 'PHYSICS',
+  ];
+  await expect(page.locator('.cosmos-lens')).toHaveCount(16);
+  for (const d of domains16) {
+    await page.locator(`.cosmos-lens[data-lens="${d}"]`).click();
+    await expect(page.locator('#cosmos-lens-title')).toHaveText(d);
+  }
+  // Return to WORLD lens for screenshot
+  await page.locator('.cosmos-lens[data-lens="WORLD"]').click();
+
+  // Select a species from the 25-species bestiary and verify inspector updates
+  await expect(page.locator('.cosmos-species')).toHaveCount(25);
+  await page.locator('.cosmos-species[data-species="SP09_XENOMIMIC_BELL_TWINS"]').click();
+  await expect(page.locator('#cosmos-inspector')).toContainText('Xenomimic Entangled Cuttle-Pair');
+
+  // Direct Weight-Space / Tensor / Precision programmer: checkpoint -> Muon -> MPS -> Rollback exact SHA-256
+  const initialHash = (await page.locator('#wse-hash').textContent()) ?? '';
+  expect(initialHash).toContain('SHA-256 ');
+  await page.locator('#wse-muon').click();
+  await expect(page.locator('#wse-last-op')).toContainText('Muon:');
+  const postMuonHash = (await page.locator('#wse-hash').textContent()) ?? '';
+  expect(postMuonHash).not.toBe(initialHash);
+  await page.locator('#wse-mps-apply').click();
+  await expect(page.locator('#wse-last-op')).toContainText('✓');
+  await page.locator('#wse-rollback').click();
+  await expect(page.locator('#wse-last-op')).toContainText('bit-identical to saved checkpoint');
+  expect(await page.locator('#wse-hash').textContent()).toBe(initialHash);
+
+  // Run the 100-Pass Forensic Crucible live in browser
+  await page.locator('#crucible-run').click();
+  await expect(page.locator('#crucible-summary')).toContainText('100 / 100 passes strictly improved', { timeout: 15_000 });
+  await expect(page.locator('.crucible-row')).toHaveCount(100);
+
+  // Capture desktop full-page screenshot for visual inspection
+  await mkdir('artifacts', { recursive: true });
+  await page.screenshot({ path: 'artifacts/genesis-lab-aaa-omni-dome.png', fullPage: true });
+
+  // Mobile 390x844 responsiveness check on Tab 10
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  // Verify forced WebGL2 shader compiles/links with zero JS/console errors (gracefully falls back only if no WebGL2)
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/?renderer=webgl2');
+  await expect(page.locator('#run-toggle')).toBeEnabled();
+  await expect(page.locator('#error-banner')).toBeHidden();
+  await page.locator('#tab-cosmos').click();
+  await expect(page.locator('#cosmos-viewport')).toBeVisible({ timeout: 25_000 });
+  await page.waitForTimeout(250);
+  const backendUsed = await page.locator('#cosmos-viewport').getAttribute('data-renderer');
+  const backendReason = await page.locator('#cosmos-viewport').getAttribute('data-renderer-reason');
+  expect(['webgl2', 'canvas2d']).toContain(backendUsed);
+  // If WebGL2 was available, confirm our GLSL shader did NOT fail compile/link!
+  expect(backendReason ?? '').not.toContain('compile failed');
+  expect(backendReason ?? '').not.toContain('link failed');
+
+  expect(errors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});

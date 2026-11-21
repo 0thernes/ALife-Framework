@@ -8,6 +8,7 @@ import specification from '../spec/ALife-Framework-v3.0-Master-Spec.json' with {
 import { evaluateConsciousnessScorecard } from '../src/assays/consciousness-scorecard.ts';
 import { evaluateFamily, type ItemObservation, type PairedObservation } from '../src/assays/family-evaluation.ts';
 import { ensureAndVerifyHeldOutCustody } from '../src/assays/heldout-custody.ts';
+import { runHundredPassForensicCrucible } from '../src/assays/hundred-pass-crucible.ts';
 import {
   buildFocalLesionVector,
   evaluateSeedMechanisticBattery,
@@ -20,6 +21,14 @@ import { verifyAllReleaseGates } from '../src/assays/release-gates.ts';
 import { RegistryIntegrityError, SeedRegistry, type HeadReceipt } from '../src/assays/seed-registry.ts';
 import { GarciaAversion, GARCIA_SLOTS } from '../src/biology/garcia-aversion.ts';
 import { DEFAULT_POOLS, EnergyLedger } from '../src/biology/ledger.ts';
+import {
+  evaluateCega18AndKcbsWitnesses,
+  evaluateCospectralTwinsJordanGap,
+  evaluateHoggar64ContextualityWitness,
+  evaluateXenomimicNoSignalingBellTwins,
+} from '../src/biology/quantum-contextuality-2026.ts';
+import { LINEAGE_SPECIES_25, OmniBiomeDomeWorld } from '../src/ecology/lineage-25-omni-dome.ts';
+import { ReedSolomonGf16Neuralese } from '../src/neural/heptarch-council.ts';
 import { exportLosslessShardedDataset, type ExportFormat } from '../src/export/sharded-exporter.ts';
 import {
   applyPrecisionSubstrate,
@@ -108,6 +117,26 @@ export interface ScientificIntegrityAuditReceipt {
       creviceSqueezedCount: number;
       maxFirstLawResidual: number;
       maxRelativeVolumeError: number;
+    };
+    invariant11Frontier2026QuantumCouncilAnd25Species: {
+      passed: boolean;
+      hoggarLinesQuantum: number;
+      hoggarNchvScore: number;
+      cegaClassicalMax: number;
+      cospectralJordanGap: number;
+      noSignalingMarginalDev: number;
+      rs32BitBurstUncorrectableBlocks: number;
+      distinctLineageSpecies: number;
+    };
+    invariant12HundredForensicPassesAndOmniDome100Seeds: {
+      passed: boolean;
+      forensicPassesPassed: number;
+      forensicMaxFirstLawResidual: number;
+      forensicFinalChainSha256: string;
+      omniDomeSeedsPassed: number;
+      omniDomeMaxFirstLawResidual: number;
+      omniDomeMaxCarbonError: number;
+      omniDomeMaxNitrogenError: number;
     };
   };
 }
@@ -682,6 +711,66 @@ export async function runScientificIntegrityAudit(
     maxFirstLawResidual100 < 1e-12 &&
     maxRelativeVolumeError100 < 0.01;
 
+  // -------------------------------------------------------------------------
+  // Invariant 11: 2026 Frontier Quantum Contextuality, RS[15,11] Burst Codec & 25-Species Matrix
+  // -------------------------------------------------------------------------
+  const hoggar = evaluateHoggar64ContextualityWitness();
+  const cega = evaluateCega18AndKcbsWitnesses();
+  const cospec = evaluateCospectralTwinsJordanGap();
+  const bell = evaluateXenomimicNoSignalingBellTwins(0.0);
+  const rs = new ReedSolomonGf16Neuralese();
+  const burstPkt = rs.encodeInterleavedVector11([0.85, -0.72, 0.44, -0.15, 0.91, -0.63, 0, 0.33, -0.88, 0.52, -0.27]);
+  for (let k = 12; k < 20; k++) burstPkt[k] ^= 0x0d; // 32-bit contiguous burst
+  const burstDec = rs.decodeInterleavedVector11(burstPkt);
+  const distinctLineageSpecies = new Set(LINEAGE_SPECIES_25.map(s => `${s.id}:${s.modelSubstrateId}:${s.geometrySubstrateId}`)).size;
+  const cospectralJordanGap = Math.abs(cospec.sigma1JordanCubicTrace - cospec.sigma0JordanCubicTrace);
+  const inv11Passed =
+    hoggar.quantumCorrelationSum === 315 &&
+    hoggar.hoggarNchvSignedScore === 189 &&
+    hoggar.qgtFrustratedCount === 63 &&
+    cega.cegaMaxClassicalSatisfiedBases === 8 &&
+    cega.cegaQuantumSatisfiedBases === 9 &&
+    cospectralJordanGap === 384 &&
+    cospec.srg16MaxEigenvalueDiff < 1e-9 &&
+    bell.noSignalingMarginalDeviation < 1e-12 &&
+    bell.quantumChshWinProbability > 0.85 &&
+    burstDec.uncorrectableBlocks === 0 &&
+    distinctLineageSpecies === 25;
+
+  // -------------------------------------------------------------------------
+  // Invariant 12: 100 Sequential Forensic Passes & 100-Seed Omni-Dome Biosphere Closure
+  // -------------------------------------------------------------------------
+  const crucible100 = runHundredPassForensicCrucible(2026);
+  let omniDomeSeedsPassed = 0;
+  let omniDomeMaxFirstLawResidual = 0;
+  let omniDomeMaxCarbonError = 0;
+  let omniDomeMaxNitrogenError = 0;
+  for (let s = 100; s <= 199; s++) {
+    const dome = new OmniBiomeDomeWorld(s);
+    for (let t = 0; t < 20; t++) dome.step(0.1);
+    const tel = dome.lastTelemetry;
+    if (
+      Number.isFinite(tel.totalSystemEnergyKj) &&
+      tel.totalSystemEnergyKj > 0 &&
+      tel.firstLawMaxAgentResidual < 1e-12 &&
+      tel.totalCarbonMassError < 1e-10 &&
+      tel.totalNitrogenMassError < 1e-10
+    ) {
+      omniDomeSeedsPassed += 1;
+    }
+    if (tel.firstLawMaxAgentResidual > omniDomeMaxFirstLawResidual) omniDomeMaxFirstLawResidual = tel.firstLawMaxAgentResidual;
+    if (tel.totalCarbonMassError > omniDomeMaxCarbonError) omniDomeMaxCarbonError = tel.totalCarbonMassError;
+    if (tel.totalNitrogenMassError > omniDomeMaxNitrogenError) omniDomeMaxNitrogenError = tel.totalNitrogenMassError;
+  }
+  const inv12Passed =
+    crucible100.allStrictlyImproved &&
+    crucible100.passedCount === 100 &&
+    crucible100.maxFirstLawResidual < 1e-12 &&
+    omniDomeSeedsPassed === 100 &&
+    omniDomeMaxFirstLawResidual < 1e-12 &&
+    omniDomeMaxCarbonError < 1e-10 &&
+    omniDomeMaxNitrogenError < 1e-10;
+
   const allInvariantsPassed =
     inv1Passed &&
     inv2Passed &&
@@ -692,7 +781,9 @@ export async function runScientificIntegrityAudit(
     inv7Passed &&
     inv8Passed &&
     inv9Passed &&
-    inv10Passed;
+    inv10Passed &&
+    inv11Passed &&
+    inv12Passed;
 
   const receipt: ScientificIntegrityAuditReceipt = {
     schema: 'alife-grade-a-scientific-integrity-audit/v3.0',
@@ -770,6 +861,26 @@ export async function runScientificIntegrityAudit(
         creviceSqueezedCount,
         maxFirstLawResidual: maxFirstLawResidual100,
         maxRelativeVolumeError: maxRelativeVolumeError100,
+      },
+      invariant11Frontier2026QuantumCouncilAnd25Species: {
+        passed: inv11Passed,
+        hoggarLinesQuantum: hoggar.quantumCorrelationSum,
+        hoggarNchvScore: hoggar.hoggarNchvSignedScore,
+        cegaClassicalMax: cega.cegaMaxClassicalSatisfiedBases,
+        cospectralJordanGap,
+        noSignalingMarginalDev: bell.noSignalingMarginalDeviation,
+        rs32BitBurstUncorrectableBlocks: burstDec.uncorrectableBlocks,
+        distinctLineageSpecies,
+      },
+      invariant12HundredForensicPassesAndOmniDome100Seeds: {
+        passed: inv12Passed,
+        forensicPassesPassed: crucible100.passedCount,
+        forensicMaxFirstLawResidual: crucible100.maxFirstLawResidual,
+        forensicFinalChainSha256: crucible100.finalChainSha256,
+        omniDomeSeedsPassed,
+        omniDomeMaxFirstLawResidual,
+        omniDomeMaxCarbonError,
+        omniDomeMaxNitrogenError,
       },
     },
   };
