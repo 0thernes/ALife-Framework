@@ -22,3 +22,7 @@ Independent open-science repositories pairing executable simulation code, machin
 
 - Full `lake build` + `VerifyAxioms.lean` + `leanchecker --fresh` completes in seconds offline with zero external packages (`"packages": []` in `lean/lake-manifest.json`).
 - Exact Lean-vs-runtime abstractions are transparently documented in `docs/statement-fidelity.md`.
+
+## Correction (2026-11-26)
+
+The `82` names in item 2 are 74 distinct theorems plus 8 Palomar aliases, and they concern a separate, hand-written integer model that no proof links to the runtime. No finite-dimensional quantum object is formalized (item 3): the contextuality, `RS[15,11]` and registry/cube entries are arithmetic on hard-coded constants. See `README.md` (What the Lean suite proves and what it does not) and `ERRATA.md`.

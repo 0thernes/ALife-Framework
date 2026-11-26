@@ -27,7 +27,7 @@ npm run audit:scope
 npm run passes:100
 npm run audit:science
 
-# 3. Pure Lean 4.35.0 formal verification (82 theorems, ~5-15s)
+# 3. Pure Lean 4.35.0 formal verification (74 theorems + 8 aliases about a hand-written model, ~5-15s)
 cd lean
 lake build
 lake env lean ALifeProofs/VerifyAxioms.lean
