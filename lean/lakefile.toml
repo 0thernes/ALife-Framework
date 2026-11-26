@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "ALifeProofs"
+version = "3.0.0"
+defaultTargets = ["ALifeProofs", "Challenge", "Solution", "PalomarSolution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+linter.unusedVariables = true
+linter.deprecated = true
+
+[[lean_lib]]
+name = "ALifeProofs"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+srcDir = "../palomar"
+
+[[lean_lib]]
+name = "PalomarSolution"

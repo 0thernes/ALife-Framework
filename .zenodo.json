@@ -1,0 +1,26 @@
+{
+  "title": "ALife Framework v3.0.0: Deterministic Fixed-Arena Artificial-Life Architecture, Pure Lean 4.35.0 Formal Kernel Invariants, and Multi-Stratum Scientific Integrity Verification",
+  "description": "Clean-room deterministic artificial-life simulation kernel (TypeScript + Rust/WASM + WebGL2 SDF observatory) paired with 82 Pure Lean 4.35.0 formal kernel invariants, 825-check 5-arm Holm-Bonferroni qualification suite, 100-pass forensic crucible, 3x1,000 indexed hardening audits, and companion AMS-LaTeX white paper.",
+  "upload_type": "software",
+  "version": "3.0.0",
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "keywords": [
+    "artificial life",
+    "deterministic simulation",
+    "Lean 4",
+    "formal verification",
+    "Kahan-Neumaier conservation",
+    "WebAssembly",
+    "WebGL2",
+    "scientific reproducibility"
+  ],
+  "notes": "Dual-licensed: code and Lean 4.35.0 formal proofs under Apache-2.0 (LICENSE-CODE); manuscript, documentation, and figures under CC-BY-4.0 (LICENSE). AI-assisted engineering disclosed transparently in the manuscript and formalization.yaml."
+}

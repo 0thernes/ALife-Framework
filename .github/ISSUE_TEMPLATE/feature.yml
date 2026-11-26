@@ -1,0 +1,28 @@
+name: Feature / Scientific Proposal
+description: Propose a new organ, formal Lean invariant, benchmark, or observatory capability.
+labels: ["gap"]
+body:
+  - type: dropdown
+    id: finding_class
+    attributes:
+      label: Finding Class
+      options:
+        - gap
+        - hole
+        - blindspot
+        - dilemma
+        - concern
+        - issue
+        - problem
+        - bug
+        - error
+        - conflict
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Scientific Motivation & Falsifiable Criterion
+      description: Describe the proposed capability and the exact falsifiable check or Lean invariant that verifies it.
+    validations:
+      required: true

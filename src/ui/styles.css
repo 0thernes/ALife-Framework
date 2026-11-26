@@ -126,3 +126,9 @@
 .cosmos-honesty-list code{font-size:10px;color:var(--amber)}
 @media(max-width:1100px){.cosmos-lower{grid-template-columns:1fr}.cosmos-lens-bar{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.cosmos-stage{aspect-ratio:4/5;max-height:none}.cosmos-lens-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.cosmos-wse-body{grid-template-columns:1fr}.cosmos-heatmap{width:100%;height:auto;max-width:192px}.cosmos-kv{grid-template-columns:1fr;margin:14px 14px 0}.cosmos-lens-panel .panel-description{margin:10px 14px 0}.cosmos-lens-chart{width:calc(100% - 28px);margin:14px 14px 0}.cosmos-species-list{grid-template-columns:1fr;padding:12px 12px 0}.crucible-row summary{grid-template-columns:16px 56px minmax(0,1fr);}.crucible-bar{display:none}.cosmos-crucible-table,.cosmos-crucible-summary,.cosmos-crucible-filters{margin-left:12px;margin-right:12px}.cosmos-hud{font-size:9px;padding:7px 9px}}
+
+/* WCAG 2.2 AA Accessibility: skip link, keyboard focus ring, and reduced motion (A38) */
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:9999;padding:8px 14px;background:#121a1c;color:#e6f2ea;border:2px solid #a9c5ac;border-radius:6px;text-decoration:none;font-weight:600}
+.skip-link:focus{left:12px}
+:focus-visible{outline:2px solid #d8b377;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.001ms!important;animation-iteration-count:1!important;transition-duration:0.001ms!important;scroll-behavior:auto!important}}

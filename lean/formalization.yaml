@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: "v0.4"
+release_version: "3.0.0"
+
+project:
+  name: "ALife Framework v3.0.0 Formal Invariant Suite (ALifeProofs)"
+  description: >-
+    Zero-Mathlib Lean 4.35.0 formalization of 82 audited theorems (64 core invariants,
+    10 concrete non-vacuity and negative-boundary witnesses, and 8 Palomar contract
+    theorems) certifying the 11-pool First-Law/Second-Law enthalpy ledger trace
+    conservation, closed 4:1 C/N ecological stoichiometry, HEPTARCH 7-seat capped-simplex
+    anti-dictatorship & WCAG <= 3 Hz flash clamp, finite contextuality & cospectral
+    witnesses (Hoggar 315 > 189, CEGA-18 exact parity proof, KCBS, Tsirelson squared
+    hierarchy, srg(16,6,2,2) Jordan cubic gap), GF(2^4) RS[15,11] 32-bit burst &
+    Monarch/Hodge identities, and 75-substrate / 1000-cube / 25-species / 825-check /
+    SeedRegistry custody invariants.
+  authors:
+    - name: "Alexander Stephen Donahue"
+      orcid: "0009-0006-8168-9648"
+      email: "0_0@0thernes.art"
+      affiliation: "Independent Researcher, Spokane, WA, USA"
+  responsible_maintainers:
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
+      email: "0_0@0thernes.art"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "cs.NE"
+    - "cs.LO"
+    - "q-bio.PE"
+  msc2020:
+    - "03B35"
+    - "68T05"
+    - "92B05"
+
+sources:
+  - title: "ALife Framework v3.0.0: Deterministic Fixed-Arena Artificial-Life Architecture, Formal Lean 4.35.0 Kernel Invariants, and Multi-Stratum Scientific Integrity Verification"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "https://github.com/0thernes/ALife-Framework"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original formal invariant suite and companion AMS-LaTeX white paper first
+      presented in this repository. No external DOI, arXiv ID, or peer review is
+      claimed prior to confirmed external assignment.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Certifies exact integer/basis-point/finite-dimensional invariants of the ALife
+    Framework v3.0.0 simulation kernel with zero Mathlib and zero Classical.choice
+    (axioms strictly within [propext, Quot.sound]). Explicitly NOT formalized inside
+    Lean: IEEE-754 floating-point transcendental approximations (verified via
+    differential tests against exact reference oracles and 100-seed/825-check suites),
+    XPBD continuous fluid/hydrostat PDEs, or any overarching open problem from the
+    1,900-problem Unsolved Problems Mega-Atlas (0/1,900 retired).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ALifeProofs.Palomar.m1_ledger_conservation"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "ALifeProofs.Palomar.m2_stoichiometry_closure"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "ALifeProofs.Palomar.m3_heptarch_and_safety"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "ALifeProofs.Palomar.m4_contextuality_witnesses"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "ALifeProofs.Palomar.m5_tensor_and_coding"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "ALifeProofs.Palomar.m6_registry_and_cube"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "ALifeProofs.Palomar.m7_nonvacuity_certificate"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "ALifeProofs.Palomar.prove_all_alife_invariants"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+
+automation:
+  methods:
+    - method: "manual"
+      notes: "Alexander Stephen Donahue conceived the architecture, formal invariant scope, epistemic honesty discipline, and hardening audits, and bears sole responsibility for the work."
+    - method: "agent"
+      models:
+        - "Gemini (Antigravity)"
+      framework: "Antigravity"
+      notes: >-
+        Assisted with Lean 4.35.0 proof engineering, NonVacuity witness construction,
+        TypeScript/WASM/WebGL2 verification harnesses, and AMS-LaTeX typesetting under
+        human direction and audit.
+
+fidelity:
+  divergences: >-
+    Lean 4.35.0 proves exact integer micro-joule ledger conservation, exact integer C/N
+    stoichiometry, exact basis-point HEPTARCH simplex anti-dictatorship, exact CEGA-18
+    parity impossibility, exact GF(2^4) XOR/MDS burst bounds, and exact combinatorial Hodge
+    Pythagorean identities, whereas the TypeScript runtime executes IEEE-754 float64
+    Kahan-Neumaier summation, transcendental physics, and XPBD soft-body dynamics
+    verified separately by differential oracle, property-based, and 100-seed/825-check tests.
+    See `docs/statement-fidelity.md` for the complete row-by-row fidelity matrix.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Not externally peer-reviewed. Machine-checked by Lean 4.35.0 (`lake build`),
+    exhaustive `#print axioms` (`VerifyAxioms.lean`), and independent kernel replay
+    (`lake env leanchecker --fresh ALifeProofs`) with 0 warnings, 0 sorries in `lean/`,
+    0 `native_decide`, and zero `Classical.choice`.

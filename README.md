@@ -1,56 +1,245 @@
-# ALife / Genesis Lab (Framework v3.0 — Complete Build)
+# ALife Framework v3.0.0 (`alife-genesis-lab`)
 
-A clean-room, deterministic implementation of the complete **ALife Framework v3.0** specification across Layers `L0–L10`: a compiled fixed-arena WebAssembly & TypeScript simulation kernel, 11-pool Kahan-Neumaier enthalpy ledger, moiety-conserving Chemoton biochemistry, XPBD incompressible soft-body hydrostat, omnimodal sensorium, 75 neural substrates (`10×10×10` Hybrid Cube), event-driven packed spiking brain, tokenless hippocampal/CTM/HOT executive & Weight-Space Engine (`WSE-OP01..10`), 5-arm consciousness & phenome scorecard, ontogeny/metamorphosis/Baldwin evolution, `O(N+C)` closed spatial biosphere, 19-Tab Master Control Center, 14 Interactive Architecture SVG Models, 6-format lossless sharded data exporter, and unified 13-Gate / 825-Check CI sign-off.
+![Status: Active](https://img.shields.io/badge/status-active-2ea44f.svg)
+![Version: 3.0.0](https://img.shields.io/badge/version-3.0.0-0969da.svg)
+![Code License: Apache-2.0](https://img.shields.io/badge/code%20license-Apache--2.0-blue.svg)
+![Docs & Paper License: CC-BY-4.0](https://img.shields.io/badge/docs%20%26%20paper-CC--BY--4.0-lightgrey.svg)
+![Lean 4.35.0: 82 Theorems](https://img.shields.io/badge/Lean%204.35.0-82%20theorems%20%7C%200%20sorry-8957e5.svg)
+![Build Standard: v1.2.0](https://img.shields.io/badge/Build%20Standard-v1.2.0-1f883d.svg)
 
-**Qualification status:** **100 / 100 Milestones (`M001–M100`)**, **825 / 825 Executable Suite Checks** across all 9 Holm-Bonferroni FWER families (`L1_BUTLIN14` through `L9_HW24`), **5 / 5 Cross-Suite Mirrors (`MIR-01..05`)**, and **13 / 13 Release Gates (`GATE-01–GATE-13`)** pass in automated verification (`artifacts/release-qualification-receipt.json`).
+A clean-room, zero-runtime-dependency deterministic Artificial Life simulation platform spanning **Layers `L0–L10`** (TypeScript + `#![no_std]` Rust WebAssembly + WebGL2 GLSL ES 3.00 SDF observatory) paired with **82 Pure Lean 4.35.0 formal kernel invariants**, **825-check 5-arm Holm–Bonferroni FWER assays**, **12 Laureate anti-theater invariants**, a **100-pass forensic crucible**, **3 × 1,000 indexed hardening audits**, an **honest 1,900-problem Mega-Atlas cross-audit (`0 / 1,900` overarching solved)**, and a **companion AMS-LaTeX white paper**.
 
-## Run & Verify
+- **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), `0_0@0thernes.art`)
+- **Maintenance Status:** `active` (solo independent research project; English `en-US`, `UTF-8` locale supported across UI, CLI, and docs)
+- **White Paper (Frozen PDF):** [paper/dist/Donahue_2026_alife_framework_v3.pdf](paper/dist/Donahue_2026_alife_framework_v3.pdf) · **arXiv Clean-Room Source:** [paper/dist/arxiv_submission.tar.gz](paper/dist/arxiv_submission.tar.gz)
 
-Requires Node.js 24.12+ (developed and verified on Node 25.8.2):
+![ALife Genesis Lab — AAA WebGL2 Omni-Dome Observatory](docs/media/omni-dome-aaa.png)
 
-```powershell
+---
+
+## Quickstart
+
+Requires **Node.js `>= 24.12.0`** (verified on Windows 11 x64 with Node `v25.8.2`, Lean `v4.35.0`, Rust `1.94.1`, Tectonic `0.17.0`). Works **100% offline** with zero secrets or external runtime services.
+
+```bash
+git clone https://github.com/0thernes/ALife-Framework.git
+cd ALife-Framework
 npm ci
-npm run dev             # Starts live laboratory at http://127.0.0.1:55173
+
+# Launch the interactive 19-Tab + AAA WebGL2 Omni-Dome laboratory on http://127.0.0.1:56173
+npm run dev
 ```
 
-Full headless & browser verification commands:
+Run the core headless verification stack from a clean clone:
 
-```powershell
-npm run verify          # Typecheck, all unit/integration tests, AST scan, production build, headless run, and 13-gate release sign-off
-npm run verify:release  # Single headless CI sign-off (825/825 checks, 100/100 milestones, 13/13 gates)
-npm run test:browser    # Playwright Chrome E2E suite (8/8 tests including simultaneous 19-tab + live export == headless SHA-256 parity)
-npm run audit:scope     # Verifies all 17 source document SHA-256 hashes and 2,340/2,340 + 3/3 implementation mappings
-npm run scan            # Enforces deterministic scalar math, zero **, and zero oracle/seed violations across all 40 creature modules
-npm run wasm:build      # Rebuilds public/wasm/alife-core.wasm from kernels/wasm-core
+```bash
+npm run verify          # Typecheck, 330+ unit tests, AST scan (45 files), Vite build, headless run, 13/13 release gates
+npm run audit:scope     # Verifies all 17 spec SHA-256 hashes & 2,340 source-to-code mappings
+npm run audit:science   # 12 Laureate anti-theater invariants (64x820 QR rank 63, 0-ULP Python export checks, 5-arm controls)
+npm run passes:100      # 100 sequential forensic crucible passes + 100-seed Omni-Dome closure
+npm run harden:3x1000   # 1,000-check indexed hardening audit (Cycle 3 --strict)
+npm run test:browser    # Playwright Chromium E2E suite (10/10 tests incl. live export == headless SHA-256 parity)
 ```
 
-## Architecture & Implemented Subsystems (`M001–M100`)
+---
 
-- **L0 Kernel, Determinism & Anti-LARP Firewall (`M001–M010`):** Contiguous SoA `TypedArray` arena and fixed-memory Rust/WASM numerical kernel (`0` WASM `memory.grow` attempts, `0` imports), domain-isolated `Philox4x32-10` PRNG, portable IEEE-754 polynomial/rational scalar math (`expDet`, `lnDet`, `powDet`, `sinDet`, `cosDet`, `tanhDet`), durable burn-on-fail `SeedRegistry`, versioned `.alifebin` snapshots with sparse XOR diff fallback, and `5/5` automated negative-mutant gate (`Leaky-2e-11`, `Cosmetic`, `Oracle`, `Frozen`, `Shuffled`).
-- **L1 Wet Biochemistry & Soma Organs (`M011–M020`):** 11-pool Kahan-Neumaier FP64 ledger (`|ΔE|/(E0+Ein) < 1e-12`), 20-species / 32-reaction moiety-conserving Gánti `A/T/pV_n` Chemoton with conservative two-cell fission, positive-orthant `Z1/Z2` antithetic integral control (`|e_ss| < 1%`), 3-phase fasting ketone protein sparing (`>= 1.6×`), Gibbs-Donnan osmotic pump-leak, Starling cardiac perfusion & O2/lactate debt, 1-trial Garcia visceral conditioning, innate/adaptive immune memory & Michaelis-Menten CYP detox, and optional guarded `0–10`-qubit quantum sensory register with classical controls.
-- **L2 Soft Body & Integument (`M021–M030`):** XPBD incompressible hydrostatic coelom (`|ΔV|/V0 < 1%`, `0` impact `NaN`s), catch-state biotensegrity (`>= 12×` stiffness range, `0.55×` crevice squeeze), `>= 1.8×` passive uneven-terrain locomotion, clotting coagulation (`<= 15 s`), sacrificial autotomy plane, active chromatophore camouflage, viscoelastic footpad & slime adhesion, and multi-chamber / amoeboid / granular continuum mechanics.
-- **L3 Omnimodal Sensorium (`M031–M040`):** Active motion-parallax eye (`<= 12%` depth error), continuum skin (`ε, ε̇, κ, ΔT`), turbulent plume anemotaxis, lateral-line dipole localization + logarithmic cochlea, visceral insula interoception, Földiák decorrelation (`|r_ij| <= 0.15`) + efference-copy cancellation (`>= 70%`), nocturnal active sonar/EOD, in-world electric/magnetic/polarized cues, and zero-effect sensor ring buffer.
-- **L4 75 Substrates, `10×10×10` Cube & Spiking Brain (`M041–M050`):** Complete executable `PM01–25`, `MF01–25`, `GW01–25` catalogue, `T1–T5` starter triples, `1,000/1,000` Hybrid Cube (`661 [OK]`, `20 [OVER]`, `274 [ADAPT]`, `45 [EXCL]`) with `TypedBridge` (`Dequant -> LayerNorm -> KeyedStochQuant`), event-driven packed `int4`/`ternary` CSR spiking core (`k ∈ [1%, 4%]`), adaptive `sLTC/CfC`, 2-compartment apical `dCaAP` XOR, peripheral `int4` ganglia (`>= 50%` central spike/m offload), `||W||_2 <= 0.99` spectral clamp, 3-factor BTSP, and circadian NREM/REM SHY homeostasis.
-- **L5 Hippocampal Memory (`M051–M060`):** 4-slot theta-gamma phase-precession WM, Fusi cascade metaplasticity (`Task-A LCB_95% > -0.05`), `2%` k-WTA SDR configural learning, Modern Hopfield + VSA CA3 recall (`>= 0.90`), hippocampal place/grid dead-reckoning & successor matrix `M=(I-γT)^-1`, awake sharp-wave ripple shortcut stitching, sleep replay consolidation, and non-destructive latent context switching.
-- **L6 Executive Workspace & Tokenless WSE (`M061–M070`):** `O(log M)` up-tree / `O(1)` broadcast CTM Global Workspace (attentional blink Lag-1 sparing + Lags 2–5 dip), `TTC × Novelty` EFE foraging, calibrated second-order HOT monitor (`ECE <= 0.08`, `Brier <= 0.15`), 0-trial sensory-specific satiety devaluation, Riemannian danger-geodesic planner, doorway subgoal discovery, `<= 50 ms` hyperdirect STN veto, aleatoric humility gate, and Ring-0 hardware-trapped `WeightSpaceEngine` (`WSE-OP01..10`, `< 16 KB` diff, `0-bit` SHA-256 domain rollback).
-- **L7 Affect, Selfhood & 5-Arm Scorecard (`M071–M080`):** 4-timescale affective state, `N100` salience-ordered autophagic famine triage, counterfactual regret credit, forked-snapshot `PCI*` zap-and-zip complexity (`Wake > NREM`), Markov blanket `d`-separation, and full 5-arm (`Intact | Passive-Body | Shuffled-Stream | Targeted-Lesion | Size-Matched-Sham`) `Butlin-14`, `Frameworks-10`, and `CQM-25` evaluator.
-- **L8 Ontogeny & Evolution (`M081–M090`):** Yolk-conserved cleavage (`< 1e-12`), Steinberg differential cadherin sorting (`ARI >= 0.80`), critical-period synaptogenesis & PNN closure, Kleiber `M^0.75` allometry, Blackiston pupal metamorphosis (`>= 80%` motor remap, `>= 70%` adult memory retention), bioelectric `V_mem` polarity & ecdysis molt, trehalose cryptobiosis (`< 2%` burn, `>= 90%` revival), disposable-soma senescence (`ρ <= -0.55`), `F1->F3` epigenetic washout, MHC/Zahavi mate choice, and 25-generation Baldwin assimilation without Lamarckian weight copy.
-- **L9 Closed Biosphere & Society (`M091–M098`):** `O(N+C)` toroidal spatial-hash biosphere & carcass detritus mineralization, ATP-honest vocal dialects, kin alarm / trophallaxis / chronic-defector boycott (`<= 15%`), elder pedagogical demonstration & staggered sentinel sleep, stone tool cache unlocking & spoilage episodic memory, 16-agent swarm gradient pooling & vascular zooid castes, 50,000-s 3-guild coexistence + zoopharmacognosy (`-60%` parasite load), and Daisyworld albedo buffering (`<= 0.5×` barren excursion) + MAP-Elites QD archive.
-- **L10 Observatory, Exporter & Release CI (`M099–M100`):** 19-Tab Master Control Center (`HW20` simultaneous 19-tab mode + `SF-SVG-003` 6-level drill-down), 14 Interactive Architecture SVG Models, 4-band hysteresis `FrameGovernor` (`SF-SVG-001`), decoupled lossless sharded exporter (`Parquet`, `HDF5`, `DuckDB`, `NPZ`, `CSV`, and auto-sharded `< 450K`-row `XLS/XLSX`), and unified `verify:release` CI gate.
+## Usage Examples
 
-## Source & Evidence Layout
+### 1. Run the Standalone Quickstart Demo (`examples/quickstart-demo.ts`)
 
-| Path | Purpose |
+```bash
+npm run example
+# Equivalent: node examples/quickstart-demo.ts
+```
+
+Executes the 11-pool Kahan–Neumaier ledger, steps the 25-species 3-stratum `OmniBiomeDomeWorld`, applies HEPTARCH Law 1 capped-simplex projection (`cap = 0.48`), recovers a 32-bit contiguous burst in `GF(2^4)` `RS[15,11]`, and evaluates the Hoggar (`315 > 189`) and CEGA-18 (`9` quantum vs `8` classical) witnesses.
+
+### 2. Import Deterministic Core Modules in TypeScript
+
+```ts
+import { DEFAULT_POOLS, EnergyLedger, POOL } from './src/biology/ledger.ts';
+import { expDet, logDet, pow2Det, sinDet, cosDet, tanhDet } from './src/core/math.ts';
+import { OmniBiomeDomeWorld } from './src/ecology/lineage-25-omni-dome.ts';
+
+const ledger = new EnergyLedger(new Float64Array(11), new Float64Array(11), new Float64Array(8));
+ledger.initialize(DEFAULT_POOLS);
+ledger.transfer(POOL.PATCH, POOL.ATP, 0.05);
+console.log('First-Law residual:', ledger.residual(), 'logDet(e):', logDet(expDet(1)), 'pow2Det(10):', pow2Det(10));
+
+const dome = new OmniBiomeDomeWorld(2026);
+for (let t = 0; t < 20; t++) dome.step(0.1);
+console.log('Omni-Dome First-Law max residual:', dome.lastTelemetry.firstLawMaxAgentResidual);
+```
+
+### 3. Build Standard Audit & One-Word `just` Recipes
+
+```bash
+pwsh scripts/Audit-Repo.ps1 -Path .     # Build Standard v1.2.0 score (100.0% Structure / Completion / Core)
+just --list                             # Lists setup, build, test, lint, bench, lean, harden, reproduce, release
+```
+
+![ALife Genesis Lab — 2D Embodied Creature World](docs/media/creature-world-2d.png)
+
+---
+
+## 5-Second Pure Lean 4.35.0 Verification (82 Constructive Theorems)
+
+Zero Mathlib, zero `sorry` in `lean/`, zero `native_decide`, zero `Classical.choice` — every theorem depends strictly on constructive axioms within `[propext, Quot.sound]`.
+
+```bash
+cd lean
+lake build
+lake env lean ALifeProofs/VerifyAxioms.lean
+lake env leanchecker --fresh ALifeProofs
+lake env leanchecker --fresh PalomarSolution
+cd ..
+npm run audit:axioms
+```
+
+<details>
+<summary><strong>Verbatim <code>#print axioms</code> Output (all 82 audited theorems — drift-checked against <code>results/lean_axioms.txt</code>)</strong></summary>
+
+```text
+'ALifeProofs.LedgerConservation.ledger_pool_count_eq_11' does not depend on any axioms
+'ALifeProofs.LedgerConservation.second_law_sinks_cannot_donate' does not depend on any axioms
+'ALifeProofs.LedgerConservation.mkBalanced_residual_zero' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.LedgerConservation.addPool_totalEnergy' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.LedgerConservation.addPool_preserves_externals' does not depend on any axioms
+'ALifeProofs.LedgerConservation.closedTransfer_conserves_total' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.LedgerConservation.closedTransfer_preserves_residual' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.LedgerConservation.externalImport_preserves_residual' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.LedgerConservation.externalExport_preserves_residual' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.LedgerConservation.applyOp_preserves_residual' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.LedgerConservation.applyTrace_preserves_residual' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.LedgerConservation.dissipateHeat_monotone' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Stoichiometry.assimilate4to1_conserves_C' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Stoichiometry.assimilate4to1_conserves_N' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Stoichiometry.assimilate4to1_exact_ratio' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Stoichiometry.shedToDetritus_conserves_CN' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Stoichiometry.mineralizeDetritus_conserves_CN' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Stoichiometry.applyBioOp_conserves_CN' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Stoichiometry.applyBioTrace_conserves_CN' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Stoichiometry.assimilate4to1_preserves_nonneg' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Stoichiometry.shedToDetritus_preserves_nonneg' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Stoichiometry.mineralizeDetritus_preserves_nonneg' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.HeptarchSimplex.heptarch_seat_count_eq_7' does not depend on any axioms
+'ALifeProofs.HeptarchSimplex.cold_strike_phases_eq_6' does not depend on any axioms
+'ALifeProofs.HeptarchSimplex.simplex_cap_feasible' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.HeptarchSimplex.no_single_seat_majority' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.HeptarchSimplex.any_two_seats_below_total' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.HeptarchSimplex.capped_simplex_at_least_three_active' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.HeptarchSimplex.remaining_five_seats_hold_at_least_400bps' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.HeptarchSimplex.cold_strike_next_in_range' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.HeptarchSimplex.clampFlashMilliHz_le_3000' depends on axioms: [propext]
+'ALifeProofs.HeptarchSimplex.clampFlashMilliHz_idempotent' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.ContextualityWitnesses.hoggar_pauli_count_eq_63' does not depend on any axioms
+'ALifeProofs.ContextualityWitnesses.hoggar_isotropic_lines_eq_315' does not depend on any axioms
+'ALifeProofs.ContextualityWitnesses.hoggar_satisfied_eq_252' does not depend on any axioms
+'ALifeProofs.ContextualityWitnesses.hoggar_nchv_bound_eq_189' does not depend on any axioms
+'ALifeProofs.ContextualityWitnesses.hoggar_strict_contextuality_gap_126' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.ContextualityWitnesses.cega18_no_noncontextual_9_bases' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.ContextualityWitnesses.cega18_classical_max_le_8' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.ContextualityWitnesses.kcbs_squared_strict_separation' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.ContextualityWitnesses.tsirelson_squared_strict_hierarchy' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.ContextualityWitnesses.hoggar_d4_sic_parameters' does not depend on any axioms
+'ALifeProofs.ContextualityWitnesses.cospectral_srg16_jordan_gap_384' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.ContextualityWitnesses.srg16_6_2_2_feasibility' does not depend on any axioms
+'ALifeProofs.TensorAndCoding.rs_mds_distance_eq_5' does not depend on any axioms
+'ALifeProofs.TensorAndCoding.rs_error_radius_eq_2' does not depend on any axioms
+'ALifeProofs.TensorAndCoding.rs_interleaved_burst_eq_32_bits' does not depend on any axioms
+'ALifeProofs.TensorAndCoding.gf16_xor_self_zero' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.TensorAndCoding.gf16_xor_involution' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.TensorAndCoding.monarch_p4_exact_2x_compression' does not depend on any axioms
+'ALifeProofs.TensorAndCoding.monarch_strictly_smaller_for_p_ge_3' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.TensorAndCoding.sqNorm_vecAdd_eq' depends on axioms: [propext]
+'ALifeProofs.TensorAndCoding.hodge_pythagorean_conservation' depends on axioms: [propext]
+'ALifeProofs.TensorAndCoding.nestor_ladder_count_eq_23' does not depend on any axioms
+'ALifeProofs.RegistryAndCube.total_substrates_eq_75' does not depend on any axioms
+'ALifeProofs.RegistryAndCube.hybrid_cube_partition_eq_1000' does not depend on any axioms
+'ALifeProofs.RegistryAndCube.lineage_species_partition_eq_25' does not depend on any axioms
+'ALifeProofs.RegistryAndCube.nine_suite_families_sum_825' does not depend on any axioms
+'ALifeProofs.RegistryAndCube.unique_non_aliased_checks_eq_820' does not depend on any axioms
+'ALifeProofs.RegistryAndCube.appendRecord_strictly_increases_seq' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.RegistryAndCube.burnOnFail_monotone_both' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.RegistryAndCube.custody_burned_never_decreases_append' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.RegistryAndCube.hardening_per_cycle_eq_1000' does not depend on any axioms
+'ALifeProofs.RegistryAndCube.hardening_three_cycles_eq_3000' does not depend on any axioms
+'ALifeProofs.NonVacuity.nonvac_ledger_trace_witness' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.NonVacuity.nonvac_stoichiometry_cycle_witness' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.NonVacuity.nonvac_heptarch_boundary_3_seats_tight' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.NonVacuity.boundary_infeasible_cap_1400_rejected' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.NonVacuity.nonvac_cega18_8_of_9_achievable' depends on axioms: [propext]
+'ALifeProofs.NonVacuity.nonvac_hodge_orthogonal_witness' does not depend on any axioms
+'ALifeProofs.NonVacuity.boundary_monarch_p2_not_smaller' does not depend on any axioms
+'ALifeProofs.NonVacuity.nonvac_flash_clamp_cuts_14000_to_3000' does not depend on any axioms
+'ALifeProofs.NonVacuity.nonvac_custody_burn_sequence' does not depend on any axioms
+'ALifeProofs.NonVacuity.nonvac_all_hypotheses' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Palomar.m1_ledger_conservation' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Palomar.m2_stoichiometry_closure' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Palomar.m3_heptarch_and_safety' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Palomar.m4_contextuality_witnesses' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Palomar.m5_tensor_and_coding' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Palomar.m6_registry_and_cube' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Palomar.m7_nonvacuity_certificate' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Palomar.prove_all_alife_invariants' depends on axioms: [propext, Quot.sound]
+```
+
+</details>
+
+---
+
+## Architecture (`L0–L10`) & Verified Subsystems
+
+- **L0 Fixed-Arena Kernel & Anti-LARP Firewall (`M001–M010`):** Contiguous SoA `Float64Array` arena and `#![no_std]` Rust WASM kernel (`public/wasm/alife-core.wasm`, `0` imports, `0` `memory.grow`), domain-isolated `Philox4x32-10` PRNG, portable IEEE-754 scalar math (`expDet`, `logDet`, `pow2Det`, `sinDet`, `cosDet`, `tanhDet`, `expm1Det`, `sigmoidDet`, `atan2Det`), AST firewall across all `45` core + organ files (`0` findings), burn-on-fail `SeedRegistry`, and `5/5` negative-mutant kills.
+- **L1 Wet Biochemistry & Quantum-Bio Organs (`M011–M020`):** 11-pool Kahan–Neumaier FP64 ledger (`maxFirstLawResidual = 2.22e-16 < 1e-12`), moiety-conserving Gánti Chemoton, antithetic `Z1/Z2` integral control, 300-s real-time Garcia visceral conditioning, 8-state Cry4 radical-pair compass (`Phi_S(pi - theta) == Phi_S(theta)`), FMO ENAQT sweep (with honest classical Förster non-advantage control), Cahan–Datta `p-Bit` Ising routing, and finite contextuality witnesses (`Hoggar 315 > 189`, `CEGA-18 9 > 8`, `KCBS sqrt(5)`, `srg(16,6,2,2)` Jordan cubic gap `384`).
+- **L2–L3 Soft Body & Sensorium (`M021–M040`):** XPBD incompressible hydrostat (`|ΔV|/V0 < 1%`), catch-state biotensegrity (`0.55×` crevice squeeze), Stribeck–Bingham rheology, active motion-parallax vision, turbulent plume anemotaxis, lateral-line dipole localization, and Földiák reafference cancellation.
+- **L4–L6 75 Substrates, HEPTARCH & Frontier WSE (`M041–M070`):** `75/75` pairwise-distinct substrates (`PM01–25`, `MF01–25`, `GW01–25`), `10×10×10` Hybrid Cube (`661 [OK]`, `20 [OVER]`, `274 [ADAPT]`, `45 [EXCL]`), HEPTARCH 7-seat capped-simplex council (`pi_max <= 0.48`), Purkinje 4-flaw cerebellar un-mirroring, `GF(2^4)` `RS[15,11]` 32-bit burst-proof Neuralese, Muon Newton–Schulz, certified rank-2 MPS truncation, Gated DeltaNet, RWKV-7 Householder, Monarch butterfly, Poincaré Möbius geometry, Combinatorial Hodge decomposition, NESTOR 23-rung ladder, and Ring-0 WSE (`0`-bit SHA-256 rollback).
+- **L7–L10 Scorecard, 25-Species Omni-Dome & Observatory (`M071–M100`):** 5-arm indicator batteries (`Butlin-14`, `Frameworks-10`, `CQM-25`; `indicatorOnly: true`), 25-species 3-stratum closed Omni-Dome (`12` Terrestrial, `9` Aquatics, `4` Exosphere; `4:1` C/N mass error `< 1e-10`), `19`-Tab Master Control Center + clean-room WebGL2 GLSL ES 3.00 SDF raymarcher (WCAG 2.2 AA + `<= 3 Hz` flash clamp), and `6`-format `0-ULP` binary exporters (`Parquet`, `HDF5`, `DuckDB`, `NPZ`, `CSV`, `XLSX`).
+
+---
+
+## Honest Verification Boundary & Mega-Atlas Cross-Audit
+
+- **Unsolved Problems Mega-Atlas (`0 / 1,900` Overarching Open Problems Solved):** Audited in [docs/MEGA_ATLAS_AUDIT.md](docs/MEGA_ATLAS_AUDIT.md) against `MegaAtlas_Unsolved_Problems_V2.json.gz` (SHA-256 `eb87b463b2d74dbba19562cc4585467864ad3d9966a62b67649a1e60fa28dd97`). Exact finite witnesses (`QM-011`, `QM-007`, `QC-037`, `AI-036`, `SYS-002`) and bounded testbeds do **not** retire their parent conjectures.
+- **FMO Förster Honesty:** Our FMO model explicitly asserts that classical Förster hopping is **not** beaten at intermediate dephasing; zero biological quantum advantage is claimed.
+- **No Phenomenal Sentience Claims:** Indicator suites (`Butlin-14`, `CQM-25`) evaluate structural software mechanisms only (`indicatorOnly: true`).
+
+## Limitations
+
+- **Platforms Tested vs. Untested:** Locally verified on Windows 11 x64 (`Node v25.8.2`, `Lean v4.35.0`, `Tectonic 0.17.0`, Chromium); `ubuntu-latest` CI is configured in `.github/workflows/ci.yml`; **macOS and ARM64 are locally untested**.
+- **Lean vs. Float64 Boundary:** Lean 4.35.0 proves exact integer, basis-point, and finite-dimensional invariants; IEEE-754 float64 transcendental routines are verified differentially against independent `BigInt` oracles ([docs/statement-fidelity.md](docs/statement-fidelity.md)).
+- **Sample Sizes & Peer Review:** Paired statistical families use `N = 64` seeds (`L1–L9`) and stress sweeps use `N = 100` seeds. Independent research preprint — not externally peer-reviewed. Full Literal-vs-Metaphor table in [LIMITATIONS.md](LIMITATIONS.md) and corrections in [ERRATA.md](ERRATA.md).
+
+---
+
+## Documentation & Governance Map
+
+| Document | Purpose |
 | --- | --- |
-| `spec/ALife-Framework-v3.0-Master-Spec.json` | Pinned canonical v3.0 Master Specification |
-| `spec/source-manifest.json` | SHA-256 and byte lengths of all 17 supplied read-only master documents |
-| `spec/implementation-map.json` | Complete 2,340-record source-to-code & test traceability register |
-| `src/core/` & `kernels/wasm-core/` | Fixed SoA arena, Philox4x32-10, IEEE-754 deterministic math, snapshots, WASM kernel, FrameGovernor |
-| `src/biology/` | 11-pool energy ledger, Chemoton chemistry, fission, osmotic/cardiac/Garcia/immune/quantum organs |
-| `src/softbody/` & `src/sensorium/` | XPBD hydrostat, integument, continuum mechanics, omnimodal sensorium & Földiák reafference |
-| `src/substrates/`, `src/connectome/` & `src/neural/` | 75 substrates, `10×10×10` Cube, S2S bridges, packed CSR codecs, spiking core & sleep plasticity |
-| `src/memory/`, `src/executive/` & `src/wse/` | Hippocampal/SDR/Hopfield-VSA memory, CTM workspace, HOT/EFE planner & Ring-0 Weight-Space Engine |
-| `src/selfhood/`, `src/ontogeny/` & `src/ecology/` | Affect/PCI*/Markov blanket, embryogenesis/Blackiston/Baldwin ontogeny & `O(N+C)` closed biosphere |
-| `src/assays/` | Multi-arm Holm-FWER statistical engine, 5-mutant gate, 825-check suite runner & 13-gate release verifier |
-| `src/ui/` & `src/export/` | Browser laboratory, 19-Tab Master Control Center, 14 SVG Models & 6-format sharded exporter |
-| `tests/` & `browser-tests/` | Unit, integration, statistical, negative-mutant & Playwright Chrome E2E verification suites |
+| [CLAIMS.md](CLAIMS.md) | Numbered claims ledger (`C01–C11`) with commands, tests & refutation conditions |
+| [LIMITATIONS.md](LIMITATIONS.md) | Verification boundaries, untested platforms & Literal-vs-Metaphor table |
+| [REPLICATION.md](REPLICATION.md) | Clean-clone replication protocol, tolerances & dated replication log |
+| [docs/MEGA_ATLAS_AUDIT.md](docs/MEGA_ATLAS_AUDIT.md) | Honest cross-audit against all 1,900 Mega-Atlas open problems (`0 / 1,900` retired) |
+| [docs/statement-fidelity.md](docs/statement-fidelity.md) | Row-by-row Lean 4.35.0 -> White Paper -> Runtime fidelity matrix |
+| [HARDENING_LOG.md](HARDENING_LOG.md) | Full 3-cycle × 1,000-pass (`3,000` checks) hardening audit record |
+| [docs/architecture.md](docs/architecture.md) · [docs/adr/README.md](docs/adr/README.md) | L0–L10 architecture diagram & Architecture Decision Records (`0001–0003`) |
+| [docs/benchmarks.md](docs/benchmarks.md) · [docs/preregistration.md](docs/preregistration.md) | Multi-iteration median/IQR benchmarks & Holm–Bonferroni preregistration |
+| [docs/faq.md](docs/faq.md) · [docs/glossary.md](docs/glossary.md) | Skeptical FAQ, project glossary & 10 finding-class definitions |
+| [docs/threat-model.md](docs/threat-model.md) · [docs/operations.md](docs/operations.md) | STRIDE threat model, SHA-256 verification & offsite backup mirror policy |
+| [docs/reviews/2026-11-25-red-team-audit.md](docs/reviews/2026-11-25-red-team-audit.md) | Adversarial red-team review (`RT-01`..`RT-11`) across all 10 finding classes |
+| [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [repo.yaml](repo.yaml) | Canonical coding-agent entry point & Build Standard v1.2.0 manifest |
+
+## Licensing & Citation
+
+- **Dual License:** Source code, WASM, scripts, tests, and Lean 4.35.0 proofs are licensed under **Apache-2.0** ([LICENSE-CODE](LICENSE-CODE)); the white paper, documentation, and figures are licensed under **CC-BY-4.0** ([LICENSE](LICENSE)). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Citation:** See [CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib).
+
+```bibtex
+@software{donahue2026alife,
+  author  = {Donahue, Alexander Stephen},
+  title   = {{ALife Framework v3.0.0: Deterministic Fixed-Arena Artificial-Life Architecture, Pure Lean 4.35.0 Formal Kernel Invariants, and Multi-Stratum Scientific Integrity Verification}},
+  version = {3.0.0},
+  year    = {2026},
+  url     = {https://github.com/0thernes/ALife-Framework}
+}
+```

@@ -1,0 +1,264 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+\newcommand{\cmd}[1]{{\footnotesize\texttt{#1}}}
+\newcommand{\tcode}[1]{{\scriptsize\nolinkurl{#1}}}
+\newcommand{\tagkc}{\textsc{kernel-checked}}
+\newcommand{\tagpa}{\textsc{program-audited}}
+\newcommand{\tagna}{\textsc{numerical-approx}}
+\newcommand{\tagoc}{\textsc{open-conj}}
+
+\title[ALife Framework v3.0.0]{ALife Framework v3.0.0: A Deterministic Fixed-Arena Artificial-Life Architecture, Pure Lean~4.35.0 Kernel Invariants, and Multi-Stratum Scientific Integrity Verification}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{November 25, 2026}
+\subjclass[2020]{Primary 03B35, 68T05; Secondary 92B05, 68U20}
+\keywords{artificial life, deterministic simulation, Lean 4, formal verification, Kahan--Neumaier conservation, contextuality witnesses, reproducibility}
+
+\begin{document}
+
+\begin{abstract}
+Artificial-life simulations frequently suffer from three compounding failure modes: cross-platform floating-point drift from host math libraries, unverified cosmetic score wrappers masquerading as embodied dynamics, and inflated claims conflating software indicators with biological sentience or solutions to open scientific conjectures. We present \emph{ALife Framework v3.0.0} (\code{alife-genesis-lab}), a clean-room, zero-runtime-dependency deterministic simulation platform spanning eleven architectural layers ($\text{L0}$--$\text{L10}$): a fixed-arena TypeScript and \texttt{\#![no\_std]} Rust WebAssembly numerical core, an $11$-pool Kahan--Neumaier enthalpy ledger, moiety-conserving Chemoton biochemistry, XPBD incompressible soft-body mechanics, $75$ pairwise-distinct neural substrates arranged in a $10\times 10\times 10$ Hybrid Cube, a $25$-species $3$-stratum closed Omni-Dome biosphere enforcing $4{:}1$ carbon/nitrogen stoichiometry, frontier tensor and finite quantum-contextuality modules, and a clean-room WebGL2 GLSL~ES~3.00 signed-distance-field observatory with deterministic Canvas2D fallback.
+
+To separate provable mathematical guarantees from empirical simulation outputs, we pair the executable kernel with: (i) a zero-Mathlib \emph{Lean~4.35.0} formal invariant suite of $82$ audited theorems (\code{ALifeProofs.*} plus Palomar statement-contract specifications) verified by \cmd{lake build}, exhaustive \cmd{\#print axioms}, and independent \cmd{leanchecker --fresh} replay using purely constructive axioms strictly within [\code{propext}, \code{Quot.sound}] (zero \code{sorry}, zero \code{native_decide}, zero \code{Classical.choice}); (ii) an anti-theater verification stack enforcing $825/825$ executable checks across $9$ Holm--Bonferroni FWER families ($64$ paired seeds, centered pivoted QR rank $63$), $12/12$ Laureate scientific-integrity invariants, $5/5$ negative-mutant kills, $0$-ULP external Python validation across $6$ binary export formats, $100/100$ sequential forensic crucible passes, and $3 \times 1{,}000 = 3{,}000$ indexed hardening checks across all $10$ Build Standard~v1.2.0 finding classes; and (iii) an exhaustive cross-audit against all $1{,}900$ problems in the \emph{Unsolved Problems Mega-Atlas}.
+
+\emph{Honest verification boundary:} Our Lean~4.35.0 theorems certify closed integer, basis-point, and finite-dimensional algebraic invariants of this kernel \emph{only}. Zero ($0 / 1{,}900$) overarching Mega-Atlas open problems are solved or retired, our FMO transport model explicitly demonstrates that classical F\"orster hopping is \emph{not} beaten, and architectural indicator suites (\code{Butlin-14}, \code{CQM-25}) do not establish phenomenal sentience.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Scientific Motivation}
+\label{sec:intro}
+
+Reproducible artificial-life (ALife) engineering demands simultaneously satisfying two standards that rarely coexist in one codebase: \emph{bit-exact numerical reproducibility} across runs and exports, and \emph{epistemic falsifiability} that rejects cosmetic scoring wrappers, leaky thermodynamics, and anthropomorphic overclaiming. In conventional browser or GPU simulations, native \code{Math.sin}/\code{Math.exp}/\code{Math.random} calls diverge across host math libraries, dynamic heap allocations introduce unpredictable latency jitter, and third-party 3D game engines obscure whether visual motion reflects physical forces.
+
+\emph{ALife Framework v3.0.0} addresses these gaps through a clean-room stack with zero runtime \code{npm} dependencies and zero external 3D engines. Every stochastic draw is routed through counter-based \code{Philox4x32-10}~\cite{salmon2011parallel}; every transcendental scalar operation uses portable polynomial/rational arithmetic enforced statically across $45$ core and creature organ files; all metabolic energy flows through a paired $11$-pool Kahan--Neumaier compensated enthalpy ledger~\cite{neumaier1974rundungsfehleranalyse} with irreversible Second-Law sinks; and core mathematical invariants are machine-checked in zero-Mathlib Lean~4.35.0~\cite{demoura2021lean4}.
+
+\section{Claims Ledger and Verification Discipline}
+\label{sec:claims}
+
+Every headline claim of this repository is assigned an explicit epistemic tier, verifiable artifact, and refutation condition (Table~\ref{tab:claims}; full command-verified ledger in \code{CLAIMS.md}).
+
+\begin{table}[t]
+\centering
+\caption{Numbered Claims Ledger separating machine-checked Lean~4.35.0 invariants from program-audited assays, numerical approximations, and explicitly open conjectures.}
+\label{tab:claims}
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}P{0.55cm}P{1.95cm}YP{2.75cm}P{2.55cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Tier} & \textbf{Exact Claim Statement} & \textbf{Primary Artifact} & \textbf{Refutation Condition} \\
+\midrule
+C01 & \tagkc & $82$ Pure Lean~4.35.0 theorems (\code{ALifeProofs.*} + \code{PalomarSolution}) compile with $0$ \tcode{sorry}, $0$ \tcode{native_decide}, axioms $\subseteq$ [\tcode{propext}, \tcode{Quot.sound}], and pass \texttt{\scriptsize leanchecker --fresh}. & \tcode{lean/}, \tcode{results/lean_axioms.txt} & Any build/checker failure, unpermitted axiom, or README drift. \\
+C02 & \tagpa & $100/100$ Milestones, $825/825$ checks ($820$ unique + $5$ mirrors) across $9$ Holm--Bonferroni families, $13/13$ release gates, centered QR rank $63$. & \tcode{scripts/verify-release.ts}, \tcode{audit-scientific-integrity.ts} & Any gate fails, family flips, or centered rank $< 63$. \\
+C03 & \tagpa & Zero host libm, zero \tcode{**}, zero wall-clock calls across $45$ scanned files; dual fresh runs yield bit-exact \tcode{stateHash} parity. & \tcode{scripts/scan.ts}, \tcode{tests/verification-ladder-b10-b14.test.ts} & Any AST finding $\ge 1$ or dual-run hash divergence. \\
+C04 & \tagna & $11$-pool ledger holds $|\Delta E|/(E_0+E_{\mathrm{in}}) < 10^{-12}$, XPBD holds $|\Delta V|/V_0 < 1\%$, and Omni-Dome holds C/N error $< 10^{-10}$ across $100$ seeds. & \tcode{scripts/run-100-passes.ts}, \tcode{results/paper_metrics.json} & Any seed exceeds stated conservation tolerance or emits \tcode{NaN}. \\
+C05 & \tagpa & All $75$ neural substrates ($25$ PM, $25$ MF, $25$ GW) are pairwise distinct; $10\times 10\times 10$ Cube partitions into $661/20/274/45$. & \tcode{src/substrates/catalogue-cube.ts} & Any substrate collision or cube count mismatch. \\
+C06 & \tagpa & Finite witnesses hold exact values: Hoggar $315 > 189$, CEGA-18 $9 > 8$, KCBS $\sqrt{5}$, \tcode{srg(16,6,2,2)} gap $384$, No-Signaling $<10^{-12}$, \tcode{RS[15,11]} $32$-bit bursts. & \tcode{quantum-contextuality-2026.ts}, \tcode{heptarch-council.ts} & Any witness error or uncorrectable $8$-nibble burst. \\
+C07 & \tagpa & $6$-format lossless binary exporters (Parquet, HDF5, DuckDB, NPZ, CSV, XLSX) achieve $0$-ULP parity in independent Python parsers. & \tcode{sharded-exporter.ts}, \tcode{verify-binary-exports.py} & Any parser error or $\ge 1$ ULP discrepancy. \\
+C08 & \tagpa & $100/100$ sequential crucible passes strictly reduce defects; $3 \times 1{,}000 = 3{,}000$ indexed hardening passes close Cycle~1 findings to $1{,}000/1{,}000$ in Cycle~3. & \tcode{hundred-pass-crucible.ts}, \tcode{hardening-3x1000.ts} & Any crucible non-regression failure or Cycle~3 failure. \\
+C09 & \tagoc & Zero ($0/1{,}900$) overarching \emph{Unsolved Problems Mega-Atlas} problems are solved; FMO does not beat classical F\"orster; indicator suites do not establish sentience. & \tcode{docs/MEGA_ATLAS_AUDIT.md}, \tcode{LIMITATIONS.md} & Any text claiming an overarching parent solved or real qualia. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Layered Architecture ($\text{L0}$--$\text{L10}$), Conservation, and 25-Species Omni-Dome}
+\label{sec:arch}
+
+The simulation kernel spans eleven strictly separated architectural layers:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{L0 Fixed-Arena Kernel:} Contiguous Structure-of-Arrays \code{Float64Array} memory paired with a \texttt{\#![no\_std]} Rust WebAssembly binary (\code{alife-core.wasm}, $0$ imports, $0$ \code{memory.grow}), \code{Philox4x32-10}~\cite{salmon2011parallel} domain-isolated PRNG streams, portable scalar transcendentals (\code{expDet}, \code{logDet}, \code{pow2Det}, \code{sinDet}, \code{cosDet}, \code{tanhDet}, \code{expm1Det}, \code{sigmoidDet}, and \code{atan2Det}), and a hash-chained burn-on-fail \code{SeedRegistry}.
+  \item \textbf{L1 Wet Biochemistry \& Physiology:} $11$-pool Kahan--Neumaier compensated enthalpy ledger spanning nine donor accounts (\code{PATCH} through \code{DETRITUS}) plus two irreversible Second-Law sinks (\code{HEAT} and \code{DISS}), moiety-conserving G\'anti Chemoton~\cite{ganti2003principles} with conservative fission, antithetic $Z_1/Z_2$ integral homeostasis, fasting ketone sparing, Gibbs--Donnan osmotic balance, and real-time $300\,\text{s}$ delayed Garcia visceral conditioning.
+  \item \textbf{L2--L3 Soft Body \& Sensorium:} Extended Position-Based Dynamics (XPBD)~\cite{macklin2016xpbd} incompressible hydrostat ($|\Delta V|/V_0 < 1\%$), catch-state biotensegrity ($0.55\times$ crevice squeeze), Stribeck--Bingham rheology, active motion-parallax vision, turbulent plume anemotaxis, lateral-line dipole localization, and F\"oldi\'ak reafference cancellation.
+  \item \textbf{L4--L6 Substrates, Brain \& Executive WSE:} $75$ pairwise-distinct substrates ($25$ precision codecs \code{PM01--25}, $25$ model families \code{MF01--25}, and $25$ geometry operators \code{GW01--25}), the $10\times 10\times 10$ Hybrid Cube ($661$ OK, $20$ OVER, $274$ ADAPT, $45$ EXCL), packed \code{int4}/ternary CSR spiking circuits, hippocampal Hopfield--VSA recall, a calibrated second-order metacognitive monitor, and a Ring-0 Weight-Space Engine (\code{WSE-OP01..10}, $0$-bit SHA-256 rollback).
+  \item \textbf{L7--L10 Indicators, Ontogeny, Omni-Dome \& Observatory:} 5-arm indicator scorecards (\code{Butlin-14}~\cite{butlin2023consciousness}, \code{Frameworks-10}, \code{CQM-25}; explicitly \code{indicatorOnly}), Baldwin assimilation without Lamarckian weight copying, the $25$-species $3$-stratum closed Omni-Dome biosphere ($12$ Terrestrial, $9$ Aquatics, $4$ Exosphere species across $7$ guilds), $6$-format $0$-ULP binary exporters, and a $19$-tab plus WebGL2 GLSL~ES~3.00 SDF observatory obeying a hard $\le 3.0\,\text{Hz}$ WCAG photosensitive clamp.
+\end{enumerate}
+
+Figure~\ref{fig:conservation} reports empirical measurements across $100$ consecutive Omni-Dome seeds ($100\dots 199$, $20$ coupled ticks per seed): maximum per-agent First-Law residual remains well below the $10^{-12}$ gate threshold (peaking near IEEE-754 double precision $\approx 2.22 \times 10^{-16}$), while closed $4{:}1$ carbon and nitrogen mass errors remain strictly below $10^{-10}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig01_first_law_and_cn_closure.pdf}
+  \caption{Empirical $100$-seed Omni-Dome closure (\code{results/paper_metrics.json}): (a) maximum per-agent $11$-pool Kahan--Neumaier First-Law residual relative to the $10^{-12}$ release gate; (b) closed biosphere Carbon and Nitrogen conservation error relative to the $10^{-10}$ stoichiometric gate.}
+  \label{fig:conservation}
+\end{figure}
+
+\section{Frontier Tensor, HEPTARCH Coding, and Finite Quantum-Biology Modules}
+\label{sec:frontier}
+
+Four dedicated deterministic modules extend the kernel with exact finite-dimensional mathematical witnesses and physically constrained computational models:
+
+\subsection{Tensor, Hyperbolic, and Combinatorial Hodge Operators}
+In \code{src/wse/frontier-tensor-2026.ts}, we implement exact deterministic one-sided Jacobi SVD, certified rank-$2$ Matrix Product State (MPS) truncation where the Frobenius truncation error is upper-bounded by the certified $L_2$ singular tail across $50$ random trials, Muon Newton--Schulz polar orthogonalization reducing matrix condition numbers by $>10\times$, zero-crosstalk Gated DeltaNet associative fast weights, non-commuting Householder RWKV-7 transitions, Monarch block-butterfly layers ($2p^3 = 128$ parameters vs.\ $p^4 = 256$ dense at $p = 4$), Poincar\'e-disk M\"obius gyrovector addition and geodesic distance, combinatorial Hodge--Helmholtz flow decomposition~\cite{jiang2011statistical} satisfying exact $\langle g, c \rangle = 0$ and $\|f\|^2 = \|g\|^2 + \|c\|^2$, and the $23$-rung NESTOR precision ladder.
+
+\subsection{HEPTARCH Council, Purkinje Un-Mirroring, and RS[15,11] Coding}
+In \code{src/neural/heptarch-council.ts}, Law~1 projects $7$ council seat logits onto the capped simplex $\{\pi \in \Delta_6 : \pi_i \le 0.48\}$, mathematically guaranteeing that no single seat holds a majority and at least $3$ seats remain active. A cerebellar Purkinje adapter learns online from re-afference to invert four simultaneous plant defects (\code{scramble}, \code{leaky}, \code{backwards}, \code{misfire}) below $0.05$ RMSE. Inter-agent neuralese uses a $4$-way interleaved Reed--Solomon \code{RS[15,11]}~\cite{reed1960polynomial} codec over $\mathbb{F}_{16}$ ($d_{\min} = 5$, $t = 2$ symbols per block), recovering every $32$-bit ($8$-nibble) contiguous burst error across all packet offsets.
+
+\subsection{Finite Contextuality Witnesses and Honest Quantum-Biology Models}
+In \code{src/biology/quantum-contextuality-2026.ts}, we implement exact deterministic algebraic verifiers for: (i) the $3$-qubit Hoggar SIC-POVM~\cite{hoggar1998lines} over $W(5,2)$ ($63$ flat non-identity Paulis, $315$ isotropic lines, $63$ frustrated hexagon lines, signed NCHV bound $189$, gap $126$); (ii) Cabello's $18$-vector $4$D Kochen--Specker proof (\code{CEGA-18})~\cite{cabello1996bell} ($9$ orthogonal tetrads, exhaustive classical maximum $8$); (iii) the $5$-cycle KCBS inequality~\cite{klyachko2008simple} ($\sqrt{5} > 2$); (iv) $2$-R\'enyi stabilizer magic ($M_2(|\Phi^+\rangle)=0$, $M_2(|T\rangle^{\otimes 2}) = \log_2(16/9)$); (v) the cospectral strongly regular twins $\mathrm{srg}(16,6,2,2)$ ($4\times 4$ Rook vs.\ Shrikhande~\cite{shrikhande1959uniqueness}: identical eigenvalues $<10^{-9}$, equal quadratic trace $2{,}240$, distinct cubic Jordan trace $15{,}360$ vs.\ $14{,}976$, gap $384$); and (vi) no-signaling Bell twins with marginal drift $<10^{-12}$ obeying the Tsirelson ceiling $\cos^2(\pi/8)$.
+
+Figure~\ref{fig:quantum} plots two reduced open-system models alongside explicit negative controls. Panel~(a) evaluates the $4$-chromophore GKSL/Lindblad Fenna--Matthews--Olson (FMO) dephasing sweep~\cite{plenio2008dephasing} ($\mathrm{Tr}(\rho)$ error $< 10^{-12}$): while $\eta_{\mathrm{Q}}(\gamma)$ exhibits an interior ENAQT optimum near $\gamma \approx 2.0$, \emph{the classical F\"orster hopping surrogate is not beaten} ($\eta_{\mathrm{F\ddot{o}rster}} \ge 0.95\,\eta_{\mathrm{Q}}$), and an automated unit test enforces that no biological quantum advantage is claimed. Panel~(b) plots the $8$-state axial Haberkorn singlet yield $\Phi_S(\theta)$ of the \code{Cryptochrome-4} model~\cite{hore2016radical}, displaying exact inclination inversion symmetry $\Phi_S(\pi-\theta)=\Phi_S(\theta)$ ($<10^{-12}$), sanctuary shielding contrast, and collapse to isotropic $0.25$ under magnetoreceptor lesion.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig02_enaqt_and_cry4_physics.pdf}
+  \caption{Reduced quantum-biology organ measurements (\code{results/paper_metrics.json}): (a) FMO GKSL Lindblad dephasing curve $\eta_{\mathrm{Q}}(\gamma)$ plotted directly against the classical F\"orster surrogate confirming \emph{no} claimed quantum advantage; (b) Cryptochrome-4 axial Haberkorn singlet yield showing exact inclination inversion symmetry around $90^\circ$.}
+  \label{fig:quantum}
+\end{figure}
+
+\section{Pure Lean~4.35.0 Formal Invariant Suite and Statement Fidelity}
+\label{sec:lean}
+
+To eliminate trust in hand-checked algebraic prose, we formalized $82$ kernel invariants in zero-Mathlib \emph{Lean~4.35.0} (\code{lean/}, \code{lakefile.toml} with \code{autoImplicit = false}, \code{relaxedAutoImplicit = false}, \code{linter.unusedVariables = true}, and \code{linter.deprecated = true}). Every file carries a \code{module} header, and a separate Palomar specification contract (\code{palomar/PalomarChallenge.lean} vs.\ \code{lean/PalomarSolution.lean}, \code{lean/comparator.json}, \code{lean/formalization.yaml}) exports the $7$ headline contracts $M_1$--$M_7$ and master conjunction \code{prove_all_alife_invariants}.
+
+\begin{theorem}[Constructive Machine-Checked Kernel Suite]
+\label{thm:lean_master}
+All $82$ audited declarations in \code{ALifeProofs.*} and \code{ALifeProofs.Palomar.*} compile under \cmd{lake build} with zero warnings, zero \code{sorry}, zero \code{native_decide}, and zero Mathlib dependencies; pass independent kernel replay via \cmd{lake env leanchecker --fresh ALifeProofs} and \code{PalomarSolution}; and depend strictly on constructive axioms within \cmd{[propext, Quot.sound]} (zero \code{Classical.choice}, verified verbatim in \code{results/lean_axioms.txt} and drift-checked against \code{README.md}).
+\end{theorem}
+
+\begin{proposition}[Machine-Checked CEGA-18 Parity Impossibility]
+\label{prop:cega18}
+In \code{ALifeProofs.ContextualityWitnesses.cega18_no_noncontextual_9_bases} and \code{cega18_classical_max_le_8}, for any $9$-basis valuation \cmd{basisSums : Fin 9 -> Nat} satisfying the $2$-fold ray incidence double-count $\sum_{b=0}^{8} \mathrm{basisSums}(b) = 2k$ for some $k \in \mathbb{N}$, it is impossible that $\forall b, \mathrm{basisSums}(b) = 1$ (since $9$ is odd); moreover, if $\forall b, \mathrm{basisSums}(b) \le 1$, then $\sum_{b=0}^8 \mathrm{basisSums}(b) \le 8$, with tightness witnessed constructively by \code{NonVacuity.nonvac_cega18_8_of_9_achievable}.
+\end{proposition}
+
+Table~\ref{tab:fidelity} provides the exact statement-fidelity audit mapping every Lean module to its runtime implementation and disclosing every integer-vs-floating-point abstraction (full matrix in \code{docs/statement-fidelity.md}).
+
+\begin{table}[t]
+\centering
+\caption{Statement-Fidelity Matrix linking all $82$ Lean~4.35.0 theorems to runtime code and disclosed abstractions.}
+\label{tab:fidelity}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}P{2.85cm}rP{2.85cm}Y@{}}
+\toprule
+\textbf{Lean Module / Contract} & \textbf{Thms} & \textbf{Runtime Module} & \textbf{Proved Scope \& Disclosed Divergence} \\
+\midrule
+\tcode{LedgerConservation} ($M_1$) & 12 & \tcode{src/biology/ledger.ts} & Exact \tcode{Int} micro-Joule 11-pool trace conservation, sink block, heat monotonicity. Runtime uses FP64 Kahan checked $<10^{-12}$ + \tcode{BigInt} differential oracle. \\
+\tcode{Stoichiometry} ($M_2$) & 10 & \tcode{lineage-25-omni-dome.ts} & Exact \tcode{Int} C/N trace conservation, $4{:}1$ ratio, non-negativity. Runtime uses FP64 checked $<10^{-10}$. \\
+\tcode{HeptarchSimplex} ($M_3$) & 10 & \tcode{heptarch-council.ts} & Exact bps capped-simplex ($7\times 4800\ge 10000$, no majority, $\ge 3$ active seats), WCAG $\le 3000\,\text{mHz}$ clamp. Runtime uses float64 water-filling. \\
+\tcode{ContextualityWitnesses} ($M_4$) & 12 & \tcode{quantum-contextuality-2026.ts} & Hoggar $315>189$, general CEGA-18 parity ($\le 8$), KCBS $4<5$, Tsirelson $4<8<16$, \tcode{srg(16)} gap $384$. Runtime constructs explicit complex rays/spectra. \\
+\tcode{TensorAndCoding} ($M_5$) & 10 & \tcode{frontier-tensor-2026.ts}, \tcode{heptarch-council.ts} & \tcode{RS[15,11]} MDS $d=5$, $32$-bit burst, \tcode{BitVec 4} XOR involution, Monarch $2p^3<p^4$ ($p\ge 3$), exact integer Hodge Pythagorean law, NESTOR $23$. \\
+\tcode{RegistryAndCube} ($M_6$) & 10 & \tcode{catalogue-cube.ts}, \tcode{seed-registry.ts} & $75$ substrates, $1{,}000$ cube ($661/20/274/45$), $25$ species ($12/9/4$), $825/820$ checks, custody burn ratchet, $3\times 1{,}000$ hardening index. \\
+\tcode{NonVacuity} ($M_7$) & 10 & Constructive witnesses & Non-vacuity and tight negative boundaries ($1400$ bps cap rejected, $p=2$ Monarch equality, explicit $8$-of-$9$ CEGA-18 witness). \\
+\tcode{PalomarSolution} & 8 & \tcode{Challenge.lean}, \tcode{comparator.json} & Headline Palomar contracts $M_1$--$M_7$ + \tcode{prove_all_alife_invariants}; zero \tcode{sorry} in \tcode{lean/}, \texttt{\scriptsize leanchecker --fresh} verified. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{100-Pass Forensic Crucible, Anti-Theater Audits, and $3\times 1{,}000$ Hardening}
+\label{sec:hardening}
+
+To guard against superficial test suites, verification is layered across five independent rungs:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{9 Holm--Bonferroni FWER Families ($825$ Checks):} Using $64$ paired held-out seeds across $5$ causal arms (\code{Intact}, \code{Size-Matched-Sham}, \code{Passive-Body}, \code{Shuffled-Stream}, \code{Targeted-Lesion}), all $9$ families satisfy Holm--Bonferroni~\cite{holm1979simple} adjusted significance ($\alpha = 0.05$). Two-pass Modified Gram--Schmidt QR verifies centered rank $63$ on the $64 \times 820$ non-aliased matrix (Invariant~8), defeating low-rank synthetic wrappers.
+  \item \textbf{12 Laureate Scientific-Integrity Invariants:} Verified via \cmd{npm run audit:science}, covering zero-theater AST scans, focal primary-organ knockouts, $300\,\text{s}$ real-time Garcia conditioning dissociation, tampered \code{SeedRegistry} rejection, $0$-ULP external Python validation across Parquet/HDF5/DuckDB/NPZ/CSV/XLSX, $75/75$ pairwise-distinct substrates, and $100$-seed embodied survival.
+  \item \textbf{Verification Ladder (\code{B06--B20}):} \code{tests/verification-ladder-b10-b14.test.ts} executes seeded property-based tests (\code{prop_check}), differential tests against an independent \code{BigInt} oracle (\code{scripts/reference-oracle.ts}), metamorphic scaling/symmetry/isometry tests, golden snapshot parity, negative boundary rejections, named regression tests (\code{E001--E004}), and IEEE-754 edge-value stability checks.
+  \item \textbf{100-Pass Forensic Crucible:} \code{run-100-passes.ts} executes $100$ sequential defect-reduction passes (Figure~\ref{fig:crucible}), strictly improving every baseline defect ($100/100$) with deterministic SHA-256 chain hashing and First-Law residual $< 10^{-12}$.
+  \item \textbf{$3\times 1{,}000$ Indexed Hardening ($3{,}000$ Checks):} \code{hardening-3x1000.ts} audits $10$ indexed sections ($\text{S01}$--$\text{S10} \times 100$ checks) across all $10$ Build Standard~v1.2.0 finding classes (\code{bug}, \code{error}, \code{issue}, \code{problem}, \code{concern}, \code{dilemma}, \code{conflict}, \code{gap}, \code{hole}, \code{blindspot}). Cycle~1 captured $337$ authentic baseline defects ($663/1{,}000$ pass), including stale \code{README.md} port/count/symbol drift, missing WCAG landmarks, missing Lean/paper/Build-Standard artifacts, and bracketed Hybrid Cube key lookup bugs. All defects were systematically remediated across Cycles~2 and~3, documented in \code{HARDENING_LOG.md} and \code{ERRATA.md}.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig03_hundred_pass_improvements.pdf}
+  \caption{Live $100$-Pass Forensic Crucible telemetry (\code{results/paper_metrics.json}): (a) baseline versus upgraded defect metric across passes $1\dots 100$ on a logarithmic axis; (b) per-pass improvement multiplier strictly exceeding $1\times$ on $100/100$ passes.}
+  \label{fig:crucible}
+\end{figure}
+
+\section{Honest Cross-Audit Against the 1,900-Problem Unsolved Problems Mega-Atlas}
+\label{sec:mega_atlas}
+
+We audited \emph{ALife Framework v3.0.0} against all $1{,}900$ deduplicated open problems in \emph{Unsolved Problems Mega-Atlas V2.4.0}~\cite{donahue2026megaatlas} (\code{MegaAtlas_Unsolved_Problems_V2.json.gz}, SHA-256 \code{eb87b463b2d74dbba19562cc4585467864ad3d9966a62b67649a1e60fa28dd97}). Our unvarnished verdict is:
+
+\begin{remark}[Zero Overarching Open Problems Retired]
+\label{rem:zero_retired}
+\textbf{Zero ($0 / 1{,}900$, $0.0\%$)} overarching open problems in the Unsolved Problems Mega-Atlas are solved or retired by \emph{ALife Framework v3.0.0}. Complete problem-by-problem traceability lives in \code{docs/MEGA_ATLAS_AUDIT.md}.
+\end{remark}
+
+We partition all relevant touchpoints cleanly into three tiers (visualized alongside the $25$-species stratum breakdown in Figure~\ref{fig:strata_witness}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Tier~A (Exact Finite Witnesses — $5$ Parent IDs Still Open):} Machine-checked finite instances for \code{QM-011} (Hoggar $315 > 189$, CEGA-18 $9>8$, KCBS $\sqrt{5}$), \code{QM-007} (Tsirelson squared hierarchy and no-signaling marginals), \code{QC-037} ($d=4$ Hoggar SIC parameters), \code{AI-036} (cospectral $\mathrm{srg}(16,6,2,2)$ Jordan cubic separation $384$), and \code{SYS-002} (closed finite kernel invariants). None resolves its parent general conjecture.
+  \item \textbf{Tier~B (Bounded Computational Testbeds — $20$ Parent IDs Still Open):} Operationalized finite surrogates with negative controls mapped to \code{AI-045} (fixed-arena ALife), \code{SYS-009}/\code{SUB-007}/\code{SUB-009} (engineered Markov-blanket $d$-separation and bounded EFE), \code{AI-055}/\code{NEURO-003} (indicator-only batteries), \code{BIO-026}/\code{CHEM-061} (reduced Cry4 and FMO ODEs), \code{BIO-022}/\code{SUB-001} (discrete $V_{\mathrm{mem}}$ model), \code{BIO-046}/\code{SUB-012} (Arrhenius cryptobiosis), \code{AI-021}/\code{NEURO-026}/\code{AI-028}/\code{AI-042}, \code{HW-002}/\code{HW-019}, \code{FLD-034}, and \code{BIO-001}/\code{BIO-008}/\code{BIO-018}.
+  \item \textbf{Tier~C (Fundamentally Untouched Parent Problems):} All $1{,}900$ overarching problems remain open, explicitly including the Hard Problem of Consciousness (\code{NEURO-001}), Digital Mind Ethics (\code{PHIL-005}), the Problem of Other Minds (\code{PHIL-019}), Abiogenesis (\code{BIO-001}), and True OOD Causal AGI (\code{AI-002}).
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig04_lineage25_strata_and_contextuality.pdf}
+  \caption{Biosphere partition and Tier~A finite witnesses (\code{results/paper_metrics.json}): (a) exact $25$-species distribution across Terrestrial ($12$), Aquatics ($9$), and Exosphere ($4$) strata; (b) normalized quantum/Rook separation ratios relative to classical/Shrikhande baselines for Hoggar, CEGA-18, KCBS, and $\mathrm{srg}(16,6,2,2)$.}
+  \label{fig:strata_witness}
+\end{figure}
+
+\section{Limitations, Literal-vs-Metaphor Boundaries, and Threats to Validity}
+\label{sec:limitations}
+
+Table~\ref{tab:metaphor} enforces strict terminology discipline between literal engineering mechanics and biological/cognitive metaphors (Build Standard~v1.2.0 \code{B41}; full document in \code{LIMITATIONS.md}).
+
+\begin{table}[t]
+\centering
+\caption{Literal-vs-Metaphor discipline table preventing anthropomorphic or scientific overclaiming.}
+\label{tab:metaphor}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}P{2.85cm}YY@{}}
+\toprule
+\textbf{Term in Code / UI} & \textbf{Literal Engineering Reality} & \textbf{What It Is Explicitly NOT} \\
+\midrule
+Creature / Species ($25$) & Deterministic SoA state-vector structs executing physics, ledgers, and control loops. & Not living carbon-based organisms or sentient beings. \\
+Consciousness Scorecard & Automated ablation tests of workspace routing, \code{PCI*} LZ complexity, and indicator criteria. & Not a detector of subjective qualia, suffering, or moral status. \\
+HEPTARCH Council & $7$-logit capped-simplex convex arbiter ($\pi_i \le 0.48$) preventing single-objective takeover. & Not conscious sub-personalities or deliberating minds. \\
+Quantum Organ / FMO & Deterministic float64 density matrices, finite algebraic witnesses, and reduced ODEs. & Not physical quantum hardware or proof of biological quantum advantage. \\
+WebGL2 AAA Observatory & Zero-dependency GLSL~ES~3.00 SDF raymarcher (plus Canvas2D fallback) bound to live sim state. & Not a commercial game engine or physically exact optics solver. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Threats to Validity}
+\emph{Internal validity:} Floating-point transcendental routines (\code{src/core/math.ts}) are verified differentially rather than formally inside Lean; future work may formalize IEEE-754 interval error bounds. \emph{External validity:} Local verification executed on Windows~11 x64 (Node~v25.8.2, Lean~v4.35.0, Tectonic~0.17.0, Chromium); \code{ubuntu-latest} CI is configured, while macOS and ARM64 remain locally untested. \emph{Construct validity:} All indicator suites measure engineered software mechanisms and cannot validate consciousness theories empirically.
+
+\section{Reproducibility, Provenance, and Governance Disclosures}
+\label{sec:repro}
+
+\subsection{Clean-Clone Reproduction}
+All artifacts reproduce deterministically from \url{https://github.com/0thernes/ALife-Framework} via \cmd{npm ci}, \cmd{npm run verify}, \cmd{npm run audit:science}, \cmd{npm run passes:100}, \cmd{npm run harden:3x1000}, \cmd{npm run test:browser}, and in \code{lean/} running \cmd{lake build}, \cmd{lake env lean ALifeProofs/VerifyAxioms.lean}, and \cmd{lake env leanchecker --fresh ALifeProofs} (full tolerances and dated replication log in \code{REPLICATION.md}). All figures in this manuscript are generated programmatically from \code{results/paper_metrics.json} via \code{scripts/generate-paper-figures.py}.
+
+\subsection{Licensing, CRediT, AI-Assistance Disclosure, and Conflict of Interest}
+\emph{Dual License:} Source code, TypeScript, Rust/WASM, scripts, tests, and Lean~4.35.0 formal proofs are licensed under \textbf{Apache-2.0} (\code{LICENSE-CODE}); this manuscript, documentation, and figures are licensed under \textbf{CC-BY-4.0} (\code{LICENSE}).
+
+\emph{CRediT Authorship Contribution:} Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID \code{0009-0006-8168-9648}) conceived the architecture, formal invariant scope, verification standards, epistemic honesty boundaries, and adversarial audits, reviewed all code and proofs, and bears sole responsibility for the work.
+
+\emph{Transparent AI-Assistance Disclosure:} AI coding and research assistants (Antigravity / Gemini) assisted with TypeScript/WASM/WebGL2 implementation, Lean~4.35.0 proof engineering, verification harness authoring, and AMS-LaTeX typesetting under continuous human direction, deterministic machine verification, and adversarial audit. Every mathematical claim rests on live Lean~4.35.0 kernel replay and executable tests rather than unverified model output.
+
+\emph{Conflict of Interest, Funding, and Review Status:} The author declares no competing financial interests and received no external funding. This manuscript is an independent technical preprint; no external peer review, journal acceptance, or unminted external DOI/arXiv identifier is claimed.
+
+\FloatBarrier
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

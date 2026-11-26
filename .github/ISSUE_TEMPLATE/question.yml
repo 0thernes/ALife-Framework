@@ -1,0 +1,28 @@
+name: Question / Replication Report
+description: Ask a question, challenge a claim, or submit an independent replication report (B44).
+labels: ["issue"]
+body:
+  - type: dropdown
+    id: finding_class
+    attributes:
+      label: Finding Class
+      options:
+        - issue
+        - concern
+        - dilemma
+        - blindspot
+        - conflict
+        - error
+        - bug
+        - problem
+        - gap
+        - hole
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Question or Replication Details
+      description: Include hardware, OS, commit hash, command output, and any observed tolerances.
+    validations:
+      required: true

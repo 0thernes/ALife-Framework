@@ -1,10 +1,14 @@
 node_modules/
-dist/
+/dist/
 artifacts/
 *.log
+!results/tectonic_build.log
 *.alifebin
 *.cpuprofile
 test-results/
 playwright-report/
 .DS_Store
+.env
 kernels/**/target/
+lean/.lake/
+paper/build/

@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# Project manifest for the Build Standard for LLMs v1.2.0. Read by scripts/Audit-Repo.ps1.
+standard: "1.2.0"
+name: "ALife-Framework"
+version: "3.0.0"
+description: "Clean-room deterministic artificial-life simulation kernel (Layers L0-L10, TypeScript + Rust #![no_std] WASM + WebGL2 SDF observatory) with 82 Pure Lean 4.35.0 formal invariants, 825-check 5-arm Holm-Bonferroni assays, 3x1,000 indexed hardening audits, and companion AMS-LaTeX white paper."
+owner: "0thernes"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+repository: "https://github.com/0thernes/ALife-Framework"
+status: "active"
+license_code: "Apache-2.0"
+license_docs: "CC-BY-4.0"
+year: 2026
+project_type: research
+stack: [node, rust, other]
+flags:
+  public: true
+  package: true
+  visual: true
+  ui: true
+  native: false
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: true
+  perf: true
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+items:
+  A19: {status: done, evidence: "Repository description, homepage URL (https://0thernes.github.io/ALife-Framework/), and curated topics documented in package.json, CITATION.cff, and repo.yaml"}
+  A37: {status: done, evidence: "Explicit latency, memory, WASM size (<256 KiB), and 5 MB tracked-file budgets measured and documented in docs/benchmarks.md"}
+  A38: {status: done, evidence: "WCAG 2.2 AA accessibility in index.html & src/ui/styles.css (skip-to-content link, <main role='main'>, :focus-visible outlines, prefers-reduced-motion, <= 3 Hz flash clamp), UTF-8 and English (en-US) locale declared in README.md"}
+  B03: {status: done, evidence: "Domain-isolated Philox4x32-10 PRNG, portable IEEE-754 scalar math (zero host libm / **), dual-run bit-exact stateHash parity verified across tests and S03/S05/S08 hardening checks"}
+  B05: {status: done, evidence: "Every headline claim in CLAIMS.md maps to a falsifiable test with explicit refutation conditions and negative-control flips (Invariant 3 in scripts/audit-scientific-integrity.ts)"}
+  B06: {status: done, evidence: "Negative boundary tests rejecting second-law sink donation, invalid pool indices, NaN/negative amounts, infeasible simplex caps, tampered SeedRegistry anchors, and underpowered families"}
+  B07: {status: done, evidence: "Named regression tests (E001-E004) in tests/verification-ladder-b10-b14.test.ts mapped directly to CHANGELOG.md Fixed entries and ERRATA.md"}
+  B08: {status: done, evidence: "Golden snapshot tests in tests/verification-ladder-b10-b14.test.ts against tests/golden/headless-summary-v3.json and verbatim results/lean_axioms.txt drift check"}
+  B09: {status: done, evidence: "Contract and schema validation tests across spec/*.json, .alifebin snapshots, and all 6 lossless binary export formats (Parquet, HDF5, DuckDB, NPZ, CSV, XLSX) verified at 0-ULP by external Python parsers"}
+  B11: {status: done, evidence: "Differential tests in tests/verification-ladder-b10-b14.test.ts comparing TypeScript EnergyLedger, C/N stoichiometry, RS[15,11], and WASM Philox against independent BigInt/exact oracle in scripts/reference-oracle.ts"}
+  B12: {status: done, evidence: "Independent exact BigInt/rational reference oracle in scripts/reference-oracle.ts with zero shared code from src/"}
+  B14: {status: done, evidence: "Metamorphic relation tests in tests/verification-ladder-b10-b14.test.ts (energy scaling invariance, permutation invariance of pool totals, Cry4 pi-theta inversion symmetry, Poincare Mobius isometry)"}
+  B20: {status: done, evidence: "IEEE-754 floating-point edge-value tests (0, -0, NaN, +-Infinity, subnormals, 1e14+1e-3-1e14 cancellation) and documented tolerances in tests/verification-ladder-b10-b14.test.ts & docs/benchmarks.md"}
+  B23: {status: n/a, note: "Deterministic single-threaded fixed-arena kernel with no concurrent distributed state-machine interleavings; core transition invariants are proved directly in Pure Lean 4.35.0"}
+  B24: {status: done, evidence: "82 theorems in zero-Mathlib Pure Lean 4.35.0 verified by lake build, VerifyAxioms.lean, and independent lake env leanchecker --fresh replay across ALifeProofs and PalomarSolution"}
+  B25: {status: n/a, note: "kernels/wasm-core is #![no_std] Rust with zero unsafe blocks (native: false); Lean 4.35.0 proofs and TS-vs-WASM differential tests cover kernel correctness"}
+  B27: {status: done, evidence: "Report-only benchmark history logged across runs in results/bench-history.csv by scripts/benchmark-v3.ts (median + IQR over >= 7 warmed runs with checksum verification)"}
+  B28: {status: done, evidence: "5-arm experimental design (Intact, Passive-Body, Shuffled-Stream, Targeted-Lesion, Size-Matched-Sham) across 64 paired seeds plus 100-seed creature and Omni-Dome stress sweeps"}
+  B29: {status: done, evidence: "Exact paired Wilcoxon/sign-flip permutation significance testing implemented in src/assays/family-evaluation.ts and src/assays/statistics.ts"}
+  B30: {status: done, evidence: "Effect sizes and seeded 95% bootstrap confidence intervals reported across all 9 qualification families"}
+  B31: {status: done, evidence: "Holm-Bonferroni family-wise error rate (FWER) correction enforced across all 9 families (825 executable checks) in src/assays/family-evaluation.ts"}
+  B44: {status: done, evidence: "Dated clean-directory independent replication executed and logged in REPLICATION.md with OS, hardware, toolchain versions, commit SHA, and exact verification hashes"}

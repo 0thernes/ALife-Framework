@@ -1,0 +1,15 @@
+title = "ALife-Framework gitleaks configuration (report-only)"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowlist SHA-256 hashes and Build Standard audit regex definitions"
+paths = [
+  '''scripts/audit-repo\.sh''',
+  '''scripts/Audit-Repo\.ps1''',
+  '''scripts/hardening-3x1000\.ts''',
+  '''spec/source-manifest\.json''',
+  '''CHECKSUMS\.sha256''',
+  '''data/MANIFEST\.sha256''',
+]

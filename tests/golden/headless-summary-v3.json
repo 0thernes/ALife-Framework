@@ -1,0 +1,10 @@
+{
+  "schema": "alife-golden-headless-v3.0.0",
+  "seed": 442,
+  "frames": 320,
+  "alive": true,
+  "crevicesSqueezed": 12,
+  "firstLawResidual": 0,
+  "relativeVolumeError": 0.00021797619459106872,
+  "stateHash": "b159e35b97ad5e0271789301b6e66e32cd395de3b237d62c66728cf2be0c8753"
+}

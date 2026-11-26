@@ -1,0 +1,10 @@
+# Append-Only Experiment & Verification Run Log (`docs/run-log.md`)
+
+Append-only audit trail recording major verification, Lean proof, benchmark, hardening, and white-paper runs (Build Standard v1.2.0 `B40`). Past rows are never rewritten; corrections are appended as new rows.
+
+| Timestamp (UTC) | Commit / Version | Operator / Agent | Command(s) | Environment | Key Artifacts & Measured Results |
+| --- | --- | --- | --- | --- | --- |
+| 2026-11-25T00:00:00Z | `c6ed5c7` (`v0.1.0`) | Alexander Stephen Donahue + Antigravity | `npm run verify`, `npm run audit:science`, `npm run passes:100`, `npm run test:browser` | Windows 11 x64, Node v25.8.2, Chromium | `320/320` tests, `825/825` checks, `13/13` gates, `12/12` Laureate invariants, `100/100` crucible, `10/10` Playwright E2E. |
+| 2026-11-25T18:39:36Z | `c6ed5c7` -> `v3.0.0` (Cycle 1) | Alexander Stephen Donahue + Antigravity | `node scripts/hardening-3x1000.ts --cycle 1` | Windows 11 x64, Node v25.8.2 | Baseline Cycle 1: `663/1,000 PASS` (`337` authentic findings classified across 10 classes; digest `16916ee8ea054936`). |
+| 2026-11-25T18:54:00Z | `v3.0.0` (Lean Build) | Alexander Stephen Donahue + Antigravity | `cd lean && lake build && lake env lean ALifeProofs/VerifyAxioms.lean && lake env leanchecker --fresh ALifeProofs && lake env leanchecker --fresh PalomarSolution` | Windows 11 x64, Lean v4.35.0, Lake 5.0.0 | `82/82` theorems compiled (`0` warnings, `0` sorry, `0` Mathlib, `0` `Classical.choice`, axioms `⊆ [propext, Quot.sound]`); saved to `results/lean_axioms.txt`. |
+| 2026-11-25T19:15:00Z | `v3.0.0` (Paper + Cycles 2–3) | Alexander Stephen Donahue + Antigravity | `tectonic -X compile paper/main.tex`, `npm run bench`, `node scripts/hardening-3x1000.ts --cycle 2`, `--cycle 3`, `pwsh scripts/Audit-Repo.ps1 -Path .` | Windows 11 x64, Node v25.8.2, Lean v4.35.0, Tectonic 0.17.0 | Frozen PDF + verified clean-room `arxiv_submission.tar.gz`, `Audit-Repo.ps1` `100.0% / 100.0% / 100.0%`, Cycle 3 `1,000/1,000 PASS` (`3,000` cumulative indexed checks). |

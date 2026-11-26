@@ -1,0 +1,15 @@
+# Build Standard v1.2.0 Finding-Class & Area Labels (A30)
+# Columns: name, color, description
+bug	D73A4A	Code does not do what it intends (crash, wrong output, broken invariant)
+error	B60205	Wrong number, broken link, stale doc count, or factual misstatement
+issue	FBCA04	Operational, workflow, usability, or maintainability friction
+problem	D93F0B	Structural or architectural flaw requiring redesign or hard budget remediation
+concern	E99695	Risk, fragility, security, or epistemic caveat worth tracking
+dilemma	D4C5F9	Trade-off between valid options where the owner decides
+conflict	5319E7	Contradiction between code, docs, specs, licenses, or policies
+gap	0E8A16	Missing required artifact, feature, test, or documentation section
+hole	1D76DB	Incomplete coverage or missing edge-case guard in an existing check
+blindspot	0052CC	Unexamined assumption, hidden confounder, or untested failure mode
+replication	006B75	Independent replication log or verification report (B44)
+lean-formal	0075CA	Pure Lean 4.35.0 formal invariant suite (lean/)
+paper	BFD4F2	AMS-LaTeX white paper and vector figures (paper/)

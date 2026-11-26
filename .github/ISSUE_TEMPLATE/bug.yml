@@ -1,0 +1,36 @@
+name: Bug / Defect Report
+description: Report a reproducible bug, error, or invariant violation in ALife-Framework.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: finding_class
+    attributes:
+      label: Finding Class (Build Standard v1.2.0)
+      description: Select the exact finding class that best categorizes this report.
+      options:
+        - bug
+        - error
+        - issue
+        - problem
+        - concern
+        - dilemma
+        - conflict
+        - gap
+        - hole
+        - blindspot
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime & OS Versions
+      placeholder: "Node v25.8.2, Windows 11 / Ubuntu 24.04, Lean v4.35.0"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps & Seed
+      description: Exact command, seed number, and expected vs. observed output.
+    validations:
+      required: true

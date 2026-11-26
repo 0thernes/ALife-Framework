@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: Apache-2.0
+# Informational cross-platform CI (Build Standard v1.2.0: A10, A25, B17, B18, B35).
+# Never blocks pushes or requires pull requests (Hard Rule R1/R2).
+name: CI (Informational)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Strict typecheck & lint (report-only)
+        run: npm run check && npm run lint
+      - name: Deterministic AST scan (45 core/organ files)
+        run: npm run scan
+      - name: Unit, verification-ladder & integration tests
+        run: npm test
+      - name: Production Vite build & headless verification
+        run: npm run build && npm run headless && npm run verify:release
+      - name: Quickstart example smoke test (A43)
+        run: npm run example
+      - name: Scope audit, 100-pass crucible & axiom sync
+        run: npm run audit:scope && npm run passes:100 && npm run audit:axioms
+      - name: Indexed hardening audit (1,000 checks)
+        run: node scripts/hardening-3x1000.ts --cycle 3
+
+  lean-verify:
+    name: Pure Lean 4.35.0 Formal Invariants (Informational)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build ALifeProofs & audit axioms + leanchecker
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean ALifeProofs/VerifyAxioms.lean
+          lake env leanchecker --fresh ALifeProofs
+          lake env leanchecker --fresh PalomarSolution
+
+  security-and-standard:
+    name: Security & Build Standard Audit (Report-Only)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Dependency audit (npm audit report-only)
+        run: npm audit --audit-level=moderate || true
+      - name: Secret scan (gitleaks report-only)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build Standard v1.2.0 score
+        run: bash scripts/audit-repo.sh .

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "ALife Framework v3.0.0: Deterministic Fixed-Arena Artificial-Life Architecture, Pure Lean 4.35.0 Formal Kernel Invariants, and Multi-Stratum Scientific Integrity Verification"
+message: "If you use this software, formal proof suite, or companion white paper, please cite it using the metadata below."
+type: software
+version: "3.0.0"
+date-released: "2026-11-25"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/ALife-Framework"
+url: "https://0thernes.github.io/ALife-Framework/"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+keywords:
+  - artificial-life
+  - deterministic-simulation
+  - lean4
+  - formal-verification
+  - thermodynamics
+  - webassembly
+  - webgl2
+  - reproducibility

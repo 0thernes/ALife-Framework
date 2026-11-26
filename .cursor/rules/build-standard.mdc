@@ -1,0 +1,6 @@
+---
+description: Canonical project rules and verification commands for ALife-Framework v3.0.0
+alwaysApply: true
+---
+
+Read and follow `AGENTS.md` at the repository root as the single source of truth for architecture, hard rules (direct to `main`, no gates, zero host libm in creature organs, zero overclaiming), the 10 finding classes, and canonical verification commands.

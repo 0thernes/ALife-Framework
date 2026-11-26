@@ -1,0 +1,8 @@
+ALife Framework v3.0.0
+Copyright (c) 2026 Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID 0009-0006-8168-9648).
+
+Dual License:
+- Source code, TypeScript/Rust/WASM kernels, scripts, tests, and Lean 4.35.0 formal proofs: Apache License 2.0 (see LICENSE-CODE).
+- White paper manuscript, documentation, data catalogs, and figures: Creative Commons Attribution 4.0 International (CC-BY-4.0, see LICENSE).
+
+See THIRD_PARTY_NOTICES.md for all development toolchains and third-party dependency licenses.

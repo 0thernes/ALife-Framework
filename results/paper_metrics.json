@@ -1,0 +1,1523 @@
+{
+  "generatedAt": "2026-11-26T03:08:57.142Z",
+  "commitSha": "c6ed5c7",
+  "environment": "win32-x64 Node v25.8.2 (Intel(R) Core(TM) Ultra 9 275HX)",
+  "benchmarks": {
+    "headless": {
+      "median": 61.629,
+      "q1": 60.809,
+      "q3": 61.832,
+      "iqr": 1.023,
+      "min": 59.555,
+      "max": 68.959
+    },
+    "omniDome": {
+      "median": 59.137,
+      "q1": 48.366,
+      "q3": 60.787,
+      "iqr": 12.421,
+      "min": 48.233,
+      "max": 91.905
+    },
+    "crucible": {
+      "median": 382.006,
+      "q1": 375.649,
+      "q3": 399.104,
+      "iqr": 23.454,
+      "min": 362.061,
+      "max": 409.634
+    }
+  },
+  "golden": {
+    "schema": "alife-golden-headless-v3.0.0",
+    "seed": 442,
+    "frames": 320,
+    "alive": true,
+    "crevicesSqueezed": 12,
+    "firstLawResidual": 0,
+    "relativeVolumeError": 0.00021797619459106872,
+    "stateHash": "b159e35b97ad5e0271789301b6e66e32cd395de3b237d62c66728cf2be0c8753"
+  },
+  "omniSeedSeries": [
+    {
+      "seed": 100,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 101,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029970703397467
+    },
+    {
+      "seed": 102,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.033060186979725
+    },
+    {
+      "seed": 103,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.033033506045825
+    },
+    {
+      "seed": 104,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.033190436620572
+    },
+    {
+      "seed": 105,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.02960599528302
+    },
+    {
+      "seed": 106,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03090475006726
+    },
+    {
+      "seed": 107,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032174812920086
+    },
+    {
+      "seed": 108,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.033677052944654
+    },
+    {
+      "seed": 109,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.030085256990322
+    },
+    {
+      "seed": 110,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032589680567632
+    },
+    {
+      "seed": 111,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03326643148088
+    },
+    {
+      "seed": 112,
+      "energyRes": 2.2148213263459053e-16,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03216458314267
+    },
+    {
+      "seed": 113,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 114,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03250213519807
+    },
+    {
+      "seed": 115,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032681163602597
+    },
+    {
+      "seed": 116,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 117,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 118,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032465350570135
+    },
+    {
+      "seed": 119,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03257903379287
+    },
+    {
+      "seed": 120,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032430317745565
+    },
+    {
+      "seed": 121,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03226597976595
+    },
+    {
+      "seed": 122,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03314743852045
+    },
+    {
+      "seed": 123,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.030201325296265
+    },
+    {
+      "seed": 124,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 125,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032711435528345
+    },
+    {
+      "seed": 126,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 127,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 128,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032777446414297
+    },
+    {
+      "seed": 129,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032373070323167
+    },
+    {
+      "seed": 130,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.02960599528302
+    },
+    {
+      "seed": 131,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03055546820051
+    },
+    {
+      "seed": 132,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032242649839986
+    },
+    {
+      "seed": 133,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 134,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.033570228937524
+    },
+    {
+      "seed": 135,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 136,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032867916814094
+    },
+    {
+      "seed": 137,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032947511928164
+    },
+    {
+      "seed": 138,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 139,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.031004365871617
+    },
+    {
+      "seed": 140,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.033425813119738
+    },
+    {
+      "seed": 141,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.033157349408153
+    },
+    {
+      "seed": 142,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.031022282958656
+    },
+    {
+      "seed": 143,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 144,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03275969643705
+    },
+    {
+      "seed": 145,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 146,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03251644499781
+    },
+    {
+      "seed": 147,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032435156050532
+    },
+    {
+      "seed": 148,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 149,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03327487914872
+    },
+    {
+      "seed": 150,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 151,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03232483481299
+    },
+    {
+      "seed": 152,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03203894208706
+    },
+    {
+      "seed": 153,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.033761730387862
+    },
+    {
+      "seed": 154,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029682014150943
+    },
+    {
+      "seed": 155,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03357192845528
+    },
+    {
+      "seed": 156,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03055185943883
+    },
+    {
+      "seed": 157,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032499754721403
+    },
+    {
+      "seed": 158,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.030085992891983
+    },
+    {
+      "seed": 159,
+      "energyRes": 2.2152043577959122e-16,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03199123381313
+    },
+    {
+      "seed": 160,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032303942739148
+    },
+    {
+      "seed": 161,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 162,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.033934735507323
+    },
+    {
+      "seed": 163,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 164,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.02996939559664
+    },
+    {
+      "seed": 165,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032817623494974
+    },
+    {
+      "seed": 166,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032703532197644
+    },
+    {
+      "seed": 167,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 168,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.0326665759802
+    },
+    {
+      "seed": 169,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03266497151527
+    },
+    {
+      "seed": 170,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03234357662758
+    },
+    {
+      "seed": 171,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03273745249273
+    },
+    {
+      "seed": 172,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03205618693033
+    },
+    {
+      "seed": 173,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029663009433964
+    },
+    {
+      "seed": 174,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 175,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 176,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032382300732205
+    },
+    {
+      "seed": 177,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03214483386835
+    },
+    {
+      "seed": 178,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 179,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03227811550849
+    },
+    {
+      "seed": 180,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.033458444534695
+    },
+    {
+      "seed": 181,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03220818903113
+    },
+    {
+      "seed": 182,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 183,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 184,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.033422777458227
+    },
+    {
+      "seed": 185,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032955936747555
+    },
+    {
+      "seed": 186,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.0305594645934
+    },
+    {
+      "seed": 187,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 188,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.03265755013055
+    },
+    {
+      "seed": 189,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.032844736833194
+    },
+    {
+      "seed": 190,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 191,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.02960599528302
+    },
+    {
+      "seed": 192,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.02960599528302
+    },
+    {
+      "seed": 193,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 194,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 195,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.031510724889337
+    },
+    {
+      "seed": 196,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 197,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 198,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    },
+    {
+      "seed": 199,
+      "energyRes": 0,
+      "cErr": 1.1937117960769683e-12,
+      "nErr": 2.984279490192421e-13,
+      "totalEnergyKj": 25.029625000000003
+    }
+  ],
+  "fmoCurve": [
+    {
+      "gamma": 0.005,
+      "quantumEfficiency": 0.32929706072346177,
+      "classicalForsterEfficiency": 0.06578300504328448,
+      "traceError": 1.3322676295501878e-15
+    },
+    {
+      "gamma": 0.02,
+      "quantumEfficiency": 0.3210015482009551,
+      "classicalForsterEfficiency": 0.06578300504328448,
+      "traceError": 1.1102230246251565e-15
+    },
+    {
+      "gamma": 0.08,
+      "quantumEfficiency": 0.3026840270924592,
+      "classicalForsterEfficiency": 0.06578300504328448,
+      "traceError": 4.440892098500626e-16
+    },
+    {
+      "gamma": 0.25,
+      "quantumEfficiency": 0.2926474871447428,
+      "classicalForsterEfficiency": 0.14467029771493414,
+      "traceError": 4.440892098500626e-16
+    },
+    {
+      "gamma": 0.6,
+      "quantumEfficiency": 0.31294683418351354,
+      "classicalForsterEfficiency": 0.29416494714532665,
+      "traceError": 0
+    },
+    {
+      "gamma": 1.2,
+      "quantumEfficiency": 0.3588386880709165,
+      "classicalForsterEfficiency": 0.4070328613812043,
+      "traceError": 8.881784197001252e-16
+    },
+    {
+      "gamma": 2,
+      "quantumEfficiency": 0.39057159280979,
+      "classicalForsterEfficiency": 0.4408337388491734,
+      "traceError": 2.220446049250313e-16
+    },
+    {
+      "gamma": 3.5,
+      "quantumEfficiency": 0.3894659997574854,
+      "classicalForsterEfficiency": 0.40685467056811686,
+      "traceError": 2.220446049250313e-16
+    },
+    {
+      "gamma": 6,
+      "quantumEfficiency": 0.3351403096757668,
+      "classicalForsterEfficiency": 0.3142793582632519,
+      "traceError": 4.440892098500626e-16
+    },
+    {
+      "gamma": 12,
+      "quantumEfficiency": 0.21355141785527598,
+      "classicalForsterEfficiency": 0.17156093776138223,
+      "traceError": 1.4432899320127035e-15
+    },
+    {
+      "gamma": 25,
+      "quantumEfficiency": 0.09669097821870894,
+      "classicalForsterEfficiency": 0.06732300916874288,
+      "traceError": 3.552713678800501e-15
+    },
+    {
+      "gamma": 40,
+      "quantumEfficiency": 0.05007231245795639,
+      "classicalForsterEfficiency": 0.032908333370900794,
+      "traceError": 6.661338147750939e-16
+    }
+  ],
+  "cryCurve": [
+    {
+      "angleDeg": 0,
+      "singletYield": 0.5376898376605739
+    },
+    {
+      "angleDeg": 10,
+      "singletYield": 0.5296308753150213
+    },
+    {
+      "angleDeg": 20,
+      "singletYield": 0.5137622609437191
+    },
+    {
+      "angleDeg": 30,
+      "singletYield": 0.502436701059302
+    },
+    {
+      "angleDeg": 40,
+      "singletYield": 0.49872436724887464
+    },
+    {
+      "angleDeg": 50,
+      "singletYield": 0.49979503090554456
+    },
+    {
+      "angleDeg": 60,
+      "singletYield": 0.502732110174299
+    },
+    {
+      "angleDeg": 70,
+      "singletYield": 0.5057534234598366
+    },
+    {
+      "angleDeg": 80,
+      "singletYield": 0.5078768895637752
+    },
+    {
+      "angleDeg": 90,
+      "singletYield": 0.50863023499648
+    },
+    {
+      "angleDeg": 100,
+      "singletYield": 0.5078768895637752
+    },
+    {
+      "angleDeg": 110,
+      "singletYield": 0.5057534234598365
+    },
+    {
+      "angleDeg": 120,
+      "singletYield": 0.502732110174298
+    },
+    {
+      "angleDeg": 130,
+      "singletYield": 0.49979503090554467
+    },
+    {
+      "angleDeg": 140,
+      "singletYield": 0.4987243672488739
+    },
+    {
+      "angleDeg": 150,
+      "singletYield": 0.5024367010593026
+    },
+    {
+      "angleDeg": 160,
+      "singletYield": 0.5137622609437211
+    },
+    {
+      "angleDeg": 170,
+      "singletYield": 0.5296308753150227
+    },
+    {
+      "angleDeg": 180,
+      "singletYield": 0.5376898376605739
+    }
+  ],
+  "crucibleSeries": [
+    {
+      "passId": "PASS-001",
+      "baselineDefect": 2.5343005471967217e-10,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-002",
+      "baselineDefect": 0.030000000000000002,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-003",
+      "baselineDefect": 0.005,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-004",
+      "baselineDefect": 7.349705945801535e-8,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-005",
+      "baselineDefect": 25.88000000000102,
+      "upgradedDefect": 1.2980022849766897,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-006",
+      "baselineDefect": 0.03,
+      "upgradedDefect": 2.984279490192421e-13,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-007",
+      "baselineDefect": 0.004,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-008",
+      "baselineDefect": 0.050000000000000044,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-009",
+      "baselineDefect": 0.0028000000000000004,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-010",
+      "baselineDefect": 0.12599999999986267,
+      "upgradedDefect": 1.6768808563938364e-12,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-011",
+      "baselineDefect": 1.56,
+      "upgradedDefect": 0.011717387437304883,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-012",
+      "baselineDefect": 1,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-013",
+      "baselineDefect": 1,
+      "upgradedDefect": 0.17241038110924004,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-014",
+      "baselineDefect": 1,
+      "upgradedDefect": 0.20356734099979013,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-015",
+      "baselineDefect": 3,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-016",
+      "baselineDefect": 62,
+      "upgradedDefect": 2.207520693173443,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-017",
+      "baselineDefect": 0.0009000000000000001,
+      "upgradedDefect": 1.1817803680091998e-17,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-018",
+      "baselineDefect": 4.199999999999999,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-019",
+      "baselineDefect": 0.39,
+      "upgradedDefect": 0.16,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-020",
+      "baselineDefect": 0.9000000000000004,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-021",
+      "baselineDefect": 1,
+      "upgradedDefect": 0.02702702702702702,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-022",
+      "baselineDefect": 0.8,
+      "upgradedDefect": 0.17999999999999994,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-023",
+      "baselineDefect": 299999999.72,
+      "upgradedDefect": 3.4699999999999998,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-024",
+      "baselineDefect": 1,
+      "upgradedDefect": 0.2222222222222222,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-025",
+      "baselineDefect": 0.00004949,
+      "upgradedDefect": 0.00000311,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-026",
+      "baselineDefect": 1,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-027",
+      "baselineDefect": 13,
+      "upgradedDefect": 10.600000000000051,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-028",
+      "baselineDefect": 8.5,
+      "upgradedDefect": 5.999999999999984,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-029",
+      "baselineDefect": 1,
+      "upgradedDefect": 0.3333912048884009,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-030",
+      "baselineDefect": 2,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-031",
+      "baselineDefect": 6.339850002884615,
+      "upgradedDefect": 4.5389406921590405,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-032",
+      "baselineDefect": 1.6277569133250673,
+      "upgradedDefect": 1.1102230246251565e-16,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-033",
+      "baselineDefect": 249.98412835960102,
+      "upgradedDefect": 49.741850017570705,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-034",
+      "baselineDefect": 0.02905960266409391,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-035",
+      "baselineDefect": 0.6707029392765382,
+      "upgradedDefect": 0.6035139622147638,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-036",
+      "baselineDefect": 0.9499276875420436,
+      "upgradedDefect": 0.6094284071902101,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-037",
+      "baselineDefect": 0.00031749243373846436,
+      "upgradedDefect": 2.4857893521357255e-13,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-038",
+      "baselineDefect": 0.034616960325066004,
+      "upgradedDefect": 0.0059144449754461315,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-039",
+      "baselineDefect": 0.75,
+      "upgradedDefect": 0.28976175144880867,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-040",
+      "baselineDefect": 19.484241050458515,
+      "upgradedDefect": 0.9321337268920669,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-041",
+      "baselineDefect": 88,
+      "upgradedDefect": 5,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-042",
+      "baselineDefect": 64,
+      "upgradedDefect": 8,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-043",
+      "baselineDefect": 0.587655,
+      "upgradedDefect": 0.004321666666666668,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-044",
+      "baselineDefect": 24,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-045",
+      "baselineDefect": 100000,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-046",
+      "baselineDefect": 0.025,
+      "upgradedDefect": 0.004296874999999999,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-047",
+      "baselineDefect": 3.9694000000000003,
+      "upgradedDefect": 0.0294,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-048",
+      "baselineDefect": 12,
+      "upgradedDefect": 5.684184000000013,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-049",
+      "baselineDefect": 2,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-050",
+      "baselineDefect": 0.000006261387698264044,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-051",
+      "baselineDefect": 49.312037724001804,
+      "upgradedDefect": 0.4852641700953788,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-052",
+      "baselineDefect": 0.004443753959339223,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-053",
+      "baselineDefect": 1.3038404810405297,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-054",
+      "baselineDefect": 1.1423659658795864,
+      "upgradedDefect": 0.31303401397119823,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-055",
+      "baselineDefect": 2.449489742783177,
+      "upgradedDefect": 1.2060109012779445e-15,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-056",
+      "baselineDefect": 4096,
+      "upgradedDefect": 1024,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-057",
+      "baselineDefect": 0.6241305366256742,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-058",
+      "baselineDefect": 3.3333333333333335,
+      "upgradedDefect": 0.31936326350857663,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-059",
+      "baselineDefect": 0.7999999999999998,
+      "upgradedDefect": 8.673617379884032e-16,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-060",
+      "baselineDefect": 1.1361272695481912,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-061",
+      "baselineDefect": 0.5199999999984739,
+      "upgradedDefect": 3.122502256758253e-16,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-062",
+      "baselineDefect": 0.7961684393854574,
+      "upgradedDefect": 0.0037894487536266216,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-063",
+      "baselineDefect": 0.09644904723667186,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-064",
+      "baselineDefect": 1,
+      "upgradedDefect": 0.1737390997458402,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-065",
+      "baselineDefect": 0.52,
+      "upgradedDefect": 0.14,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-066",
+      "baselineDefect": 1,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-067",
+      "baselineDefect": 1,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-068",
+      "baselineDefect": 0.6632118816788493,
+      "upgradedDefect": 0.01657071418843887,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-069",
+      "baselineDefect": 2,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-070",
+      "baselineDefect": 16,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-071",
+      "baselineDefect": 63,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-072",
+      "baselineDefect": 63,
+      "upgradedDefect": 1.1102230246251565e-16,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-073",
+      "baselineDefect": 1,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-074",
+      "baselineDefect": 0.2360679774997898,
+      "upgradedDefect": 1.6653345369377348e-16,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-075",
+      "baselineDefect": 1,
+      "upgradedDefect": 2.6645352591003757e-15,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-076",
+      "baselineDefect": 0.8300749985576876,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-077",
+      "baselineDefect": 0.25,
+      "upgradedDefect": 0.14644660940672616,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-078",
+      "baselineDefect": 1,
+      "upgradedDefect": 5.551115123125783e-17,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-079",
+      "baselineDefect": 1,
+      "upgradedDefect": 0.030000000000000027,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-080",
+      "baselineDefect": 1,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-081",
+      "baselineDefect": 0.65,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-082",
+      "baselineDefect": 1,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-083",
+      "baselineDefect": 0.23399999999999999,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-084",
+      "baselineDefect": 0.6666666666666666,
+      "upgradedDefect": 0.005870795571720766,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-085",
+      "baselineDefect": 72,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-086",
+      "baselineDefect": 4,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-087",
+      "baselineDefect": 25,
+      "upgradedDefect": 17.479931105065198,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-088",
+      "baselineDefect": 1,
+      "upgradedDefect": 0.07478843060875572,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-089",
+      "baselineDefect": 4,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-090",
+      "baselineDefect": 1,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-091",
+      "baselineDefect": 11,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-092",
+      "baselineDefect": 0.1468656691745749,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-093",
+      "baselineDefect": 0.8029865520074964,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-094",
+      "baselineDefect": 24,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-095",
+      "baselineDefect": 24,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-096",
+      "baselineDefect": 5,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-097",
+      "baselineDefect": 8,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-098",
+      "baselineDefect": 1,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-099",
+      "baselineDefect": 1,
+      "upgradedDefect": 0,
+      "firstLawResidual": 0
+    },
+    {
+      "passId": "PASS-100",
+      "baselineDefect": 1,
+      "upgradedDefect": 1.1368683772161603e-12,
+      "firstLawResidual": 0
+    }
+  ],
+  "crucibleChainSha256": "99d7c004ed6ff9227acab32e063295ffaecbf7d3ec2b263fcfb9f604da9f59c8",
+  "witnesses": {
+    "hoggarQuantum": 315,
+    "hoggarClassical": 189,
+    "hoggarFrustrated": 63,
+    "cegaQuantum": 9,
+    "cegaClassical": 8,
+    "kcbsQuantum": 2.23606797749979,
+    "kcbsClassical": 2,
+    "rookJordanCubic": 15360,
+    "shrikhandeJordanCubic": 14976
+  },
+  "strataCounts": {
+    "Terrestrial": 12,
+    "Aquatics": 9,
+    "Exosphere": 4
+  },
+  "trophicCounts": {
+    "Herbivore": 6,
+    "Omnivore": 9,
+    "Symbiont": 3,
+    "ApexPredator": 2,
+    "Autotroph": 3,
+    "Chemotroph": 1,
+    "Decomposer": 1
+  }
+}

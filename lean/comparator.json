@@ -1,0 +1,19 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "ALifeProofs.Palomar.m1_ledger_conservation",
+    "ALifeProofs.Palomar.m2_stoichiometry_closure",
+    "ALifeProofs.Palomar.m3_heptarch_and_safety",
+    "ALifeProofs.Palomar.m4_contextuality_witnesses",
+    "ALifeProofs.Palomar.m5_tensor_and_coding",
+    "ALifeProofs.Palomar.m6_registry_and_cube",
+    "ALifeProofs.Palomar.m7_nonvacuity_certificate",
+    "ALifeProofs.Palomar.prove_all_alife_invariants"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

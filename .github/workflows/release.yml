@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+# Tagged release packaging with SHA256SUMS and build provenance attestations (A11, B37, B38).
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci && npm run build && npm run verify:release
+      - name: Assemble release artifacts & SHA256SUMS
+        run: |
+          mkdir -p release-assets
+          cp paper/dist/Donahue_2026_alife_framework_v3.pdf release-assets/
+          cp paper/dist/arxiv_submission.tar.gz release-assets/
+          cp public/wasm/alife-core.wasm release-assets/
+          cp results/lean_axioms.txt release-assets/
+          (cd release-assets && sha256sum * > SHA256SUMS)
+      - name: Attest build provenance (soft-fail on private repos)
+        continue-on-error: true
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: 'release-assets/*'
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true

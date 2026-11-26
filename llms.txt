@@ -1,0 +1,32 @@
+# ALife-Framework v3.0.0
+
+> Clean-room deterministic artificial-life simulation kernel (Layers L0–L10, TypeScript + Rust `#![no_std]` WASM + WebGL2 SDF observatory) paired with 82 Pure Lean 4.35.0 formal kernel invariants, 825-check 5-arm Holm-Bonferroni assays, 3×1,000 indexed hardening audits, an honest 1,900-problem Mega-Atlas cross-audit (0/1,900 overarching retired), and a companion AMS-LaTeX white paper.
+
+## Core Entry Points
+
+- [README.md](README.md): Overview, quickstart, live Lean 4.35.0 verbatim axioms, usage examples, limitations, and citation
+- [AGENTS.md](AGENTS.md): Canonical instructions, hard rules, layout map, and canonical commands for coding agents
+- [CLAIMS.md](CLAIMS.md): Numbered claims ledger with runnable verification commands and explicit refutation conditions
+- [LIMITATIONS.md](LIMITATIONS.md): Honest verification boundaries, untested platforms, and Literal-vs-Metaphor table
+- [REPLICATION.md](REPLICATION.md): Clean-clone replication protocol, expected tolerances, and dated replication log
+
+## Formal Proofs, White Paper & Scientific Audits
+
+- [lean/README.md](lean/README.md): 82 Pure Lean 4.35.0 theorems (zero Mathlib, zero sorry, `leanchecker --fresh` verified)
+- [docs/statement-fidelity.md](docs/statement-fidelity.md): Row-by-row Lean-to-Paper-to-Code fidelity and divergence table
+- [docs/MEGA_ATLAS_AUDIT.md](docs/MEGA_ATLAS_AUDIT.md): Honest cross-audit against all 1,900 problems in `unsolved-problems-mega-atlas` (`0/1,900` overarching solved)
+- [paper/main.tex](paper/main.tex): Companion AMS-LaTeX white paper source (compiled PDF in `paper/dist/Donahue_2026_alife_framework_v3.pdf`)
+- [HARDENING_LOG.md](HARDENING_LOG.md): Full 3-cycle × 1,000-pass indexed hardening audit log (`3,000` checks across all 10 finding classes)
+
+## Documentation & Governance
+
+- [docs/architecture.md](docs/architecture.md): Layer L0–L10 system architecture and dataflow diagram
+- [docs/adr/README.md](docs/adr/README.md): Architecture Decision Records (`0001–0003`)
+- [docs/benchmarks.md](docs/benchmarks.md): Multi-iteration median + IQR benchmarks and performance budgets
+- [docs/configuration.md](docs/configuration.md): Environment variables and configuration reference
+- [docs/faq.md](docs/faq.md): Frequently asked and skeptical scientific questions
+- [docs/glossary.md](docs/glossary.md): Project vocabulary, literal-vs-metaphor terms, and 10 finding classes
+- [docs/operations.md](docs/operations.md): Backup, offsite mirror policy, and artifact integrity checks
+- [docs/preregistration.md](docs/preregistration.md): Preregistered hypotheses, 9 Holm-Bonferroni FWER families, and seed custody
+- [docs/threat-model.md](docs/threat-model.md): STRIDE threat model and linked mitigations
+- [docs/reviews/2026-11-25-red-team-audit.md](docs/reviews/2026-11-25-red-team-audit.md): Adversarial red-team review with classified findings
