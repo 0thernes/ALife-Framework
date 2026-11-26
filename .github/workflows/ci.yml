@@ -1,21 +1,25 @@
 # SPDX-License-Identifier: Apache-2.0
-# Informational cross-platform CI (Build Standard v1.2.0: A10, A25, B17, B18, B35).
-# Never blocks pushes or requires pull requests (Hard Rule R1/R2).
-name: CI (Informational)
+# Cross-platform CI, 6-kernel Lean 4.35.0 Palomar verification, clean-room Tectonic paper check,
+# SLSA build provenance, Build Standard v1.2.0 audit, and report-only security scans.
+# Never enforces branch protection or PR-only gates (Build Standard Hard Rules R1/R2).
+name: CI — Cross-OS Verify, 6-Kernel Lean 4.35, Paper & Security
 
 on:
   push:
     branches: [main]
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 permissions:
   contents: read
+  id-token: write
+  attestations: write
 
 jobs:
-  verify:
+  verify-cross-os:
     name: Verify (${{ matrix.os }}, Node ${{ matrix.node }})
     runs-on: ${{ matrix.os }}
-    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
@@ -28,52 +32,152 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - name: Strict typecheck & lint (report-only)
+      - name: Strict typecheck & lint
         run: npm run check && npm run lint
       - name: Deterministic AST scan (45 core/organ files)
         run: npm run scan
       - name: Unit, verification-ladder & integration tests
         run: npm test
-      - name: Production Vite build & headless verification
+      - name: Production Vite build, headless verification & 13/13 release gates
         run: npm run build && npm run headless && npm run verify:release
       - name: Quickstart example smoke test (A43)
         run: npm run example
-      - name: Scope audit, 100-pass crucible & axiom sync
-        run: npm run audit:scope && npm run passes:100 && npm run audit:axioms
-      - name: Indexed hardening audit (1,000 checks)
-        run: node scripts/hardening-3x1000.ts --cycle 3
+      - name: Scope audit, 100-pass crucible, creature replay & axiom sync
+        run: npm run audit:scope && npm run passes:100 && npm run creature && npm run audit:axioms
+      - name: Verify SHA-256 manifests
+        run: node scripts/verify-manifests.ts
 
-  lean-verify:
-    name: Pure Lean 4.35.0 Formal Invariants (Informational)
+  lean-six-kernel-and-hardening:
+    name: Pure Lean 4.35.0 (82 Theorems, 6 Kernels, Live Tamper) & 1000-Check Hardening
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
-      - name: Install elan & Lean 4.35.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Install bubblewrap for 6-kernel Palomar sandbox
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - name: Install elan & pinned Lean v4.35.0
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build ALifeProofs & audit axioms + leanchecker
+      - name: Build ALifeProofs + PalomarChallenge, verify 82 constructive axioms & README sync
         working-directory: lean
         run: |
+          set -o pipefail
           lake build
-          lake env lean ALifeProofs/VerifyAxioms.lean
+          lake build PalomarChallenge
+          lake env lean ALifeProofs/VerifyAxioms.lean 2>&1 | tee /tmp/lean_axioms.txt
+          COUNT=$(grep -cE "depends on axioms:|does not depend on any axioms" /tmp/lean_axioms.txt)
+          echo "Audited theorem count: $COUNT"
+          test "$COUNT" -eq 82
+          if grep -iE "\bwarning\b|\berror\b|sorryAx|Classical\.choice|ofReduceBool|trustCompiler|_native" /tmp/lean_axioms.txt; then
+            echo "FORBIDDEN AXIOM OR WARNING DETECTED" >&2
+            exit 1
+          fi
+          tr -d '\r' < ../results/lean_axioms.txt > /tmp/expected_axioms.txt
+          tr -d '\r' < /tmp/lean_axioms.txt > /tmp/observed_axioms.txt
+          diff -u /tmp/expected_axioms.txt /tmp/observed_axioms.txt
+          cd ..
+          npm run audit:axioms
+      - name: Run independent proof kernels (leanchecker, leanchecker-paranoid, lake check, lake comparator)
+        working-directory: lean
+        run: |
           lake env leanchecker --fresh ALifeProofs
           lake env leanchecker --fresh PalomarSolution
+          lake env leanchecker-paranoid --fresh PalomarSolution
+          lake check --paranoid
+          lake comparator --config comparator.json --paranoid
+      - name: Live Negative Comparator Tamper Rejection Test
+        run: |
+          rm -rf /tmp/alife_tamper
+          mkdir -p /tmp/alife_tamper
+          cp -r lean palomar /tmp/alife_tamper/
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("/tmp/alife_tamper/lean/PalomarSolution.lean")
+          txt = p.read_text(encoding="utf-8")
+          new_txt = txt.replace(
+              "ALifeProofs.Solution.m1_ledger_conservation",
+              "by sorry",
+              1,
+          )
+          assert new_txt != txt, "Failed to inject sorry tamper!"
+          p.write_text(new_txt, encoding="utf-8")
+          PY
+          cd /tmp/alife_tamper/lean
+          lake build PalomarSolution
+          if lake comparator --config comparator.json --paranoid; then
+            echo "FAIL: comparator WRONGLY ACCEPTED a sorry-tampered PalomarSolution!" >&2
+            exit 1
+          fi
+          echo "PASS: 6-kernel Palomar comparator cleanly REJECTED sorry-tampered PalomarSolution!"
+          rm -rf /tmp/alife_tamper
+      - name: Indexed 1,000-check hardening suite (Cycle 3 --strict)
+        run: npm run harden:3x1000
+
+  paper-and-provenance:
+    name: AMS-LaTeX Clean-Room arXiv Check, SHA-256 & SLSA Provenance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify SHA-256 manifests
+        run: |
+          sha256sum -c CHECKSUMS.sha256
+          sha256sum -c data/MANIFEST.sha256
+      - name: Install Tectonic TeX engine
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          sudo mv tectonic /usr/local/bin/tectonic
+          tectonic --version
+      - name: Clean-room extract & recompile paper/dist/arxiv_submission.tar.gz
+        run: |
+          rm -rf /tmp/arxiv_clean
+          mkdir -p /tmp/arxiv_clean
+          tar -xzf paper/dist/arxiv_submission.tar.gz -C /tmp/arxiv_clean
+          cd /tmp/arxiv_clean
+          tectonic -X compile main.tex --keep-logs 2>&1 | tee /tmp/clean_tectonic.log
+          if grep -q "Overfull \\\\hbox" /tmp/clean_tectonic.log; then
+            echo "FAIL: Overfull hbox detected in clean-room compile!" >&2
+            exit 1
+          fi
+          if grep -iE "There were undefined references|Citation .* undefined" /tmp/clean_tectonic.log; then
+            echo "FAIL: Undefined references or citations detected!" >&2
+            exit 1
+          fi
+          test -s main.pdf
+          echo "PASS: Clean-room arXiv tarball compiled cleanly ($(stat -c%s main.pdf) bytes, 0 Overfull hbox)."
+      - name: Attest build provenance (SLSA)
+        uses: actions/attest-build-provenance@v2
+        continue-on-error: true
+        with:
+          subject-path: |
+            paper/dist/Donahue_2026_alife_framework_v3.pdf
+            paper/dist/arxiv_submission.tar.gz
+            public/wasm/alife-core.wasm
+            results/lean_axioms.txt
+            CHECKSUMS.sha256
 
   security-and-standard:
-    name: Security & Build Standard Audit (Report-Only)
+    name: Build Standard v1.2.0 Audit & Report-Only Security Scans
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Dependency audit (npm audit report-only)
-        run: npm audit --audit-level=moderate || true
-      - name: Secret scan (gitleaks report-only)
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Build Standard v1.2.0 score
         run: bash scripts/audit-repo.sh .
+      - name: Dependency audit (npm audit report-only)
+        continue-on-error: true
+        run: npm audit --audit-level=moderate || true
+      - name: Secret scan via SHA-256-verified gitleaks v8.30.1 (report-only)
+        continue-on-error: true
+        run: |
+          GITLEAKS_VER="8.30.1"
+          GITLEAKS_SHA="551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VER}/gitleaks_${GITLEAKS_VER}_linux_x64.tar.gz" -o /tmp/gitleaks.tgz
+          echo "${GITLEAKS_SHA}  /tmp/gitleaks.tgz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --config .gitleaks.toml --no-banner --redact

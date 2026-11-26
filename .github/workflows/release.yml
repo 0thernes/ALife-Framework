@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Tagged release packaging with SHA256SUMS and build provenance attestations (A11, B37, B38).
+# Tagged release packaging with SHA256SUMS and SLSA build provenance attestations (A11, B37, B38).
 name: Release
 
 on:
@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - run: npm ci && npm run build && npm run verify:release
+      - run: npm ci && npm run build && npm run verify:release && node scripts/verify-manifests.ts
       - name: Assemble release artifacts & SHA256SUMS
         run: |
           mkdir -p release-assets
@@ -30,8 +30,9 @@ jobs:
           cp paper/dist/arxiv_submission.tar.gz release-assets/
           cp public/wasm/alife-core.wasm release-assets/
           cp results/lean_axioms.txt release-assets/
-          (cd release-assets && sha256sum * > SHA256SUMS)
-      - name: Attest build provenance (soft-fail on private repos)
+          cp CHECKSUMS.sha256 release-assets/
+          (cd release-assets && sha256sum Donahue_2026_alife_framework_v3.pdf arxiv_submission.tar.gz alife-core.wasm lean_axioms.txt CHECKSUMS.sha256 > SHA256SUMS)
+      - name: Attest build provenance (SLSA)
         continue-on-error: true
         uses: actions/attest-build-provenance@v2
         with:

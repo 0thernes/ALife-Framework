@@ -298,7 +298,8 @@ function runS01(c: CheckCollector): void {
   });
   c.add(sec, 'Zero credential/secret regex matches across repo (A24)', secretHits.length === 0, 'concern', secretHits[0] ?? '.', `${secretHits.length} matches`);
   const gitBranch = spawnSync('git', ['symbolic-ref', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  c.add(sec, 'Git working branch is main (Rule R2 / A23)', gitBranch === 'main', 'conflict', '.git/HEAD', `branch=${gitBranch}`); // 13 -> 100
+  const isTagRef = gitBranch === '' && /^refs\/tags\/v\d/.test(process.env.GITHUB_REF ?? '');
+  c.add(sec, 'Git working branch is main (Rule R2 / A23)', gitBranch === 'main' || isTagRef, 'conflict', '.git/HEAD', `branch=${gitBranch || process.env.GITHUB_REF || 'detached'}`); // 13 -> 100
 }
 
 function runS02(c: CheckCollector): void {
