@@ -931,7 +931,7 @@ function runS09(c: CheckCollector): void {
     'lean/ALifeProofs/TensorAndCoding.lean', 'lean/ALifeProofs/RegistryAndCube.lean',
     'lean/ALifeProofs/NonVacuity.lean', 'lean/ALifeProofs/VerifyAxioms.lean',
     'lean/Challenge.lean', 'lean/Solution.lean', 'lean/PalomarSolution.lean',
-    'palomar/PalomarChallenge.lean', 'results/lean_axioms.txt',
+    'lean/PalomarChallenge.lean', 'results/lean_axioms.txt',
   ]; // 20
   for (const lf of leanFiles) {
     const ok = relPathExists(lf) && statSync(join(ROOT, lf)).size > 0;
@@ -954,7 +954,7 @@ function runS09(c: CheckCollector): void {
     } catch { return false; }
   })(), 'error', 'lean/comparator.json', 'comparator config');
   c.add(sec, 'formalization.yaml declares sorry_count: 0 & Apache-2.0', readTextSafe('lean/formalization.yaml').includes('sorry_count: 0') && readTextSafe('lean/formalization.yaml').includes('Apache-2.0'), 'error', 'lean/formalization.yaml', 'formalization metadata');
-  c.add(sec, 'PalomarChallenge.lean lives outside lean/ in palomar/', relPathExists('palomar/PalomarChallenge.lean') && !relPathExists('lean/PalomarChallenge.lean'), 'conflict', 'palomar/PalomarChallenge.lean', 'Palomar separation');
+  c.add(sec, 'PalomarChallenge.lean is isolated & excluded from defaultTargets', relPathExists('lean/PalomarChallenge.lean') && !/defaultTargets\s*=\s*\[[^\]]*PalomarChallenge/.test(lfToml), 'conflict', 'lean/PalomarChallenge.lean', 'Palomar separation');
   c.add(sec, 'scripts/check-readme-axioms.ts drift checker exists', relPathExists('scripts/check-readme-axioms.ts'), 'gap', 'scripts/check-readme-axioms.ts', 'axiom drift checker'); // 10 -> 30
 
   const proofFiles = [

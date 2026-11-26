@@ -136,7 +136,7 @@ Figure~\ref{fig:quantum} plots two reduced open-system models alongside explicit
 \section{Pure Lean~4.35.0 Formal Invariant Suite and Statement Fidelity}
 \label{sec:lean}
 
-To eliminate trust in hand-checked algebraic prose, we formalized $82$ kernel invariants in zero-Mathlib \emph{Lean~4.35.0} (\code{lean/}, \code{lakefile.toml} with \code{autoImplicit = false}, \code{relaxedAutoImplicit = false}, \code{linter.unusedVariables = true}, and \code{linter.deprecated = true}). Every file carries a \code{module} header, and a separate Palomar specification contract (\code{palomar/PalomarChallenge.lean} vs.\ \code{lean/PalomarSolution.lean}, \code{lean/comparator.json}, \code{lean/formalization.yaml}) exports the $7$ headline contracts $M_1$--$M_7$ and master conjunction \code{prove_all_alife_invariants}.
+To eliminate trust in hand-checked algebraic prose, we formalized $82$ kernel invariants in zero-Mathlib \emph{Lean~4.35.0} (\code{lean/}, \code{lakefile.toml} with \code{autoImplicit = false}, \code{relaxedAutoImplicit = false}, \code{linter.unusedVariables = true}, and \code{linter.deprecated = true}). Every file carries a \code{module} header, and a separate Palomar specification contract (\code{lean/PalomarChallenge.lean} vs.\ \code{lean/PalomarSolution.lean}, \code{lean/comparator.json}, \code{lean/formalization.yaml}) exports the $7$ headline contracts $M_1$--$M_7$ and master conjunction \code{prove_all_alife_invariants}.
 
 \begin{theorem}[Constructive Machine-Checked Kernel Suite]
 \label{thm:lean_master}

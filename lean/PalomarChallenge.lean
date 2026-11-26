@@ -7,10 +7,11 @@ public import Challenge
 /-!
 # Palomar Comparator Challenge Contract (`ALife-Framework` v3.0.0)
 
-Statement contract for independent comparator verification (`lean/comparator.json`).
-This module intentionally omits proofs (`sorry`), lives outside `lean/` (in `palomar/`),
-and is excluded from `defaultTargets` in `lean/lakefile.toml`. Every theorem declared
-here is proved with zero `sorry`, zero `native_decide`, and zero custom axioms in
+Statement contract for independent 6-kernel comparator verification
+(`lean/comparator.json` via `lake comparator --config comparator.json --paranoid`).
+This module intentionally omits proofs (`sorry`) and is excluded from `defaultTargets`
+in `lean/lakefile.toml`. Every theorem declared here is proved with zero `sorry`,
+zero `native_decide`, zero `Classical.choice`, and zero custom axioms in
 `lean/Solution.lean` and `lean/PalomarSolution.lean`.
 -/
 

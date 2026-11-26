@@ -22,7 +22,9 @@ export async function retainedFile(file: string, bytes: Uint8Array | string): Pr
 }
 
 export async function captureRegisteredFamily(options: { root: string; entrypoint: string }): Promise<FamilyCapture> {
-  const root = resolve(options.root), entrypoint = normalized(options.entrypoint);
+  const rawRoot = resolve(options.root), entrypoint = normalized(options.entrypoint);
+  if ((await lstat(rawRoot)).isSymbolicLink()) throw new Error('Source root must be a real directory');
+  const root = await realpath(rawRoot);
   if (!/^scripts\/[a-z][a-z0-9-]*\.ts$/.test(entrypoint) || entrypoint.startsWith('scripts/registered-family-')) {
     throw new Error('A direct captured assay entrypoint is required');
   }

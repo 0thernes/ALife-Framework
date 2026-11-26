@@ -18,6 +18,8 @@
 *.html text eol=lf
 *.tsv text eol=lf
 *.csv text eol=lf
+*.txt text eol=lf
+*.log text eol=lf
 *.png binary
 *.pdf binary
 *.wasm binary

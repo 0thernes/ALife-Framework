@@ -9,7 +9,7 @@ public import Solution
 # Palomar Comparator Verified Solution (`ALife-Framework` v3.0.0)
 
 Zero-`sorry`, zero-`native_decide`, zero-Mathlib implementation of every theorem declared
-in `palomar/PalomarChallenge.lean`.
+in `lean/PalomarChallenge.lean`.
 -/
 
 namespace ALifeProofs.Palomar

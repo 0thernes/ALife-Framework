@@ -6,11 +6,11 @@ note: warnings were issued by BibTeX; use --print and/or --keep-logs for details
 note: Rerunning TeX because bibtex was run ...
 note: Rerunning TeX because "main.out" changed ...
 note: Running xdvipdfmx ...
-note: Writing `Z:\[Vibe Coded (AI)]\CLAUDECODE\ALife-Framework\paper\build\main.pdf` (317.71484375 KiB)
-note: Writing `Z:\[Vibe Coded (AI)]\CLAUDECODE\ALife-Framework\paper\build\main.aux` (9.9677734375 KiB)
-note: Writing `Z:\[Vibe Coded (AI)]\CLAUDECODE\ALife-Framework\paper\build\main.log` (17.142578125 KiB)
-note: Writing `Z:\[Vibe Coded (AI)]\CLAUDECODE\ALife-Framework\paper\build\main.out` (5.4404296875 KiB)
+note: Writing `Z:\[Vibe Coded (AI)]\CLAUDECODE\ALife-Framework\paper\build\main.pdf` (317.7255859375 KiB)
 note: Writing `Z:\[Vibe Coded (AI)]\CLAUDECODE\ALife-Framework\paper\build\main.bbl` (4.00390625 KiB)
+note: Writing `Z:\[Vibe Coded (AI)]\CLAUDECODE\ALife-Framework\paper\build\main.aux` (9.9677734375 KiB)
+note: Writing `Z:\[Vibe Coded (AI)]\CLAUDECODE\ALife-Framework\paper\build\main.out` (5.4404296875 KiB)
+note: Writing `Z:\[Vibe Coded (AI)]\CLAUDECODE\ALife-Framework\paper\build\main.log` (17.142578125 KiB)
 note: Writing `Z:\[Vibe Coded (AI)]\CLAUDECODE\ALife-Framework\paper\build\main.blg` (260 B)
 
 === TECTONIC STDERR ===
@@ -532,5 +532,5 @@ df)
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 4393AABB1E93F1B8A246462B0053A1EE;5571.
  )
-Output written on main.xdv (9 pages, 321732 bytes).
+Output written on main.xdv (9 pages, 321676 bytes).
 

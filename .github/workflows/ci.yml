@@ -31,6 +31,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      - uses: astral-sh/setup-uv@v5
       - run: npm ci
       - name: Strict typecheck & lint
         run: npm run check && npm run lint
@@ -93,11 +94,10 @@ jobs:
       - name: Live Negative Comparator Tamper Rejection Test
         run: |
           rm -rf /tmp/alife_tamper
-          mkdir -p /tmp/alife_tamper
-          cp -r lean palomar /tmp/alife_tamper/
+          cp -r lean /tmp/alife_tamper
           python3 - <<'PY'
           from pathlib import Path
-          p = Path("/tmp/alife_tamper/lean/PalomarSolution.lean")
+          p = Path("/tmp/alife_tamper/PalomarSolution.lean")
           txt = p.read_text(encoding="utf-8")
           new_txt = txt.replace(
               "ALifeProofs.Solution.m1_ledger_conservation",
@@ -107,7 +107,7 @@ jobs:
           assert new_txt != txt, "Failed to inject sorry tamper!"
           p.write_text(new_txt, encoding="utf-8")
           PY
-          cd /tmp/alife_tamper/lean
+          cd /tmp/alife_tamper
           lake build PalomarSolution
           if lake comparator --config comparator.json --paranoid; then
             echo "FAIL: comparator WRONGLY ACCEPTED a sorry-tampered PalomarSolution!" >&2
