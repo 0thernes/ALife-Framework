@@ -1,5 +1,6 @@
 cff-version: 1.2.0
 title: "ALife Framework v3.0.0: Deterministic Fixed-Arena Artificial-Life Architecture, Pure Lean 4.35.0 Formal Kernel Invariants, and Multi-Stratum Scientific Integrity Verification"
+abstract: "Deterministic fixed-arena artificial-life simulation in TypeScript and Rust/WebAssembly, with a zero-Mathlib Lean 4.35.0 suite of 74 theorems (plus 8 contract aliases) about a separate, hand-written integer model of the kernel: First-Law residual invariance over finite ledger traces, C/N conservation, and capped-simplex bounds, plus arithmetic checks on hard-coded constants. No proof links the Lean model to the runtime code. No open problem is solved."
 message: "If you use this software, formal proof suite, or companion white paper, please cite it using the metadata below."
 type: software
 version: "3.0.0"

@@ -6,15 +6,18 @@ release_version: "3.0.0"
 project:
   name: "ALife Framework v3.0.0 Formal Invariant Suite (ALifeProofs)"
   description: >-
-    Zero-Mathlib Lean 4.35.0 formalization of 82 audited theorems (64 core invariants,
-    10 concrete non-vacuity and negative-boundary witnesses, and 8 Palomar contract
-    theorems) certifying the 11-pool First-Law/Second-Law enthalpy ledger trace
-    conservation, closed 4:1 C/N ecological stoichiometry, HEPTARCH 7-seat capped-simplex
-    anti-dictatorship & WCAG <= 3 Hz flash clamp, finite contextuality & cospectral
-    witnesses (Hoggar 315 > 189, CEGA-18 exact parity proof, KCBS, Tsirelson squared
-    hierarchy, srg(16,6,2,2) Jordan cubic gap), GF(2^4) RS[15,11] 32-bit burst &
-    Monarch/Hodge identities, and 75-substrate / 1000-cube / 25-species / 825-check /
-    SeedRegistry custody invariants.
+    Zero-Mathlib Lean 4.35.0 formalization of a separate, hand-written integer model of
+    the ALife kernel: 82 audited names (64 core theorems, 10 non-vacuity and
+    negative-boundary theorems, and 8 Palomar aliases of the Solution bundles, so 74
+    distinct proofs). It proves 11-pool integer First-Law residual invariance over finite
+    operation traces (heat/dissipation sinks non-donor by definition), C/N conservation
+    over finite traces with a single-step 4:1 assimilation ratio, HEPTARCH 7-seat
+    capped-simplex bounds and a min(x, 3000) clamp for a Lean clamp function, an abstract
+    CEGA-18 parity lemma under an assumed double-count hypothesis, Monarch/Hodge
+    identities, custody-ratchet monotonicity, and arithmetic checks on hard-coded
+    constants (Hoggar/KCBS/Tsirelson/srg numbers, RS[15,11] parameters, 75/1,000/25/825
+    counts; the underlying structures are computed outside Lean). No proof links the
+    model to the TypeScript/WASM runtime.
   authors:
     - name: "Alexander Stephen Donahue"
       orcid: "0009-0006-8168-9648"
@@ -53,8 +56,10 @@ related_formalizations: []
 
 status:
   scope: >-
-    Certifies exact integer/basis-point/finite-dimensional invariants of the ALife
-    Framework v3.0.0 simulation kernel with zero Mathlib and zero Classical.choice
+    Proves integer and basis-point invariants of a hand-written Lean model of the ALife
+    Framework v3.0.0 simulation kernel (not linked by proof to the TypeScript/WASM code;
+    no finite-dimensional quantum object is formalized) with zero Mathlib and zero
+    Classical.choice
     (axioms strictly within [propext, Quot.sound]). Explicitly NOT formalized inside
     Lean: IEEE-754 floating-point transcendental approximations (verified via
     differential tests against exact reference oracles and 100-seed/825-check suites),
@@ -123,9 +128,12 @@ automation:
 fidelity:
   divergences: >-
     Lean 4.35.0 proves exact integer micro-joule ledger conservation, exact integer C/N
-    stoichiometry, exact basis-point HEPTARCH simplex anti-dictatorship, exact CEGA-18
-    parity impossibility, exact GF(2^4) XOR/MDS burst bounds, and exact combinatorial Hodge
-    Pythagorean identities, whereas the TypeScript runtime executes IEEE-754 float64
+    stoichiometry, exact basis-point HEPTARCH simplex anti-dictatorship, a CEGA-18 parity
+    lemma under an assumed double-count hypothesis, BitVec 4 XOR involution, RS[15,11]
+    parameter arithmetic, and exact combinatorial Hodge Pythagorean identities for a
+    hand-written model; the contextuality, coding and registry entries are arithmetic on
+    hard-coded constants. The comparator challenge imports the same definitions, so
+    six-kernel agreement certifies proof checking, not statement fidelity. Meanwhile the TypeScript runtime executes IEEE-754 float64
     Kahan-Neumaier summation, transcendental physics, and XPBD soft-body dynamics
     verified separately by differential oracle, property-based, and 100-seed/825-check tests.
     See `docs/statement-fidelity.md` for the complete row-by-row fidelity matrix.
@@ -135,5 +143,7 @@ review:
   notes: >-
     Not externally peer-reviewed. Machine-checked by Lean 4.35.0 (`lake build`),
     exhaustive `#print axioms` (`VerifyAxioms.lean`), and independent kernel replay
-    (`lake env leanchecker --fresh ALifeProofs`) with 0 warnings, 0 sorries in `lean/`,
+    (`lake env leanchecker --fresh ALifeProofs`) with 0 warnings, 0 sorry in the built
+    targets (the 8 sorry stubs in lean/PalomarChallenge.lean are the comparator
+    challenge, excluded from defaultTargets),
     0 `native_decide`, and zero `Classical.choice`.

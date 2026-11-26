@@ -3,7 +3,7 @@
 Answers to common engineering and skeptical scientific questions, each grounded in runnable evidence (Build Standard v1.2.0 `A44`).
 
 ## 1. Did `ALife-Framework` solve any of the 1,900 open problems in `unsolved-problems-mega-atlas`?
-**No — strictly `0 / 1,900` overarching open problems are solved or retired.** See [docs/MEGA_ATLAS_AUDIT.md](MEGA_ATLAS_AUDIT.md) for the exact 3-tier breakdown distinguishing finite-dimensional machine-checked witnesses (`Hoggar 315 > 189`, `CEGA-18`, `KCBS`, `srg(16,6,2,2)` — Tier A) and bounded computational testbeds (Tier B) from their genuinely open parent conjectures.
+**No — strictly `0 / 1,900` overarching open problems are solved or retired.** See [docs/MEGA_ATLAS_AUDIT.md](MEGA_ATLAS_AUDIT.md) for the exact 3-tier breakdown distinguishing finite witnesses computed in TypeScript (`Hoggar 315 > 189`, `CEGA-18`, `KCBS`, `srg(16,6,2,2)` — Tier A; Lean checks only arithmetic on their constants) and bounded computational testbeds (Tier B) from their genuinely open parent conjectures.
 
 ## 2. Are these simulated creatures actually conscious or sentient?
 **No.** The `Butlin-14`, `Frameworks-10`, and `CQM-25` assays (`src/assays/consciousness-scorecard.ts`) test **engineered architectural and functional indicators only** (`indicatorOnly: true`). Nothing in this codebase detects or creates subjective qualia or moral patienthood. See [LIMITATIONS.md](../LIMITATIONS.md).

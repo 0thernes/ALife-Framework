@@ -2,6 +2,11 @@
 
 All notable changes to `ALife-Framework` are documented in this file. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning (`VERSION`).
 
+## [Unreleased]
+
+### Changed
+- **Claim wording (2026-11-26 statement audit):** `README.md`, `CLAIMS.md`, `LIMITATIONS.md`, `CITATION.cff` (abstract), `lean/formalization.yaml` and `docs/` now say that the Lean suite has 74 theorems plus 8 aliases about a hand-written integer model not linked by proof to the runtime; that the contextuality, `RS[15,11]` and registry/cube entries are arithmetic on hard-coded constants; that "Second Law" and the flash clamp are definitional; and that there is no `sorry` in built targets (8 challenge stubs in `lean/PalomarChallenge.lean`). Added claim `C12` and the dated `ERRATA.md` section. No code, proof or data changed.
+
 ## [3.0.0] - 2026-11-25
 
 ### Added

@@ -4,10 +4,10 @@
 ![Version: 3.0.0](https://img.shields.io/badge/version-3.0.0-0969da.svg)
 ![Code License: Apache-2.0](https://img.shields.io/badge/code%20license-Apache--2.0-blue.svg)
 ![Docs & Paper License: CC-BY-4.0](https://img.shields.io/badge/docs%20%26%20paper-CC--BY--4.0-lightgrey.svg)
-![Lean 4.35.0: 82 Theorems](https://img.shields.io/badge/Lean%204.35.0-82%20theorems%20%7C%200%20sorry-8957e5.svg)
+![Lean 4.35.0: 74 theorems + 8 aliases](https://img.shields.io/badge/Lean%204.35.0-74%20theorems%20%2B%208%20aliases-8957e5.svg)
 ![Build Standard: v1.2.0](https://img.shields.io/badge/Build%20Standard-v1.2.0-1f883d.svg)
 
-A clean-room, zero-runtime-dependency deterministic Artificial Life simulation platform spanning **Layers `L0–L10`** (TypeScript + `#![no_std]` Rust WebAssembly + WebGL2 GLSL ES 3.00 SDF observatory) paired with **82 Pure Lean 4.35.0 formal kernel invariants**, **825-check 5-arm Holm–Bonferroni FWER assays**, **12 Laureate anti-theater invariants**, a **100-pass forensic crucible**, **3 × 1,000 indexed hardening audits**, an **honest 1,900-problem Mega-Atlas cross-audit (`0 / 1,900` overarching solved)**, and a **companion AMS-LaTeX white paper**.
+A clean-room, zero-runtime-dependency deterministic Artificial Life simulation platform spanning **Layers `L0–L10`** (TypeScript + `#![no_std]` Rust WebAssembly + WebGL2 GLSL ES 3.00 SDF observatory) paired with a **Lean 4.35.0 suite of 74 distinct theorems (82 audited names, including 8 contract aliases) about a separate, hand-written integer model of the kernel**, **825-check 5-arm Holm–Bonferroni FWER assays**, **12 Laureate anti-theater invariants**, a **100-pass forensic crucible**, **3 × 1,000 indexed hardening audits**, a **1,900-problem Mega-Atlas cross-audit (`0 / 1,900` overarching solved)**, and a **companion AMS-LaTeX white paper**. The Lean model is not linked by proof to the TypeScript/WASM runtime; see [What the Lean suite proves](#what-the-lean-suite-proves-and-what-it-does-not).
 
 - **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), `0_0@0thernes.art`)
 - **Maintenance Status:** `active` (solo independent research project; English `en-US`, `UTF-8` locale supported across UI, CLI, and docs)
@@ -82,9 +82,9 @@ just --list                             # Lists setup, build, test, lint, bench,
 
 ---
 
-## 5-Second Pure Lean 4.35.0 Verification (82 Constructive Theorems)
+## Lean 4.35.0 Verification (74 Theorems + 8 Contract Aliases)
 
-Zero Mathlib, zero `sorry` in `lean/`, zero `native_decide`, zero `Classical.choice` — every theorem depends strictly on constructive axioms within `[propext, Quot.sound]`.
+Zero Mathlib and zero `native_decide`. There is no `sorry` in the built targets; the 8 `sorry` stubs in `lean/PalomarChallenge.lean` are the comparator challenge statements and that file is excluded from `defaultTargets`. Each of the 82 audited names depends on at most `[propext, Quot.sound]` (27 depend on no axioms), and none uses `Classical.choice`. The 82 names are 74 theorems with distinct proofs plus 8 `ALifeProofs.Palomar.*` aliases of the `Solution` bundles.
 
 ```bash
 cd lean
@@ -186,12 +186,24 @@ npm run audit:axioms
 
 </details>
 
+### What the Lean suite proves and what it does not
+
+All statements concern a separate integer model written by hand in `lean/ALifeProofs/`. No extraction or refinement proof links that model to `src/` (TypeScript) or `public/wasm/` (Rust/WASM); the float64 runtime is related to it only by tests.
+
+- **Substantive theorems (kernel-checked, for the model):** any finite trace of ledger transfer/import/export operations leaves the 11-pool First-Law residual (total energy minus initial total plus imports minus exports) unchanged (`applyTrace_preserves_residual`); any finite trace of assimilate/shed/mineralize operations conserves total C and total N (`applyBioTrace_conserves_CN`); each single assimilation step changes biomass C by exactly 4 times its change in biomass N (`assimilate4to1_exact_ratio`); any 7 natural-number weights summing to 10000, each at most 4800, are all below 5000 with at least 3 nonzero (`no_single_seat_majority`, `capped_simplex_at_least_three_active`); the integer Pythagorean identity for orthogonal equal-length integer lists (`hodge_pythagorean_conservation`); `2p³ < p⁴` for `p ≥ 3` (`monarch_strictly_smaller_for_p_ge_3`); and custody-ratchet monotonicity.
+- **Arithmetic on hard-coded constants:** about 27 of the 74 theorems are `rfl`/`omega` checks on literals. The Hoggar (`315 > 189`), KCBS (`2*2 < 5`), Tsirelson (`2*2 < 8 < 4*4`) and `srg(16,6,2,2)` (`15360 - 14976 = 384`) entries, the `RS[15,11]` parameters (`15 - 11 + 1 = 5`), and the 75-substrate, 1,000-cube, 25-species and 825-check counts are sums or comparisons of declared numbers. No Pauli operator, ray, graph, matrix, code, encoder or decoder is defined in Lean. The structures and their values are computed in TypeScript (`src/biology/quantum-contextuality-2026.ts`, `src/neural/heptarch-council.ts`, `src/substrates/catalogue-cube.ts`); MDS distance of the actual code, burst recovery, substrate distinctness and the cube partition are program-audited, not kernel-checked.
+- **CEGA-18:** `cega18_classical_max_le_8` is a general parity lemma that takes the double-counting identity as a hypothesis; the 18 rays and 9 bases are never built in Lean.
+- **Definitional facts:** "Second-Law" pools 9 and 10 are non-donors by definition (`isDonorPool idx := idx < 9`) and the heat pool is monotone under `dissipateHeat`; no entropy statement is proved. `clampFlashMilliHz_le_3000` proves `min x 3000 ≤ 3000` for a Lean function; the rendered flash rate is tested only by Playwright.
+- **Guards:** ledger transfers are guarded only by pool indices and a non-negative amount, so a donor pool may become negative; there is no non-negativity theorem for the energy ledger.
+- **Six kernels:** CI (Linux only, needs bubblewrap) runs `lake check --paranoid` and `lake comparator --paranoid`. The comparator challenge imports the same author-written definitions (`lean/Challenge.lean`, `"definition_names": []`), so six-kernel agreement certifies that the proofs typecheck, not that the statements match the software. The portable check is `cd lean && lake build && lake env lean ALifeProofs/VerifyAxioms.lean`.
+- **Novelty:** these are elementary sum-invariance, parity and pigeonhole facts used as engineering bookkeeping. No open problem is retired.
+
 ---
 
 ## Architecture (`L0–L10`) & Verified Subsystems
 
 - **L0 Fixed-Arena Kernel & Anti-LARP Firewall (`M001–M010`):** Contiguous SoA `Float64Array` arena and `#![no_std]` Rust WASM kernel (`public/wasm/alife-core.wasm`, `0` imports, `0` `memory.grow`), domain-isolated `Philox4x32-10` PRNG, portable IEEE-754 scalar math (`expDet`, `logDet`, `pow2Det`, `sinDet`, `cosDet`, `tanhDet`, `expm1Det`, `sigmoidDet`, `atan2Det`), AST firewall across all `45` core + organ files (`0` findings), burn-on-fail `SeedRegistry`, and `5/5` negative-mutant kills.
-- **L1 Wet Biochemistry & Quantum-Bio Organs (`M011–M020`):** 11-pool Kahan–Neumaier FP64 ledger (`maxFirstLawResidual = 2.22e-16 < 1e-12`), moiety-conserving Gánti Chemoton, antithetic `Z1/Z2` integral control, 300-s real-time Garcia visceral conditioning, 8-state Cry4 radical-pair compass (`Phi_S(pi - theta) == Phi_S(theta)`), FMO ENAQT sweep (with honest classical Förster non-advantage control), Cahan–Datta `p-Bit` Ising routing, and finite contextuality witnesses (`Hoggar 315 > 189`, `CEGA-18 9 > 8`, `KCBS sqrt(5)`, `srg(16,6,2,2)` Jordan cubic gap `384`).
+- **L1 Wet Biochemistry & Quantum-Bio Organs (`M011–M020`):** 11-pool Kahan–Neumaier FP64 ledger (`maxFirstLawResidual = 2.22e-16 < 1e-12`), moiety-conserving Gánti Chemoton, antithetic `Z1/Z2` integral control, 300-s real-time Garcia visceral conditioning, 8-state Cry4 radical-pair compass (`Phi_S(pi - theta) == Phi_S(theta)`), FMO ENAQT sweep (with honest classical Förster non-advantage control), Cahan–Datta `p-Bit` Ising routing, and finite contextuality witnesses computed in TypeScript (`Hoggar 315 > 189`, `CEGA-18 9 > 8`, `KCBS sqrt(5)`, `srg(16,6,2,2)` Jordan cubic gap `384`; Lean checks only arithmetic on these constants).
 - **L2–L3 Soft Body & Sensorium (`M021–M040`):** XPBD incompressible hydrostat (`|ΔV|/V0 < 1%`), catch-state biotensegrity (`0.55×` crevice squeeze), Stribeck–Bingham rheology, active motion-parallax vision, turbulent plume anemotaxis, lateral-line dipole localization, and Földiák reafference cancellation.
 - **L4–L6 75 Substrates, HEPTARCH & Frontier WSE (`M041–M070`):** `75/75` pairwise-distinct substrates (`PM01–25`, `MF01–25`, `GW01–25`), `10×10×10` Hybrid Cube (`661 [OK]`, `20 [OVER]`, `274 [ADAPT]`, `45 [EXCL]`), HEPTARCH 7-seat capped-simplex council (`pi_max <= 0.48`), Purkinje 4-flaw cerebellar un-mirroring, `GF(2^4)` `RS[15,11]` 32-bit burst-proof Neuralese, Muon Newton–Schulz, certified rank-2 MPS truncation, Gated DeltaNet, RWKV-7 Householder, Monarch butterfly, Poincaré Möbius geometry, Combinatorial Hodge decomposition, NESTOR 23-rung ladder, and Ring-0 WSE (`0`-bit SHA-256 rollback).
 - **L7–L10 Scorecard, 25-Species Omni-Dome & Observatory (`M071–M100`):** 5-arm indicator batteries (`Butlin-14`, `Frameworks-10`, `CQM-25`; `indicatorOnly: true`), 25-species 3-stratum closed Omni-Dome (`12` Terrestrial, `9` Aquatics, `4` Exosphere; `4:1` C/N mass error `< 1e-10`), `19`-Tab Master Control Center + clean-room WebGL2 GLSL ES 3.00 SDF raymarcher (WCAG 2.2 AA + `<= 3 Hz` flash clamp), and `6`-format `0-ULP` binary exporters (`Parquet`, `HDF5`, `DuckDB`, `NPZ`, `CSV`, `XLSX`).
@@ -207,7 +219,7 @@ npm run audit:axioms
 ## Limitations
 
 - **Platforms Tested vs. Untested:** Locally verified on Windows 11 x64 (`Node v25.8.2`, `Lean v4.35.0`, `Tectonic 0.17.0`, Chromium); `ubuntu-latest` CI is configured in `.github/workflows/ci.yml`; **macOS and ARM64 are locally untested**.
-- **Lean vs. Float64 Boundary:** Lean 4.35.0 proves exact integer, basis-point, and finite-dimensional invariants; IEEE-754 float64 transcendental routines are verified differentially against independent `BigInt` oracles ([docs/statement-fidelity.md](docs/statement-fidelity.md)).
+- **Lean vs. Float64 Boundary:** Lean 4.35.0 proves integer and basis-point invariants of a separate, hand-written model; no proof links that model to the runtime, and no finite-dimensional quantum object is formalized. IEEE-754 float64 transcendental routines are verified differentially against independent `BigInt` oracles ([docs/statement-fidelity.md](docs/statement-fidelity.md)).
 - **Sample Sizes & Peer Review:** Paired statistical families use `N = 64` seeds (`L1–L9`) and stress sweeps use `N = 100` seeds. Independent research preprint — not externally peer-reviewed. Full Literal-vs-Metaphor table in [LIMITATIONS.md](LIMITATIONS.md) and corrections in [ERRATA.md](ERRATA.md).
 
 ---
@@ -216,7 +228,7 @@ npm run audit:axioms
 
 | Document | Purpose |
 | --- | --- |
-| [CLAIMS.md](CLAIMS.md) | Numbered claims ledger (`C01–C11`) with commands, tests & refutation conditions |
+| [CLAIMS.md](CLAIMS.md) | Numbered claims ledger (`C01–C12`) with commands, tests & refutation conditions |
 | [LIMITATIONS.md](LIMITATIONS.md) | Verification boundaries, untested platforms & Literal-vs-Metaphor table |
 | [REPLICATION.md](REPLICATION.md) | Clean-clone replication protocol, tolerances & dated replication log |
 | [docs/MEGA_ATLAS_AUDIT.md](docs/MEGA_ATLAS_AUDIT.md) | Honest cross-audit against all 1,900 Mega-Atlas open problems (`0 / 1,900` retired) |
