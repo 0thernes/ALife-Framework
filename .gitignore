@@ -9,6 +9,7 @@ test-results/
 playwright-report/
 .DS_Store
 .env
+!.env.example
 kernels/**/target/
 lean/.lake/
 paper/build/
