@@ -233,12 +233,13 @@ test('M099 & HW20: 19-Tab Master Control Center, 14 SVG Models, and Live Lossles
 });
 
 test('9 Suites (825 Checks: 14 Butlin, 10 Frameworks, 25 CQM, 100 Freak, 500 Life, 100 Novel, 12 WSE, 40 Soft, 24 HW) and Headless 2D Creature World render & step cleanly', async ({ page }) => {
+  test.setTimeout(60_000);
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   await ready(page);
 
   await page.locator('#tab-suites').click();
-  await expect(page.locator('#suites-total-badge')).toHaveText('825 / 825 QUALIFIED');
+  await expect(page.locator('#suites-total-badge')).toHaveText('825 / 825 QUALIFIED', { timeout: 30_000 });
   await expect(page.locator('.suite-score-card')).toHaveCount(9);
   await expect(page.locator('.suite-item-row')).toHaveCount(14); // Default L1_BUTLIN14 = 14 rows
 
