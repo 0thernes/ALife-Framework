@@ -24,3 +24,5 @@
 *.pdf binary
 *.wasm binary
 *.gz binary
+*.tsr binary
+*.ots binary

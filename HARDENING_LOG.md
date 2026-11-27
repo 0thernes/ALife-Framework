@@ -14,7 +14,7 @@ Records every cycle of the indexed `scripts/hardening-3x1000.ts` audit across al
 | **S06** | `H0501–H0600` | L4–L6 75 Distinct Substrates, `10×10×10` Hybrid Cube, NESTOR 23 & Frontier Tensor Ops |
 | **S07** | `H0601–H0700` | L7 Quantum Bio (`Cry4`, `FMO`, `p-Bit`), Contextuality Witnesses, HEPTARCH & `RS[15,11]` |
 | **S08** | `H0701–H0800` | L8–L9 25-Species Omni-Dome, 100-Pass Crucible & Verification Ladder (`B01–B45`) |
-| **S09** | `H0801–H0900` | Pure Lean 4.35.0 Formal Suite (`82` Theorems), Palomar Contract & Axiom Fidelity |
+| **S09** | `H0801–H0900` | Pure Lean 4.35.0 Formal Suite (`96` Theorems incl. `AdversarialTests` + `14` Locked Palomar Defs) |
 | **S10** | `H0901–H1000` | AMS-LaTeX White Paper, Real-Data Vector Figures, Clean-Room arXiv & Mega-Atlas Honesty |
 
 ---
@@ -42,3 +42,13 @@ Records every cycle of the indexed `scripts/hardening-3x1000.ts` audit across al
    - **`H0773` (`S08`, `gap`):** Updated `CLAIMS.md` ledger row regex to match bold Markdown table IDs (`| **C01** |`).
    - **`H0947` (`S10`, `issue`):** Tightened line 104 of `paper/main.tex` so even Pass 1 of Tectonic (prior to BibTeX resolution) emits `0` `Overfull \hbox` warnings; rebuilt frozen PDF, clean-room arXiv tarball, and regenerated `CHECKSUMS.sha256`.
    - **Strict TypeScript (`tsc --noEmit`):** Fixed `ForensicPassRecord.domainName` in `scripts/benchmark-v3.ts`, `Violation.detail` in `scripts/hardening-3x1000.ts`, and 7-arg `philox4x32(..., out)` in `tests/verification-ladder-b10-b14.test.ts`.
+
+---
+
+## Round 2 (`v3.1.0` — Playbook v1.3 + Build Standard v1.2.0 Deepening, `3,000` Additional Checks)
+
+| Cycle | Date (UTC) | Passed / Total | Failed | Digest (`sha256[0..16]`) | Key Findings & Resolutions |
+| --- | --- | ---: | ---: | --- | --- |
+| **Round-2 Cycle 1 (Baseline)** | `2026-11-26` | `969 / 1,000` | `31` | `90fee6397d78240c` | Upgraded `scripts/hardening-3x1000.ts` to enforce all Playbook v1.3 Gold Standard gates prior to implementation (`31` real findings across `S01, S02, S08, S09, S10`: missing `AdversarialTests.lean`, locked `definition_names`, 60-digit Python oracle, 8/8 real source mutations, live citation/retraction audit, Proof Blueprint, strict CSP, `DEVIATIONS.md`, `DATASHEET.md`, `codemeta.json`, RFC 3161 + OTS timestamps, clickable DOI bibliography). |
+| **Round-2 Cycle 2 (Verification)** | `2026-11-26` | **`1,000 / 1,000`** | **`0`** | `a2690becb91a1b52` | Closed all `31` Cycle 1 findings plus fixed **two real defects exposed by our new oracles**: (1) `ERRATA.md E006` — `tanhDet(1e-7)` catastrophic cancellation (`6.063e-10 -> 4.087e-16` across TS + Rust `#![no_std]` WASM with `0-ULP` parity, golden hash `3cbee97f...`); (2) `ERRATA.md E007` — `MUT-05` surviving mutant on `cappedSoftmaxSimplex` default `cap = 0.48` (closed -> `8/8 = 100.0%` killed). Added `13` Lean `AdversarialTests` (`96` total theorems), `14` locked Palomar definitions, `2/2` tamper test, `17/17` live citations (`0` retractions), offline SVG Blueprint (`57/57`), strict CSP, clickable `plainurl` DOIs (`0` Overfull `\hbox`), and live DigiCert RFC 3161 + OpenTimestamps receipts. |
+| **Round-2 Cycle 3 (Final Sign-Off)** | `2026-11-26` | **`1,000 / 1,000`** | **`0`** | `a2690becb91a1b52` | Strict final gate (`npm run harden:3x1000`) confirms `10/10` sections `100/100` PASS (`0` bugs, `0` errors, `0` issues, `0` problems, `0` concerns, `0` dilemmas, `0` conflicts, `0` gaps, `0` holes, `0` blindspots) across `6,000` cumulative indexed checks (Round 1 + Round 2). |

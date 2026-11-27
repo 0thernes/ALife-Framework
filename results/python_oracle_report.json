@@ -1,0 +1,134 @@
+{
+  "schema": "alife-python-oracle/v1",
+  "generated_utc": "2026-11-27T00:08:49Z",
+  "python_version": "3.14.7",
+  "decimal_precision": 60,
+  "status": "PASS",
+  "checksPassed": 20,
+  "checksTotal": 20,
+  "maxTranscendentalErr": 4.086547545200156e-16,
+  "cry4MaxErr": 1.1102230246251565e-15,
+  "fmoMaxErr": 4.163336342344337e-17,
+  "checks": [
+    {
+      "name": "expDet vs 60-digit Decimal.exp",
+      "passed": true,
+      "detail": "max_rel_err=4.084e-16",
+      "maxRelOrAbsErr": 4.0836453837947673e-16
+    },
+    {
+      "name": "tanhDet vs 60-digit Decimal tanh",
+      "passed": true,
+      "detail": "max_rel_err=3.912e-16",
+      "maxRelOrAbsErr": 3.912234974448216e-16
+    },
+    {
+      "name": "expm1Det vs 60-digit Decimal expm1",
+      "passed": true,
+      "detail": "max_rel_err=4.087e-16",
+      "maxRelOrAbsErr": 4.086547545200156e-16
+    },
+    {
+      "name": "sigmoidDet vs 60-digit Decimal sigmoid",
+      "passed": true,
+      "detail": "max_rel_err=2.732e-16",
+      "maxRelOrAbsErr": 2.7320022888654634e-16
+    },
+    {
+      "name": "logDet vs 60-digit Decimal.ln",
+      "passed": true,
+      "detail": "max_rel_err=1.372e-16",
+      "maxRelOrAbsErr": 1.3722924269193674e-16
+    },
+    {
+      "name": "sinDet vs 60-digit Decimal sin",
+      "passed": true,
+      "detail": "max_rel_err=1.572e-16",
+      "maxRelOrAbsErr": 1.571532704216373e-16
+    },
+    {
+      "name": "cosDet vs 60-digit Decimal cos",
+      "passed": true,
+      "detail": "max_rel_err=1.063e-16",
+      "maxRelOrAbsErr": 1.0630615479771405e-16
+    },
+    {
+      "name": "atan2Det vs 60-digit Decimal atan2",
+      "passed": true,
+      "detail": "max_abs_err=1.419e-16",
+      "maxRelOrAbsErr": 1.4194003258223144e-16
+    },
+    {
+      "name": "11-Pool Exact Fraction vs Kahan-Neumaier Ledger",
+      "passed": true,
+      "detail": "diff=0.000e+00, res=0.000e+00",
+      "maxRelOrAbsErr": 0.0
+    },
+    {
+      "name": "4:1 C/N Stoichiometry Exact Fraction Conservation",
+      "passed": true,
+      "detail": "C=1500, N=375",
+      "maxRelOrAbsErr": 0.0
+    },
+    {
+      "name": "Cry4 8-State Haberkorn Singlet Yield vs Independent Python Jacobi",
+      "passed": true,
+      "detail": "max_err=1.110e-15, contrast=0.029060",
+      "maxRelOrAbsErr": 1.1102230246251565e-15
+    },
+    {
+      "name": "Cry4 Inclination Symmetry Phi_S(0) == Phi_S(pi)",
+      "passed": true,
+      "detail": "|Phi(0)-Phi(pi)|=0.000e+00",
+      "maxRelOrAbsErr": 0.0
+    },
+    {
+      "name": "FMO 4-Site GKSL Lindblad RK4 vs Independent Python Complex Solver",
+      "passed": true,
+      "detail": "max_err=4.163e-17",
+      "maxRelOrAbsErr": 4.163336342344337e-17
+    },
+    {
+      "name": "FMO ENAQT Non-Monotone Bell Curve (eta_opt > eta_low and eta_opt > eta_zeno)",
+      "passed": true,
+      "detail": "low=0.1074, opt=0.1159, zeno=0.0048",
+      "maxRelOrAbsErr": 4.163336342344337e-17
+    },
+    {
+      "name": "Hoggar 3-Qubit Witness (315 lines > 189 NCHV, 63 frustrated / 252 satisfied)",
+      "passed": true,
+      "detail": "chi=315, nchv=189, frust=63",
+      "maxRelOrAbsErr": 0.0
+    },
+    {
+      "name": "CEGA-18 (<=8 classical < 9) & KCBS sqrt(5) > 2",
+      "passed": true,
+      "detail": "kcbs_err=0.000e+00",
+      "maxRelOrAbsErr": 0.0
+    },
+    {
+      "name": "Cospectral srg(16,6,2,2) K4 Separation (Shrikhande=0 vs Rook=8) & Jordan Gap=384",
+      "passed": true,
+      "detail": "K4(Shrik)=0, K4(Rook)=8, gap=384",
+      "maxRelOrAbsErr": 0.0
+    },
+    {
+      "name": "Tsirelson 2*sqrt(2) Exact 60-Digit Separation from Classical 2",
+      "passed": true,
+      "detail": "2*sqrt(2)=2.828427124746190097",
+      "maxRelOrAbsErr": 0.0
+    },
+    {
+      "name": "RS[15,11] Dual-Symbol Error Recovery Verified via Node Codec",
+      "passed": true,
+      "detail": "recovered=True, corrected=2",
+      "maxRelOrAbsErr": 0.0
+    },
+    {
+      "name": "GF(2^4) Primitive Polynomial x^4 + x + 1 Irreducibility & Order 15",
+      "passed": true,
+      "detail": "order=15 over F_16",
+      "maxRelOrAbsErr": 0.0
+    }
+  ]
+}

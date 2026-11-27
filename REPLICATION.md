@@ -27,7 +27,7 @@ npm run audit:scope
 npm run passes:100
 npm run audit:science
 
-# 3. Pure Lean 4.35.0 formal verification (74 theorems + 8 aliases about a hand-written model, ~5-15s)
+# 3. Pure Lean 4.35.0 formal verification (87 distinct theorems + 9 aliases about a hand-written integer model, ~5-15s)
 cd lean
 lake build
 lake env lean ALifeProofs/VerifyAxioms.lean
@@ -35,12 +35,21 @@ lake env leanchecker --fresh ALifeProofs
 lake env leanchecker --fresh PalomarSolution
 cd ..
 npm run audit:axioms
+npm run test:lean-negative
+npm run blueprint
 
-# 4. Indexed 1,000-check hardening audit (~35s) & Build Standard score (~3s)
+# 4. Independent 60-digit Python oracle, 8/8 real source mutations, citations & timestamps
+uv run python scripts/independent_python_oracle.py --no-write
+node scripts/run-mutation-audit.ts --no-write
+uv run python scripts/audit-citations.py --offline
+node scripts/verify-manifests.ts
+uv run python scripts/timestamp-manifests.py --verify-only
+
+# 5. Indexed 1,000-check hardening audit (~35s) & Build Standard score (~3s)
 npm run harden:3x1000
 pwsh scripts/Audit-Repo.ps1 -Path .
 
-# 5. Browser Observatory E2E tests (10/10 Playwright Chromium tests, ~25s)
+# 6. Browser Observatory E2E tests (10/10 Playwright Chromium tests under strict CSP, ~25s)
 npx playwright install chromium
 npm run test:browser
 ```
@@ -54,10 +63,12 @@ npm run test:browser
 | `npm run verify:release` | `825/825` checks, `100/100` milestones, `13/13` gates | Exact match (`0` gate failures) |
 | `npm run passes:100` | `100/100` passes improved, `100/100` Omni-Dome seeds | `maxFirstLawResidual < 1e-12`, `C/N err < 1e-10` |
 | `npm run audit:science` | `12/12` invariants passed (`allInvariantsPassed: true`) | `0-ULP` export parity; centered QR rank `= 63` |
-| `lake build` + `leanchecker --fresh` | Exit code `0`, `82` theorems, axioms `⊆ [propext, Quot.sound]` | Zero `sorryAx`, zero `Classical.choice`, zero warnings |
+| `independent_python_oracle.py` | `20/20` PASS (`maxTranscendentalErr = 4.087e-16`) | Exact integers; float err `< 1e-12` vs 60-digit `decimal` |
+| `run-mutation-audit.ts` | `8/8` (`100.0%`) real source mutants killed | `0` surviving mutants |
+| `lake build` + `leanchecker --fresh` | Exit code `0`, `96` audited names (`87` distinct + `9` aliases), axioms `⊆ [propext, Quot.sound]` | Zero `sorryAx` in built targets (`9` challenge stubs in `PalomarChallenge.lean`), zero `Classical.choice`, `2/2` tamper rejections |
 | `npm run harden:3x1000` | `1,000 / 1,000 PASS` | `0` failed checks |
 | `Audit-Repo.ps1` | Structure `100.0%`, Completion `100.0%`, Core `100.0%` | Exact `100.0%` across all 3 scores |
-| `npm run test:browser` | `10/10` Chromium E2E tests | Exact live-vs-headless SHA-256 parity |
+| `npm run test:browser` | `10/10` Chromium E2E tests under strict CSP | Exact live-vs-headless SHA-256 parity; `0` CSP errors |
 
 ## 4. How to Report a Replication
 
@@ -67,4 +78,5 @@ Open an issue using `.github/ISSUE_TEMPLATE/question.yml` labeled `replication` 
 
 | Date | Operator / Environment | Commit | Scope Executed | Outcome | Notes / Discrepancies |
 | --- | --- | --- | --- | --- | --- |
-| 2026-11-25 | Alexander Stephen Donahue — Clean scratch directory copy (Windows 11 x64, Node v25.8.2, Lean v4.35.0, Tectonic 0.17.0, Chromium) | `main` (`v3.0.0`) | Full `npm run verify`, `audit:science`, `passes:100`, `harden:3x1000`, `lake build` + `leanchecker --fresh`, arXiv clean-room tarball recompile, `Audit-Repo.ps1`, `test:browser` | **PASS (100% parity)** | Zero discrepancies; clean-room arXiv tarball compiled with `0` overfull hboxes and `0` undefined refs/citations; external third-party Linux/macOS replications welcome via Issues. |
+| 2026-11-25 | Alexander Stephen Donahue — Clean scratch directory copy (Windows 11 x64, Node v25.8.2, Lean v4.35.0, Tectonic 0.17.0, Chromium) | `main` (`v3.0.0`, `48a2a0a`) | Full `npm run verify`, `audit:science`, `passes:100`, `harden:3x1000`, `lake build` + `leanchecker --fresh`, arXiv clean-room tarball recompile, `Audit-Repo.ps1`, `test:browser`, Ubuntu GitHub Actions 5/5 CI | **PASS (100% parity)** | Zero discrepancies; clean-room arXiv tarball compiled with `0` overfull hboxes and `0` undefined refs/citations; SLSA attestation `#72669897` / Rekor `4126645211`; SWH snapshot `swh:1:snp:b641740a773cbd94992f7a25a150680e741c1e8f`. |
+| 2026-11-26 | Alexander Stephen Donahue — Local Windows 11 x64 + GitHub Actions Ubuntu/Windows CI (Node v25.8.2, Lean v4.35.0, Rust 1.94.1, Python 3.13, Tectonic 0.17.0, Chromium) | `main` (`v3.1.0`) | Full Round-2 hardening & 2026-11-26 statement audit alignment: `96` audited Lean names (`87` distinct + `9` aliases, `14` locked Palomar defs, `2/2` tamper rejections), 60-digit Python oracle (`4.087e-16`), `8/8` real source mutations, `17/17` live citations (`0` retractions), offline SVG Blueprint (`57/57`), strict CSP `10/10` Playwright E2E, RFC 3161 + OTS timestamps, `1,000/1,000` hardening | **PASS (100% parity)** | Fixed real `tanhDet(1e-7)` cancellation (`6.063e-10 -> 4.087e-16`) across TS + WASM (`0-ULP` parity), updated golden snapshot (`3cbee97f...`), killed `MUT-05` default-cap test gap, upgraded PDF bibliography to clickable DOIs (`plainurl`), and reconciled all docs & paper text with the 2026-11-26 statement audit. |

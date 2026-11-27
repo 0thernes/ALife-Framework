@@ -1,0 +1,56 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "ALife-Framework",
+  "version": "3.1.0",
+  "description": "Deterministic L0-L10 artificial-life research kernel and WebGL2 PBR observatory with 96 constructive 6-kernel Lean 4.35.0 formal invariants, 0-ULP Rust-WASM and 6-format binary exporter parity, independent 60-digit Python oracle, and companion AMS-LaTeX white paper.",
+  "license": [
+    "https://spdx.org/licenses/Apache-2.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/0thernes/ALife-Framework",
+  "url": "https://0thernes.github.io/ALife-Framework/",
+  "issueTracker": "https://github.com/0thernes/ALife-Framework/issues",
+  "datePublished": "2026-11-26",
+  "dateModified": "2026-11-26",
+  "programmingLanguage": [
+    "TypeScript",
+    "Lean 4",
+    "Rust",
+    "Python",
+    "GLSL"
+  ],
+  "runtimePlatform": [
+    "Node.js >= 24.12.0",
+    "WebAssembly",
+    "WebGL 2.0",
+    "Lean 4.35.0"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0006-8168-9648",
+      "givenName": "Alexander Stephen",
+      "familyName": "Donahue",
+      "email": "0_0@0thernes.art",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Independent Researcher, Spokane, WA, USA"
+      }
+    }
+  ],
+  "identifier": [
+    "swh:1:snp:b641740a773cbd94992f7a25a150680e741c1e8f"
+  ],
+  "keywords": [
+    "artificial-life",
+    "lean4",
+    "formal-verification",
+    "deterministic-simulation",
+    "webassembly",
+    "webgl2",
+    "biophysics",
+    "quantum-contextuality",
+    "reproducible-research"
+  ]
+}

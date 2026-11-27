@@ -102,10 +102,11 @@ pub extern "C" fn alife_log(mut x: f64) -> f64 {
 #[unsafe(no_mangle)]
 pub extern "C" fn alife_tanh(x: f64) -> f64 {
     if x.is_nan() { return f64::NAN; }
+    if x == 0.0 { return x; }
     if x > 20.0 { return 1.0; }
     if x < -20.0 { return -1.0; }
-    let e = alife_exp(2.0 * abs_f64(x));
-    let value = (e - 1.0) / (e + 1.0);
+    let em1 = alife_expm1(2.0 * abs_f64(x));
+    let value = em1 / (em1 + 2.0);
     if x < 0.0 { -value } else { value }
 }
 

@@ -1,8 +1,8 @@
 {
-  "title": "ALife Framework v3.0.0: Deterministic Fixed-Arena Artificial-Life Architecture, Pure Lean 4.35.0 Formal Kernel Invariants, and Multi-Stratum Scientific Integrity Verification",
-  "description": "Clean-room deterministic artificial-life simulation kernel (TypeScript + Rust/WASM + WebGL2 SDF observatory) paired with 82 Pure Lean 4.35.0 formal kernel invariants, 825-check 5-arm Holm-Bonferroni qualification suite, 100-pass forensic crucible, 3x1,000 indexed hardening audits, and companion AMS-LaTeX white paper.",
+  "title": "ALife Framework v3.1.0: Deterministic Fixed-Arena Artificial-Life Architecture, 96 Constructive Six-Kernel Lean 4.35.0 Formal Invariants, and Multi-Stratum Scientific Integrity Verification",
+  "description": "Clean-room deterministic artificial-life simulation kernel (TypeScript + Rust/WASM + strict-CSP WebGL2 SDF observatory + interactive Proof Blueprint) paired with 96 constructive Pure Lean 4.35.0 formal kernel invariants (6 independent kernels, 14 locked Palomar definitions, 13 AdversarialTests false-variant refutations), independent 60-digit Python oracle, 8/8 surgical source mutation audit, 825-check 5-arm Holm-Bonferroni qualification suite, 100-pass forensic crucible, 3x1,000 indexed hardening audits, and companion AMS-LaTeX white paper.",
   "upload_type": "software",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "license": "Apache-2.0",
   "access_right": "open",
   "creators": [
@@ -10,6 +10,18 @@
       "name": "Donahue, Alexander Stephen",
       "affiliation": "Independent Researcher, Spokane, WA, USA",
       "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "swh:1:snp:b641740a773cbd94992f7a25a150680e741c1e8f",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/0thernes/ALife-Framework",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
     }
   ],
   "keywords": [

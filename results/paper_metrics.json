@@ -1,42 +1,42 @@
 {
-  "generatedAt": "2026-11-26T03:08:57.142Z",
-  "commitSha": "c6ed5c7",
+  "generatedAt": "2026-11-26T23:56:52.984Z",
+  "commitSha": "48a2a0a",
   "environment": "win32-x64 Node v25.8.2 (Intel(R) Core(TM) Ultra 9 275HX)",
   "benchmarks": {
     "headless": {
-      "median": 61.629,
-      "q1": 60.809,
-      "q3": 61.832,
-      "iqr": 1.023,
-      "min": 59.555,
-      "max": 68.959
+      "median": 104.127,
+      "q1": 100.275,
+      "q3": 104.366,
+      "iqr": 4.091,
+      "min": 100.274,
+      "max": 142.336
     },
     "omniDome": {
-      "median": 59.137,
-      "q1": 48.366,
-      "q3": 60.787,
-      "iqr": 12.421,
-      "min": 48.233,
-      "max": 91.905
+      "median": 78.596,
+      "q1": 72.072,
+      "q3": 79.611,
+      "iqr": 7.538,
+      "min": 70.425,
+      "max": 90.501
     },
     "crucible": {
-      "median": 382.006,
-      "q1": 375.649,
-      "q3": 399.104,
-      "iqr": 23.454,
-      "min": 362.061,
-      "max": 409.634
+      "median": 576.129,
+      "q1": 573.82,
+      "q3": 589.963,
+      "iqr": 16.144,
+      "min": 567.67,
+      "max": 645.875
     }
   },
   "golden": {
-    "schema": "alife-golden-headless-v3.0.0",
+    "schema": "alife-golden-headless-v3.1.0",
     "seed": 442,
     "frames": 320,
     "alive": true,
     "crevicesSqueezed": 12,
     "firstLawResidual": 0,
-    "relativeVolumeError": 0.00021797619459106872,
-    "stateHash": "b159e35b97ad5e0271789301b6e66e32cd395de3b237d62c66728cf2be0c8753"
+    "relativeVolumeError": 0.00021797619458978186,
+    "stateHash": "3cbee97fdac8128e9dfdf3a4455f94322ba556f3fb9cb1820fe8e027ec936ef1"
   },
   "omniSeedSeries": [
     {
@@ -895,600 +895,700 @@
   "crucibleSeries": [
     {
       "passId": "PASS-001",
+      "category": "D01 · Thermodynamics & Stoichiometry",
       "baselineDefect": 2.5343005471967217e-10,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-002",
+      "category": "D01 · Thermodynamics & Stoichiometry",
       "baselineDefect": 0.030000000000000002,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-003",
+      "category": "D01 · Thermodynamics & Stoichiometry",
       "baselineDefect": 0.005,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-004",
+      "category": "D01 · Thermodynamics & Stoichiometry",
       "baselineDefect": 7.349705945801535e-8,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-005",
+      "category": "D01 · Thermodynamics & Stoichiometry",
       "baselineDefect": 25.88000000000102,
       "upgradedDefect": 1.2980022849766897,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-006",
+      "category": "D01 · Thermodynamics & Stoichiometry",
       "baselineDefect": 0.03,
       "upgradedDefect": 2.984279490192421e-13,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-007",
+      "category": "D01 · Thermodynamics & Stoichiometry",
       "baselineDefect": 0.004,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-008",
+      "category": "D01 · Thermodynamics & Stoichiometry",
       "baselineDefect": 0.050000000000000044,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-009",
+      "category": "D01 · Thermodynamics & Stoichiometry",
       "baselineDefect": 0.0028000000000000004,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-010",
+      "category": "D01 · Thermodynamics & Stoichiometry",
       "baselineDefect": 0.12599999999986267,
       "upgradedDefect": 1.6768808563938364e-12,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-011",
+      "category": "D02 · Materials, Soft-Body & Morphogenesis",
       "baselineDefect": 1.56,
       "upgradedDefect": 0.011717387437304883,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-012",
+      "category": "D02 · Materials, Soft-Body & Morphogenesis",
       "baselineDefect": 1,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-013",
+      "category": "D02 · Materials, Soft-Body & Morphogenesis",
       "baselineDefect": 1,
       "upgradedDefect": 0.17241038110924004,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-014",
+      "category": "D02 · Materials, Soft-Body & Morphogenesis",
       "baselineDefect": 1,
       "upgradedDefect": 0.20356734099979013,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-015",
+      "category": "D02 · Materials, Soft-Body & Morphogenesis",
       "baselineDefect": 3,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-016",
+      "category": "D02 · Materials, Soft-Body & Morphogenesis",
       "baselineDefect": 62,
       "upgradedDefect": 2.207520693173443,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-017",
+      "category": "D02 · Materials, Soft-Body & Morphogenesis",
       "baselineDefect": 0.0009000000000000001,
       "upgradedDefect": 1.1817803680091998e-17,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-018",
+      "category": "D02 · Materials, Soft-Body & Morphogenesis",
       "baselineDefect": 4.199999999999999,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-019",
+      "category": "D02 · Materials, Soft-Body & Morphogenesis",
       "baselineDefect": 0.39,
       "upgradedDefect": 0.16,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-020",
+      "category": "D02 · Materials, Soft-Body & Morphogenesis",
       "baselineDefect": 0.9000000000000004,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-021",
+      "category": "D03 · Aquatics & Space Exosphere",
       "baselineDefect": 1,
       "upgradedDefect": 0.02702702702702702,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-022",
+      "category": "D03 · Aquatics & Space Exosphere",
       "baselineDefect": 0.8,
       "upgradedDefect": 0.17999999999999994,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-023",
+      "category": "D03 · Aquatics & Space Exosphere",
       "baselineDefect": 299999999.72,
       "upgradedDefect": 3.4699999999999998,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-024",
+      "category": "D03 · Aquatics & Space Exosphere",
       "baselineDefect": 1,
       "upgradedDefect": 0.2222222222222222,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-025",
+      "category": "D03 · Aquatics & Space Exosphere",
       "baselineDefect": 0.00004949,
       "upgradedDefect": 0.00000311,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-026",
+      "category": "D03 · Aquatics & Space Exosphere",
       "baselineDefect": 1,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-027",
+      "category": "D03 · Aquatics & Space Exosphere",
       "baselineDefect": 13,
       "upgradedDefect": 10.600000000000051,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-028",
+      "category": "D03 · Aquatics & Space Exosphere",
       "baselineDefect": 8.5,
       "upgradedDefect": 5.999999999999984,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-029",
+      "category": "D03 · Aquatics & Space Exosphere",
       "baselineDefect": 1,
       "upgradedDefect": 0.3333912048884009,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-030",
+      "category": "D03 · Aquatics & Space Exosphere",
       "baselineDefect": 2,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-031",
+      "category": "D04 · Sensorium & Quantum Biology",
       "baselineDefect": 6.339850002884615,
       "upgradedDefect": 4.5389406921590405,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-032",
+      "category": "D04 · Sensorium & Quantum Biology",
       "baselineDefect": 1.6277569133250673,
       "upgradedDefect": 1.1102230246251565e-16,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-033",
+      "category": "D04 · Sensorium & Quantum Biology",
       "baselineDefect": 249.98412835960102,
       "upgradedDefect": 49.741850017570705,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-034",
+      "category": "D04 · Sensorium & Quantum Biology",
       "baselineDefect": 0.02905960266409391,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-035",
+      "category": "D04 · Sensorium & Quantum Biology",
       "baselineDefect": 0.6707029392765382,
       "upgradedDefect": 0.6035139622147638,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-036",
+      "category": "D04 · Sensorium & Quantum Biology",
       "baselineDefect": 0.9499276875420436,
       "upgradedDefect": 0.6094284071902101,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-037",
+      "category": "D04 · Sensorium & Quantum Biology",
       "baselineDefect": 0.00031749243373846436,
       "upgradedDefect": 2.4857893521357255e-13,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-038",
+      "category": "D04 · Sensorium & Quantum Biology",
       "baselineDefect": 0.034616960325066004,
       "upgradedDefect": 0.0059144449754461315,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-039",
+      "category": "D04 · Sensorium & Quantum Biology",
       "baselineDefect": 0.75,
       "upgradedDefect": 0.28976175144880867,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-040",
+      "category": "D04 · Sensorium & Quantum Biology",
       "baselineDefect": 19.484241050458515,
       "upgradedDefect": 0.9321337268920669,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-041",
+      "category": "D05 · NESTOR 23-Rung Precision & BSS",
       "baselineDefect": 88,
       "upgradedDefect": 5,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-042",
+      "category": "D05 · NESTOR 23-Rung Precision & BSS",
       "baselineDefect": 64,
       "upgradedDefect": 8,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-043",
+      "category": "D05 · NESTOR 23-Rung Precision & BSS",
       "baselineDefect": 0.587655,
       "upgradedDefect": 0.004321666666666668,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-044",
+      "category": "D05 · NESTOR 23-Rung Precision & BSS",
       "baselineDefect": 24,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-045",
+      "category": "D05 · NESTOR 23-Rung Precision & BSS",
       "baselineDefect": 100000,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-046",
+      "category": "D05 · NESTOR 23-Rung Precision & BSS",
       "baselineDefect": 0.025,
       "upgradedDefect": 0.004296874999999999,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-047",
+      "category": "D05 · NESTOR 23-Rung Precision & BSS",
       "baselineDefect": 3.9694000000000003,
       "upgradedDefect": 0.0294,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-048",
+      "category": "D05 · NESTOR 23-Rung Precision & BSS",
       "baselineDefect": 12,
       "upgradedDefect": 5.684184000000013,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-049",
+      "category": "D05 · NESTOR 23-Rung Precision & BSS",
       "baselineDefect": 2,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-050",
+      "category": "D05 · NESTOR 23-Rung Precision & BSS",
       "baselineDefect": 0.000006261387698264044,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-051",
+      "category": "D06 · 2026 Frontier Tensor & Weight-Space",
       "baselineDefect": 49.312037724001804,
       "upgradedDefect": 0.4852641700953788,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-052",
+      "category": "D06 · 2026 Frontier Tensor & Weight-Space",
       "baselineDefect": 0.004443753959339223,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-053",
+      "category": "D06 · 2026 Frontier Tensor & Weight-Space",
       "baselineDefect": 1.3038404810405297,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-054",
+      "category": "D06 · 2026 Frontier Tensor & Weight-Space",
       "baselineDefect": 1.1423659658795864,
       "upgradedDefect": 0.31303401397119823,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-055",
+      "category": "D06 · 2026 Frontier Tensor & Weight-Space",
       "baselineDefect": 2.449489742783177,
       "upgradedDefect": 1.2060109012779445e-15,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-056",
+      "category": "D06 · 2026 Frontier Tensor & Weight-Space",
       "baselineDefect": 4096,
       "upgradedDefect": 1024,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-057",
+      "category": "D06 · 2026 Frontier Tensor & Weight-Space",
       "baselineDefect": 0.6241305366256742,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-058",
+      "category": "D06 · 2026 Frontier Tensor & Weight-Space",
       "baselineDefect": 3.3333333333333335,
       "upgradedDefect": 0.31936326350857663,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-059",
+      "category": "D06 · 2026 Frontier Tensor & Weight-Space",
       "baselineDefect": 0.7999999999999998,
       "upgradedDefect": 8.673617379884032e-16,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-060",
+      "category": "D06 · 2026 Frontier Tensor & Weight-Space",
       "baselineDefect": 1.1361272695481912,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-061",
+      "category": "D07 · HEPTARCH, Purkinje & RS[15,11]",
       "baselineDefect": 0.5199999999984739,
       "upgradedDefect": 3.122502256758253e-16,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-062",
+      "category": "D07 · HEPTARCH, Purkinje & RS[15,11]",
       "baselineDefect": 0.7961684393854574,
       "upgradedDefect": 0.0037894487536266216,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-063",
+      "category": "D07 · HEPTARCH, Purkinje & RS[15,11]",
       "baselineDefect": 0.09644904723667186,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-064",
+      "category": "D07 · HEPTARCH, Purkinje & RS[15,11]",
       "baselineDefect": 1,
       "upgradedDefect": 0.1737390997458402,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-065",
+      "category": "D07 · HEPTARCH, Purkinje & RS[15,11]",
       "baselineDefect": 0.52,
       "upgradedDefect": 0.14,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-066",
+      "category": "D07 · HEPTARCH, Purkinje & RS[15,11]",
       "baselineDefect": 1,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-067",
+      "category": "D07 · HEPTARCH, Purkinje & RS[15,11]",
       "baselineDefect": 1,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-068",
+      "category": "D07 · HEPTARCH, Purkinje & RS[15,11]",
       "baselineDefect": 0.6632118816788493,
       "upgradedDefect": 0.01657071418843887,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-069",
+      "category": "D07 · HEPTARCH, Purkinje & RS[15,11]",
       "baselineDefect": 2,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-070",
+      "category": "D07 · HEPTARCH, Purkinje & RS[15,11]",
       "baselineDefect": 16,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-071",
+      "category": "D08 · Quantum Contextuality & Magic",
       "baselineDefect": 63,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-072",
+      "category": "D08 · Quantum Contextuality & Magic",
       "baselineDefect": 63,
       "upgradedDefect": 1.1102230246251565e-16,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-073",
+      "category": "D08 · Quantum Contextuality & Magic",
       "baselineDefect": 1,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-074",
+      "category": "D08 · Quantum Contextuality & Magic",
       "baselineDefect": 0.2360679774997898,
       "upgradedDefect": 1.6653345369377348e-16,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-075",
+      "category": "D08 · Quantum Contextuality & Magic",
       "baselineDefect": 1,
       "upgradedDefect": 2.6645352591003757e-15,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-076",
+      "category": "D08 · Quantum Contextuality & Magic",
       "baselineDefect": 0.8300749985576876,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-077",
+      "category": "D08 · Quantum Contextuality & Magic",
       "baselineDefect": 0.25,
       "upgradedDefect": 0.14644660940672616,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-078",
+      "category": "D08 · Quantum Contextuality & Magic",
       "baselineDefect": 1,
       "upgradedDefect": 5.551115123125783e-17,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-079",
+      "category": "D08 · Quantum Contextuality & Magic",
       "baselineDefect": 1,
       "upgradedDefect": 0.030000000000000027,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-080",
+      "category": "D08 · Quantum Contextuality & Magic",
       "baselineDefect": 1,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-081",
+      "category": "D09 · Game Theory & 25-Species Ecology",
       "baselineDefect": 0.65,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-082",
+      "category": "D09 · Game Theory & 25-Species Ecology",
       "baselineDefect": 1,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-083",
+      "category": "D09 · Game Theory & 25-Species Ecology",
       "baselineDefect": 0.23399999999999999,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-084",
+      "category": "D09 · Game Theory & 25-Species Ecology",
       "baselineDefect": 0.6666666666666666,
       "upgradedDefect": 0.005870795571720766,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-085",
+      "category": "D09 · Game Theory & 25-Species Ecology",
       "baselineDefect": 72,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-086",
+      "category": "D09 · Game Theory & 25-Species Ecology",
       "baselineDefect": 4,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-087",
+      "category": "D09 · Game Theory & 25-Species Ecology",
       "baselineDefect": 25,
       "upgradedDefect": 17.479931105065198,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-088",
+      "category": "D09 · Game Theory & 25-Species Ecology",
       "baselineDefect": 1,
       "upgradedDefect": 0.07478843060875572,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-089",
+      "category": "D09 · Game Theory & 25-Species Ecology",
       "baselineDefect": 4,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-090",
+      "category": "D09 · Game Theory & 25-Species Ecology",
       "baselineDefect": 1,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-091",
+      "category": "D10 · Visual Safety, Determinism & Synthesis",
       "baselineDefect": 11,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-092",
-      "baselineDefect": 0.1468656691745749,
+      "category": "D10 · Visual Safety, Determinism & Synthesis",
+      "baselineDefect": 0.14686566917457433,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-093",
+      "category": "D10 · Visual Safety, Determinism & Synthesis",
       "baselineDefect": 0.8029865520074964,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-094",
+      "category": "D10 · Visual Safety, Determinism & Synthesis",
       "baselineDefect": 24,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-095",
+      "category": "D10 · Visual Safety, Determinism & Synthesis",
       "baselineDefect": 24,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-096",
+      "category": "D10 · Visual Safety, Determinism & Synthesis",
       "baselineDefect": 5,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-097",
+      "category": "D10 · Visual Safety, Determinism & Synthesis",
       "baselineDefect": 8,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-098",
+      "category": "D10 · Visual Safety, Determinism & Synthesis",
       "baselineDefect": 1,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-099",
+      "category": "D10 · Visual Safety, Determinism & Synthesis",
       "baselineDefect": 1,
       "upgradedDefect": 0,
       "firstLawResidual": 0
     },
     {
       "passId": "PASS-100",
+      "category": "D10 · Visual Safety, Determinism & Synthesis",
       "baselineDefect": 1,
       "upgradedDefect": 1.1368683772161603e-12,
       "firstLawResidual": 0

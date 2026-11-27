@@ -9,9 +9,25 @@
     "ALifeProofs.Palomar.m5_tensor_and_coding",
     "ALifeProofs.Palomar.m6_registry_and_cube",
     "ALifeProofs.Palomar.m7_nonvacuity_certificate",
+    "ALifeProofs.Palomar.m8_adversarial_refutations",
     "ALifeProofs.Palomar.prove_all_alife_invariants"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "ALifeProofs.LedgerConservation.totalEnergy",
+    "ALifeProofs.LedgerConservation.firstLawResidual",
+    "ALifeProofs.LedgerConservation.closedTransfer",
+    "ALifeProofs.LedgerConservation.applyTrace",
+    "ALifeProofs.LedgerConservation.isDonorPool",
+    "ALifeProofs.Stoichiometry.totalC",
+    "ALifeProofs.Stoichiometry.totalN",
+    "ALifeProofs.Stoichiometry.assimilate4to1",
+    "ALifeProofs.HeptarchSimplex.isValidCappedSimplex",
+    "ALifeProofs.HeptarchSimplex.clampFlashMilliHz",
+    "ALifeProofs.ContextualityWitnesses.sum9",
+    "ALifeProofs.ContextualityWitnesses.isValidKS9Bases",
+    "ALifeProofs.TensorAndCoding.monarchParams",
+    "ALifeProofs.TensorAndCoding.sqNorm"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound"

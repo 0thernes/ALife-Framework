@@ -12,7 +12,7 @@ flowchart TD
     L4 --> L7["L7-L8: Affect/PCI*/Markov Blanket, 5-Arm Scorecard & Morphogenesis/Baldwin"]
     L7 --> L9["L9: 25-Species 3-Stratum Omni-Dome (Terrestrial / Aquatics / Exosphere)"]
     L9 --> L10["L10: 19-Tab + WebGL2 SDF Observatory & 6-Format 0-ULP Sharded Exporter"]
-    L0 -. "Hand-written integer model, 74 theorems + 8 aliases, no proof link to runtime" .-> LEAN["Pure Lean 4.35.0 (ALifeProofs + PalomarSolution)"]
+    L0 -. "Hand-written integer model, 87 theorems + 9 aliases, no proof link to runtime" .-> LEAN["Pure Lean 4.35.0 (ALifeProofs + PalomarSolution)"]
     L9 -. "Falsifiable Assays (825 Checks / 100 Passes / 3x1000)" .-> CI["12 Laureate Invariants, 13 Release Gates & Hardening Engine"]
 ```
 

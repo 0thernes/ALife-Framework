@@ -1,10 +1,10 @@
-# AGENTS.md — Canonical Agent Entry Point (`ALife-Framework` v3.0.0)
+# AGENTS.md — Canonical Agent Entry Point (`ALife-Framework` v3.1.0)
 
 > Single source of truth for all coding agents (Codex, Claude Code, Gemini CLI, Antigravity, Cursor, OpenCode). Full standard: [docs/build-standard.md](docs/build-standard.md).
 
 ## Purpose
 
-`ALife-Framework` v3.0.0 (`alife-genesis-lab`) is a clean-room, deterministic artificial-life simulation kernel across Layers `L0–L10` (TypeScript + Rust `#![no_std]` WASM + WebGL2 GLSL ES 3.00 SDF observatory) paired with a **Lean 4.35.0 suite of 74 theorems (plus 8 aliases) about a separate, hand-written integer model that no proof links to the runtime**, **825-check 5-arm Holm-Bonferroni FWER assays**, a **100-pass forensic crucible**, **3×1,000 indexed hardening audits**, an **honest 1,900-problem Mega-Atlas cross-audit (`0/1,900` overarching solved)**, and a **companion AMS-LaTeX white paper**.
+`ALife-Framework` v3.1.0 (`alife-genesis-lab`) is a clean-room, deterministic artificial-life simulation kernel across Layers `L0–L10` (TypeScript + Rust `#![no_std]` WASM + WebGL2 GLSL ES 3.00 SDF observatory) paired with a **Lean 4.35.0 suite of 87 distinct theorems (plus 9 Palomar contract aliases, 96 audited names) about a separate, hand-written integer model that no proof links to the runtime**, an **independent 60-digit Python oracle (`4.087e-16` max error)**, **`8/8` real source-level mutation kills**, **`17/17` live citation/retraction checks**, **825-check 5-arm Holm-Bonferroni FWER assays**, a **100-pass forensic crucible**, **two full 3×1,000 indexed hardening rounds**, an **honest 1,900-problem Mega-Atlas cross-audit (`0/1,900` overarching solved)**, an **offline SVG Proof Blueprint**, **RFC 3161 + OpenTimestamps receipts**, and a **companion AMS-LaTeX white paper**.
 
 - **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID `0009-0006-8168-9648`, `0_0@0thernes.art`). Do NOT assert `0thernes LLC` as a legal entity.
 - **Dual License:** Code, WASM, scripts, tests, and Lean proofs are **Apache-2.0** (`LICENSE-CODE`); manuscript, docs, and figures are **CC-BY-4.0** (`LICENSE`).

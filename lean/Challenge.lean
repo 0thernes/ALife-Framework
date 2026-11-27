@@ -91,6 +91,26 @@ def M7_NonVacuityCertificate : Prop :=
    sqNorm (vecAdd sampleGrad sampleCurl) = sqNorm sampleGrad + sqNorm sampleCurl) ∧
   (clampFlashMilliHz 14000 = 3000 ∧ clampFlashMilliHz 1500 = 1500)
 
+def M8_AdversarialRefutations : Prop :=
+  (¬ (isDonorPool 9 = true ∨ isDonorPool 10 = true) ∧
+   (addPool (addPool sampleLedger 9 (-500)) 0 500).p9Heat < sampleLedger.p9Heat) ∧
+  (¬ (∀ s : LedgerState, ∀ d : Int, d ≠ 0 → firstLawResidual (addPool s 0 d) = firstLawResidual s)) ∧
+  (¬ (let s' : BioMassState :=
+        { sampleBio with
+          soilC := sampleBio.soilC - 3, biomassC := sampleBio.biomassC + 3,
+          soilN := sampleBio.soilN - 1, biomassN := sampleBio.biomassN + 1 }
+      s'.biomassC - sampleBio.biomassC = 4 * (s'.biomassN - sampleBio.biomassN))) ∧
+  (¬ (∃ w0 w1 : Nat, isValidCappedSimplex
+      { w0 := w0, w1 := w1, w2 := 0, w3 := 0, w4 := 0, w5 := 0, w6 := 0 })) ∧
+  (¬ (∃ c : CouncilWeightsBps, isValidCappedSimplex c ∧ c.w0 ≥ 5000)) ∧
+  (¬ (∀ hz : Nat, hz ≤ 3000) ∧ clampFlashMilliHz 6000 ≠ 6000) ∧
+  (¬ (∃ (bs : Fin 9 → Nat) (tot : Nat), sum9 bs = 2 * tot ∧ isValidKS9Bases bs)) ∧
+  (¬ (hoggarIsotropicLines ≤ hoggarNchvSignedBound)) ∧
+  (¬ (shrikhandeJordanCubicTrace = rookJordanCubicTrace)) ∧
+  (¬ (2 * 3 + 1 ≤ rsMdsDistance)) ∧
+  (¬ (monarchParams 2 < denseParams 2) ∧ ¬ (monarchParams 1 < denseParams 1)) ∧
+  (¬ (∀ g c : List Int, g.length = c.length → sqNorm (vecAdd g c) = sqNorm g + sqNorm c))
+
 def AllALifeInvariants : Prop :=
   M1_LedgerConservation ∧
   M2_StoichiometryClosure ∧
@@ -98,7 +118,8 @@ def AllALifeInvariants : Prop :=
   M4_ContextualityWitnesses ∧
   M5_TensorAndCoding ∧
   M6_RegistryAndCube ∧
-  M7_NonVacuityCertificate
+  M7_NonVacuityCertificate ∧
+  M8_AdversarialRefutations
 
 end
 

@@ -20,6 +20,9 @@ const dataFiles = [
   'spec/source-manifest.json',
   'spec/implementation-map.json',
   'results/paper_metrics.json',
+  'results/python_oracle_report.json',
+  'results/mutation-audit.json',
+  'results/citation-audit.json',
   'results/bench-history.csv',
   'tests/golden/headless-summary-v3.json',
 ];

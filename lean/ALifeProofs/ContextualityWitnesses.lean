@@ -4,14 +4,17 @@ module
 /-!
 # ALifeProofs.ContextualityWitnesses
 
-Pure Lean 4.35.0 formal verification of exact finite-dimensional contextuality,
-Tsirelson hierarchy, and cospectral graph separation witnesses implemented in
-`src/biology/quantum-contextuality-2026.ts`.
+Pure Lean 4.35.0 arithmetic relations among constants used by the contextuality,
+Tsirelson hierarchy, and cospectral graph module (`src/biology/quantum-contextuality-2026.ts`),
+plus an abstract CEGA-18 parity lemma under an assumed double-count hypothesis.
+No Pauli operator, ray, graph, or adjacency matrix is defined inside Lean.
 
-Honest Scope Note (Mega-Atlas Audit):
-  These theorems certify EXACT FINITE WITNESSES linked to Mega-Atlas IDs
-  `QM-011`, `QM-007`, `QC-037`, and `AI-036`. They do NOT claim to solve the
-  overarching open parent problems (`0 / 1,900` Mega-Atlas problems retired).
+Honest Scope Note (Mega-Atlas & 2026-11-26 Statement Audit):
+  The underlying finite-dimensional witnesses linked to Mega-Atlas IDs
+  `QM-011`, `QM-007`, `QC-037`, and `AI-036` are constructed and verified in
+  TypeScript and the independent 60-digit Python oracle; Lean checks only arithmetic
+  among the resulting integer counts and the abstract parity lemma. Zero (`0 / 1,900`)
+  overarching Mega-Atlas open problems are solved or retired.
 -/
 
 namespace ALifeProofs.ContextualityWitnesses

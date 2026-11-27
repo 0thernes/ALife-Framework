@@ -10,11 +10,11 @@
     "rust-toolchain.toml": "850402ae19ed6e0b0dda29d0ef0ee7803c492203d4aa60cd567e5283f070a140",
     ".cargo/config.toml": "50b6c64a0b6f7bbe9746b6fe702ac2ce46638f89bb5b5f3746dd9972ef599598",
     "src/lib.rs": "1d10f36202868102b7a6f8f83059ce03212505c01899127af973c61b3fc05dba",
-    "src/math.rs": "9f4e6b81fdf15fbaafa3ead8a9c227d0eb3375b2154bf23a11155b6abba16131",
+    "src/math.rs": "8c31740d060206f5d0e1b818ae64161b09b2d45fb5263958415bc1afb9ed3d20",
     "src/state.rs": "da7c1470528aa54a8e64cab55c9319f18d093d924e58ac5843e207d86c3a8ef5"
   },
-  "wasmSha256": "747756130bb6c5939d7a4519553abd0c5250b22660b090d2ca3aba463f74ab36",
-  "wasmBytes": 32561,
+  "wasmSha256": "3087251342318487afaf28084039908f228407313f3ae1229fc7b9eadffb0684",
+  "wasmBytes": 32570,
   "sameHostIndependentBuildsMatch": true,
   "imports": [],
   "exports": [
@@ -138,7 +138,7 @@
   "structuralAudit": {
     "disassembler": "LLVM (http://llvm.org/):",
     "decodedFunctions": 36,
-    "decodedInstructions": 11267,
+    "decodedInstructions": 11272,
     "memoryGrowInstructions": 0,
     "tableGrowInstructions": 0,
     "wasmGcAllocationInstructions": 0,
@@ -152,7 +152,7 @@
     "reservedStackBytes": 32768,
     "arenaByteOffset": 33608,
     "arenaBytes": 21936,
-    "disassemblySha256": "37d0e312d9efc58b217d0fb9d4ab47eb362053828310755439e83cad66cbb26f",
+    "disassemblySha256": "21a5d73d5637b063fb46ce1386e7d8bebaa476723ad1b1bb3104728117ed3508",
     "disassemblyArtifact": "artifacts/wasm/alife-core.disassembly.txt",
     "scope": "No dynamic WASM heap in the decoded import-free kernel. This does not prove zero host JS allocations, or qualify unimplemented full-framework capacity."
   },

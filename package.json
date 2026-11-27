@@ -1,10 +1,10 @@
 {
   "name": "alife-genesis-lab",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
-  "description": "Deterministic artificial-life foundation implementing ALife Framework v3.0.0 across Layers L0-L10 with Pure Lean 4.35.0 kernel invariants, 25-species 3-stratum Omni-Dome, and WebGL2 raymarched observatory.",
+  "description": "Deterministic artificial-life foundation implementing ALife Framework v3.1.0 across Layers L0-L10 with 96 constructive 6-kernel Lean 4.35.0 formal invariants, 25-species 3-stratum Omni-Dome, and WebGL2 raymarched observatory.",
   "homepage": "https://0thernes.github.io/ALife-Framework/",
   "repository": {
     "type": "git",
@@ -36,6 +36,9 @@
     "audit:scope": "node scripts/audit-scope.ts",
     "audit:science": "node scripts/audit-scientific-integrity.ts",
     "audit:axioms": "node scripts/check-readme-axioms.ts",
+    "audit:mutations": "node scripts/run-mutation-audit.ts",
+    "blueprint": "node scripts/build-blueprint.ts",
+    "test:lean-negative": "node scripts/test-lean-negative.ts",
     "harden:3x1000": "node scripts/hardening-3x1000.ts --cycle 3 --strict",
     "passes:100": "node scripts/run-100-passes.ts",
     "bench": "node scripts/benchmark-v3.ts",

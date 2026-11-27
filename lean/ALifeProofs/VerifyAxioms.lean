@@ -9,13 +9,15 @@ public import ALifeProofs.ContextualityWitnesses
 public import ALifeProofs.TensorAndCoding
 public import ALifeProofs.RegistryAndCube
 public import ALifeProofs.NonVacuity
+public import ALifeProofs.AdversarialTests
 public import PalomarSolution
 
 /-!
 # ALifeProofs.VerifyAxioms
 
-Exhaustive `#print axioms` audit across all 82 formal theorems in `ALifeProofs`
-(74 core + non-vacuity theorems and 8 PalomarSolution contract theorems).
+Exhaustive `#print axioms` audit across all 96 formal theorems in `ALifeProofs`
+(64 core invariants, 10 NonVacuity witnesses, 13 AdversarialTests false-variant
+refutations, and 9 PalomarSolution contract theorems).
 Every theorem must depend strictly on constructive kernel axioms within
 `[propext, Quot.sound]` (or empty) — zero `sorryAx`, zero `Lean.ofReduceBool`,
 zero `Classical.choice`, zero custom axioms.
@@ -109,7 +111,22 @@ zero `Classical.choice`, zero custom axioms.
 #print axioms ALifeProofs.NonVacuity.nonvac_custody_burn_sequence
 #print axioms ALifeProofs.NonVacuity.nonvac_all_hypotheses
 
--- 8. PalomarSolution Headline Contracts (8 theorems)
+-- 8. AdversarialTests (13 constructive false-variant refutations)
+#print axioms ALifeProofs.AdversarialTests.AT01_refute_sink_donor_second_law
+#print axioms ALifeProofs.AdversarialTests.AT02_refute_unbalanced_energy_leak
+#print axioms ALifeProofs.AdversarialTests.AT03_refute_non_4to1_stoichiometry
+#print axioms ALifeProofs.AdversarialTests.AT04_refute_two_seat_capped_council
+#print axioms ALifeProofs.AdversarialTests.AT05_refute_single_seat_dictator
+#print axioms ALifeProofs.AdversarialTests.AT06_refute_unclamped_wcag_flash
+#print axioms ALifeProofs.AdversarialTests.AT07_refute_cega18_all_9_bases
+#print axioms ALifeProofs.AdversarialTests.AT08_refute_hoggar_noncontextual_bound
+#print axioms ALifeProofs.AdversarialTests.AT09_refute_cospectral_equal_jordan_cubic
+#print axioms ALifeProofs.AdversarialTests.AT10_refute_rs15_11_corrects_3_errors
+#print axioms ALifeProofs.AdversarialTests.AT11_refute_monarch_p2_strict_compression
+#print axioms ALifeProofs.AdversarialTests.AT12_refute_non_orthogonal_hodge_pythagorean
+#print axioms ALifeProofs.AdversarialTests.adv_all_refutations
+
+-- 9. PalomarSolution Headline Contracts (9 theorems)
 #print axioms ALifeProofs.Palomar.m1_ledger_conservation
 #print axioms ALifeProofs.Palomar.m2_stoichiometry_closure
 #print axioms ALifeProofs.Palomar.m3_heptarch_and_safety
@@ -117,4 +134,5 @@ zero `Classical.choice`, zero custom axioms.
 #print axioms ALifeProofs.Palomar.m5_tensor_and_coding
 #print axioms ALifeProofs.Palomar.m6_registry_and_cube
 #print axioms ALifeProofs.Palomar.m7_nonvacuity_certificate
+#print axioms ALifeProofs.Palomar.m8_adversarial_refutations
 #print axioms ALifeProofs.Palomar.prove_all_alife_invariants

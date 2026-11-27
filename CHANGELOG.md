@@ -2,10 +2,24 @@
 
 All notable changes to `ALife-Framework` are documented in this file. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning (`VERSION`).
 
-## [Unreleased]
+## [3.1.0] - 2026-11-26
+
+### Added
+- **Lean 4.35.0 Adversarial Refutation Suite (`lean/ALifeProofs/AdversarialTests.lean`, `M8`):** Added `13` constructive refutation theorems (`AT01`–`AT12` + `adv_all_refutations`) bringing the Lean suite to **`87` distinct theorems plus `9` Palomar contract aliases (`96` audited declarations)** (`0` `sorry` in built targets; `9` challenge stubs in `lean/PalomarChallenge.lean`, excluded from `defaultTargets`), with `14` locked `definition_names` in `lean/comparator.json` and a live tamper-rejection harness (`scripts/test-lean-negative.ts`, `2/2` rejected).
+- **Independent 60-Digit Python Oracle (`scripts/independent_python_oracle.py`, `results/python_oracle_report.json`):** Re-evaluates all portable scalar transcendentals, Cry4 singlet yields, FMO Lindblad trace/efficiencies, Hoggar/CEGA-18/`srg(16,6,2,2)` witnesses, and `RS[15,11]` coding in independent 60-digit `decimal` arithmetic (`20/20` PASS, max transcendental error `4.087e-16`, `0-ULP` TS↔WASM parity).
+- **Real Source-Level Surgical Mutation Gate (`scripts/run-mutation-audit.ts`, `results/mutation-audit.json`):** Injects `8` surgical faults into live `src/` files in an isolated sandbox (`8/8 = 100.0%` killed).
+- **Live Bibliography & Retraction Audit (`scripts/audit-citations.py`, `results/citation-audit.json`, `docs/literature-search-log.md`):** Live Crossref/arXiv/JSTOR verification across all `17` entries in `paper/refs.bib` (`17/17` PASS, `0` retractions, clickable `plainurl` DOIs in the rebuilt PDF).
+- **Offline Interactive SVG Proof Blueprint (`scripts/build-blueprint.ts`, `public/blueprint/index.html`):** Strict-CSP (`script-src 'none'`), zero-CDN dependency DAG verifying `57/57` declarations across `9` nodes.
+- **Cryptographic Timestamping & Governance (`scripts/timestamp-manifests.py`, `data/timestamps/`, `DEVIATIONS.md`, `DATASHEET.md`, `codemeta.json`):** Live DigiCert RFC 3161 `.tsr` + OpenTimestamps `.ots` receipts covering `CHECKSUMS.sha256`, strict Content Security Policy in `index.html`, protocol deviation log (`DEV-001`–`DEV-005`), and Gebru et al. (2021) dataset datasheet.
+- **Expanded Cross-OS CI (`.github/workflows/ci.yml`):** 6-job CI matrix adding `windows-latest`, 6-kernel Lean paranoid checking, live tamper rejection, Playwright Chromium E2E under strict CSP, non-mutating `--no-write` oracle & mutation checks, and Tectonic clean-room verification.
+
+### Fixed
+- **E006 (`tanhDet` / `alife_tanh` near-zero catastrophic cancellation):** Caught by the 60-digit Python oracle (`6.063e-10` relative error at `x = 1e-7`); rewritten via `expm1Det(2|x|) / (expm1Det(2|x|) + 2)` in both `src/core/math.ts` and `kernels/wasm-core/src/math.rs`, reducing max transcendental error `1.48M×` to `4.087e-16` with `0-ULP` TS↔WASM parity and updated golden snapshot (`3cbee97f...`).
+- **E007 (`MUT-05` untested default cap on `cappedSoftmaxSimplex`):** Caught by real source-level mutation testing; added default-argument regression test achieving `8/8` (`100.0%`) mutation kill rate.
+- **E008 (Bibliography DOI rendering & Mega-Atlas version):** Switched `paper/main.tex` to `\bibliographystyle{plainurl}` with clickable DOIs (`0` Overfull `\hbox`), added verified DOIs/URLs to `paper/refs.bib`, updated `donahue2026megaatlas` to `V2.7.0`, and added `gebru2021datasheets`.
 
 ### Changed
-- **Claim wording (2026-11-26 statement audit):** `README.md`, `CLAIMS.md`, `LIMITATIONS.md`, `CITATION.cff` (abstract), `lean/formalization.yaml` and `docs/` now say that the Lean suite has 74 theorems plus 8 aliases about a hand-written integer model not linked by proof to the runtime; that the contextuality, `RS[15,11]` and registry/cube entries are arithmetic on hard-coded constants; that "Second Law" and the flash clamp are definitional; and that there is no `sorry` in built targets (8 challenge stubs in `lean/PalomarChallenge.lean`). Added claim `C12` and the dated `ERRATA.md` section. No code, proof or data changed.
+- **Claim wording & white paper alignment (2026-11-26 statement audit):** Applied all 2026-11-26 statement-audit precision fixes across `README.md`, `paper/main.tex`, `CLAIMS.md` (`C01–C12`), `LIMITATIONS.md`, `CITATION.cff` (`abstract`), `lean/ALifeProofs/ContextualityWitnesses.lean` doc comment, `lean/README.md`, `lean/formalization.yaml`, `ERRATA.md`, and `docs/`: states explicitly that the Lean suite consists of `87` distinct theorems plus `9` Palomar contract aliases (`96` audited names) about a separate hand-written integer model with no proof link to the TypeScript/WASM runtime; distinguishes substantive quantified model theorems from arithmetic checks on hard-coded constants; notes definitional sinks/clamp and CEGA-18's assumed double-count hypothesis; states `0` `sorry` in built targets (`9` challenge stubs in `lean/PalomarChallenge.lean`); and clarifies that six-kernel agreement certifies proof checking and challenge-solution lock rather than runtime fidelity.
 
 ## [3.0.0] - 2026-11-25
 

@@ -2,8 +2,8 @@
 # Project manifest for the Build Standard for LLMs v1.2.0. Read by scripts/Audit-Repo.ps1.
 standard: "1.2.0"
 name: "ALife-Framework"
-version: "3.0.0"
-description: "Clean-room deterministic artificial-life simulation kernel (Layers L0-L10, TypeScript + Rust #![no_std] WASM + WebGL2 SDF observatory) with 82 Pure Lean 4.35.0 formal invariants, 825-check 5-arm Holm-Bonferroni assays, 3x1,000 indexed hardening audits, and companion AMS-LaTeX white paper."
+version: "3.1.0"
+description: "Clean-room deterministic artificial-life simulation kernel (Layers L0-L10, TypeScript + Rust #![no_std] WASM + strict-CSP WebGL2 SDF observatory + interactive Proof Blueprint) with 96 constructive 6-kernel Lean 4.35.0 formal invariants, 60-digit Python oracle, 8/8 surgical mutation gate, 825-check 5-arm Holm-Bonferroni assays, 3x1,000 indexed hardening audits, and companion AMS-LaTeX white paper."
 owner: "0thernes"
 author: "Alexander Stephen Donahue"
 orcid: "0009-0006-8168-9648"

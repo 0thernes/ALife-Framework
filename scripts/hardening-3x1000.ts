@@ -215,19 +215,18 @@ function runS01(c: CheckCollector): void {
     ['.editorconfig', 'gap'], ['.gitattributes', 'gap'], ['.gitignore', 'gap'], ['.env.example', 'gap'],
     ['.gitleaks.toml', 'gap'], ['package.json', 'gap'], ['package-lock.json', 'gap'],
     ['.github/workflows/ci.yml', 'gap'], ['.github/workflows/pages.yml', 'gap'], ['.github/workflows/release.yml', 'gap'],
-    ['.github/ISSUE_TEMPLATE/bug.yml', 'gap'], ['.github/ISSUE_TEMPLATE/feature.yml', 'gap'],
-    ['.github/ISSUE_TEMPLATE/question.yml', 'gap'], ['.github/ISSUE_TEMPLATE/config.yml', 'gap'],
+    ['.github/ISSUE_TEMPLATE/bug.yml', 'gap'], ['.github/ISSUE_TEMPLATE/config.yml', 'gap'],
     ['.github/labels.tsv', 'gap'], ['scripts/Audit-Repo.ps1', 'gap'], ['scripts/audit-repo.sh', 'gap'],
-    ['scripts/audit-checks.tsv', 'gap'], ['docs/architecture.md', 'gap'], ['docs/build-standard.md', 'gap'],
+    ['scripts/audit-checks.tsv', 'gap'], ['docs/architecture.md', 'gap'],
     ['docs/benchmarks.md', 'gap'], ['docs/configuration.md', 'gap'], ['docs/faq.md', 'gap'],
     ['docs/glossary.md', 'gap'], ['docs/operations.md', 'gap'], ['docs/preregistration.md', 'gap'],
     ['docs/run-log.md', 'gap'], ['docs/statement-fidelity.md', 'gap'], ['docs/threat-model.md', 'gap'],
-    ['docs/MEGA_ATLAS_AUDIT.md', 'gap'], ['docs/adr/README.md', 'gap'],
+    ['docs/MEGA_ATLAS_AUDIT.md', 'gap'],
     ['docs/adr/0001-deterministic-fixed-arena-kernel.md', 'gap'],
-    ['docs/adr/0002-dual-license-and-zero-mathlib-lean.md', 'gap'],
-    ['docs/adr/0003-clean-room-webgl2-sdf-observatory.md', 'gap'],
     ['docs/reviews/2026-11-25-red-team-audit.md', 'gap'],
     ['examples/quickstart-demo.ts', 'gap'], ['data/MANIFEST.sha256', 'gap'], ['CHECKSUMS.sha256', 'gap'],
+    ['DEVIATIONS.md', 'gap'], ['DATASHEET.md', 'gap'], ['docs/literature-search-log.md', 'gap'],
+    ['codemeta.json', 'gap'], ['data/timestamps/CHECKSUMS.sha256.tsr', 'hole'], ['data/timestamps/CHECKSUMS.sha256.ots', 'hole'],
   ]; // 68
 
   for (const [rel, cls] of requiredFiles) {
@@ -252,18 +251,18 @@ function runS01(c: CheckCollector): void {
   const repoYaml = readTextSafe('repo.yaml');
   const lakeToml = readTextSafe('lean/lakefile.toml');
 
-  c.add(sec, 'VERSION is valid semver 3.0.0', ver === '3.0.0', 'error', 'VERSION', `got "${ver}"`);
+  c.add(sec, 'VERSION is valid semver 3.1.0', ver === '3.1.0', 'error', 'VERSION', `got "${ver}"`);
   c.add(sec, 'package.json version matches VERSION', pkg.version === ver && ver.length > 0, 'conflict', 'package.json', `pkg=${String(pkg.version)} VERSION=${ver}`);
   c.add(sec, 'package.json license is Apache-2.0', pkg.license === 'Apache-2.0', 'conflict', 'package.json', `license=${String(pkg.license)}`);
   c.add(sec, 'CHANGELOG.md contains heading for VERSION', ver.length > 0 && new RegExp(`^## \\[?v?${ver.replace(/\./g, '\\.')}\\]?`, 'm').test(changelog), 'error', 'CHANGELOG.md', `checking ${ver}`);
-  c.add(sec, 'CITATION.cff version matches VERSION', ver.length > 0 && new RegExp(`^version:\\s*"?${ver.replace(/\./g, '\\.')}"?`, 'm').test(citation), 'conflict', 'CITATION.cff', `checking ${ver}`);
+  c.add(sec, 'CITATION.cff version matches VERSION & includes SWHID', ver.length > 0 && new RegExp(`^version:\\s*"?${ver.replace(/\./g, '\\.')}"?`, 'm').test(citation) && citation.includes('swh:1:snp:'), 'conflict', 'CITATION.cff', `checking ${ver} + SWHID`);
   c.add(sec, 'repo.yaml version matches VERSION', ver.length > 0 && repoYaml.includes(`version: "${ver}"`), 'conflict', 'repo.yaml', `checking ${ver}`);
   c.add(sec, 'lean/lakefile.toml version matches VERSION', ver.length > 0 && lakeToml.includes(`version = "${ver}"`), 'conflict', 'lean/lakefile.toml', `checking ${ver}`);
   c.add(sec, 'LICENSE is CC-BY-4.0 for docs/paper', readTextSafe('LICENSE').includes('Attribution 4.0 International'), 'conflict', 'LICENSE', 'CC-BY-4.0 text');
   c.add(sec, 'LICENSE-CODE is Apache-2.0 for code/Lean', readTextSafe('LICENSE-CODE').includes('Apache License') && readTextSafe('LICENSE-CODE').includes('Version 2.0'), 'conflict', 'LICENSE-CODE', 'Apache-2.0 text');
   c.add(sec, 'Zero premature 0thernes LLC legal claims in root public files',
-    !['README.md', 'CITATION.cff', 'LICENSE', 'LICENSE-CODE', 'repo.yaml', 'SECURITY.md'].some(f => readTextSafe(f).includes('0thernes LLC')),
-    'conflict', 'README.md..repo.yaml', 'Playbook Finding #1 compliance: Independent Researcher'); // 10 -> 87
+    !['README.md', 'CITATION.cff', 'LICENSE', 'LICENSE-CODE', 'repo.yaml', 'SECURITY.md', 'codemeta.json'].some(f => readTextSafe(f).includes('0thernes LLC')),
+    'conflict', 'README.md..codemeta.json', 'Playbook Finding #1 compliance: Independent Researcher'); // 10 -> 87
 
   const agentsBytes = relPathExists('AGENTS.md') ? statSync(join(ROOT, 'AGENTS.md')).size : 999999;
   c.add(sec, 'AGENTS.md under 32 KiB Codex cap', agentsBytes > 0 && agentsBytes < 32768, 'issue', 'AGENTS.md', `${agentsBytes} bytes`);
@@ -340,8 +339,11 @@ function runS02(c: CheckCollector): void {
   c.add(sec, 'package.json declares engines.node >=24.12.0', pkgJson.includes('>=24.12.0'), 'issue', 'package.json', 'Node engine pin');
   c.add(sec, 'package.json includes harden:3x1000 & lint scripts', pkgJson.includes('"harden:3x1000"') && pkgJson.includes('"lint"'), 'gap', 'package.json', 'NPM script coverage');
   const indexHtml = readTextSafe('index.html');
-  c.add(sec, 'index.html declares lang="en" and UTF-8 charset (A38)', indexHtml.includes('lang="en"') && /charset="?utf-8"?/i.test(indexHtml), 'issue', 'index.html', 'HTML a11y/i18n');
-  c.add(sec, 'index.html includes skip-to-content or ARIA main landmark (A38)', indexHtml.includes('role="main"') || indexHtml.includes('<main') || indexHtml.includes('skip-link'), 'issue', 'index.html', 'Landmark accessibility');
+  c.add(sec, 'index.html declares lang="en", UTF-8 & strict Content-Security-Policy', indexHtml.includes('lang="en"') && /charset="?utf-8"?/i.test(indexHtml) && indexHtml.includes('Content-Security-Policy') && indexHtml.includes("object-src 'none'"), 'concern', 'index.html', 'HTML a11y + strict CSP');
+  c.add(sec, 'Interactive Proof Blueprint public/blueprint/index.html present with strict CSP & SVG DAG', (() => {
+    const bp = readTextSafe('public/blueprint/index.html');
+    return bp.length > 2000 && bp.includes('<svg') && bp.includes('Content-Security-Policy') && !/https?:\/\/(cdn|unpkg|jsdelivr)/i.test(bp);
+  })(), 'gap', 'public/blueprint/index.html', 'Playbook #11 Blueprint');
   const css = readTextSafe('src/ui/styles.css');
   c.add(sec, 'styles.css respects prefers-reduced-motion (A38)', css.includes('prefers-reduced-motion'), 'issue', 'src/ui/styles.css', 'WCAG 2.2 motion');
   c.add(sec, 'styles.css defines visible :focus-visible outline (A38)', css.includes(':focus-visible'), 'issue', 'src/ui/styles.css', 'WCAG 2.2 focus');
@@ -370,9 +372,9 @@ function runS02(c: CheckCollector): void {
   c.add(sec, 'spec/ALife-Framework-v3.0-Master-Spec.json parses cleanly', (() => { try { JSON.parse(readTextSafe('spec/ALife-Framework-v3.0-Master-Spec.json')); return true; } catch { return false; } })(), 'error', 'spec/ALife-Framework-v3.0-Master-Spec.json', 'JSON parse');
   c.add(sec, 'spec/source-manifest.json parses cleanly', (() => { try { JSON.parse(readTextSafe('spec/source-manifest.json')); return true; } catch { return false; } })(), 'error', 'spec/source-manifest.json', 'JSON parse');
   c.add(sec, 'spec/implementation-map.json parses cleanly', (() => { try { JSON.parse(readTextSafe('spec/implementation-map.json')); return true; } catch { return false; } })(), 'error', 'spec/implementation-map.json', 'JSON parse');
-  c.add(sec, '.zenodo.json parses cleanly & declares title/creators', (() => { try { const z = JSON.parse(readTextSafe('.zenodo.json')) as Record<string, unknown>; return Boolean(z.title && z.creators); } catch { return false; } })(), 'error', '.zenodo.json', 'Zenodo JSON');
-  c.add(sec, 'examples/quickstart-demo.ts has run header comment (A43)', readTextSafe('examples/quickstart-demo.ts').includes('node examples/quickstart-demo.ts'), 'issue', 'examples/quickstart-demo.ts', 'run command comment');
-  c.add(sec, 'docs/architecture.md includes Mermaid or ASCII diagram (A20)', readTextSafe('docs/architecture.md').includes('```mermaid') || readTextSafe('docs/architecture.md').includes('┌'), 'gap', 'docs/architecture.md', 'architecture diagram');
+  c.add(sec, '.zenodo.json parses cleanly & declares title/creators/SWHID', (() => { try { const z = JSON.parse(readTextSafe('.zenodo.json')) as Record<string, unknown>; return Boolean(z.title && z.creators && JSON.stringify(z).includes('swh:1:snp:')); } catch { return false; } })(), 'error', '.zenodo.json', 'Zenodo JSON + SWHID');
+  c.add(sec, 'codemeta.json parses as FAIR CodeMeta v2 matching VERSION & ORCID', (() => { try { const cm = JSON.parse(readTextSafe('codemeta.json')) as Record<string, unknown>; return cm.version === readTextSafe('VERSION').trim() && JSON.stringify(cm).includes('0009-0006-8168-9648'); } catch { return false; } })(), 'gap', 'codemeta.json', 'FAIR CodeMeta v2');
+  c.add(sec, 'scripts/build-blueprint.ts exists & runs checkdecls against lean/', readTextSafe('scripts/build-blueprint.ts').includes('checkdecls'), 'hole', 'scripts/build-blueprint.ts', 'Blueprint decl verifier');
   c.add(sec, 'docs/faq.md has >= 5 real Q&A entries (A44)', (readTextSafe('docs/faq.md').match(/^##\s+/gm) ?? []).length >= 5, 'gap', 'docs/faq.md', 'FAQ depth');
 
   const mdFilesToCheck = [
@@ -895,10 +897,10 @@ function runS08(c: CheckCollector): void {
     ['B09 Contract / schema validation test present', ladderTest.includes('contract'), 'gap', 'tests/verification-ladder-b10-b14.test.ts', 'contract test'],
     ['B10 Property-based prop_check harness present', ladderTest.includes('prop_check'), 'gap', 'tests/verification-ladder-b10-b14.test.ts', 'prop_check'],
     ['B11 Differential testing (TS vs exact BigInt oracle)', ladderTest.includes('differential'), 'gap', 'tests/verification-ladder-b10-b14.test.ts', 'differential test'],
-    ['B12 Independent reference oracle present', relPathExists('scripts/reference-oracle.ts'), 'gap', 'scripts/reference-oracle.ts', 'reference oracle'],
-    ['B13 Mutation testing (5 negative mutants) present', relPathExists('src/assays/mutant-gate.ts'), 'gap', 'src/assays/mutant-gate.ts', 'mutant gate'],
+    ['B12 Independent Python 60-digit exact oracle passes (results/python_oracle_report.json)', (() => { try { const r = JSON.parse(readTextSafe('results/python_oracle_report.json')) as { status?: string; checksPassed?: number; checksTotal?: number }; return relPathExists('scripts/independent_python_oracle.py') && r.status === 'PASS' && (r.checksPassed ?? 0) >= 20 && r.checksPassed === r.checksTotal; } catch { return false; } })(), 'hole', 'results/python_oracle_report.json', 'Python 60-digit oracle'],
+    ['B13 Real source-level surgical mutation audit kills 8/8 (100%) mutants', (() => { try { const m = JSON.parse(readTextSafe('results/mutation-audit.json')) as { killed?: number; total?: number }; return relPathExists('scripts/run-mutation-audit.ts') && (m.total ?? 0) >= 8 && m.killed === m.total; } catch { return false; } })(), 'hole', 'results/mutation-audit.json', 'source mutation audit'],
     ['B14 Metamorphic relations (>= 2) tested', ladderTest.includes('metamorphic'), 'gap', 'tests/verification-ladder-b10-b14.test.ts', 'metamorphic tests'],
-    ['B17 Static analysis / clippy / AST linter wired', readTextSafe('justfile').includes('clippy') || readTextSafe('scripts/lint.ts').includes('clippy'), 'gap', 'scripts/lint.ts', 'report-only lint'],
+    ['B06 Standalone Lean negative kernel/comparator test script exists', relPathExists('scripts/test-lean-negative.ts') && readTextSafe('scripts/test-lean-negative.ts').includes('sorry'), 'hole', 'scripts/test-lean-negative.ts', 'negative kernel test'],
     ['B20 Numeric/FP edge-value stability test present', ladderTest.includes('floating-point') || ladderTest.includes('subnormal'), 'gap', 'tests/verification-ladder-b10-b14.test.ts', 'FP stability'],
     ['B26 Honest benchmarks documented in docs/benchmarks.md', /median/i.test(readTextSafe('docs/benchmarks.md')), 'gap', 'docs/benchmarks.md', 'benchmarks'],
     ['B27 Benchmark history CSV committed', relPathExists('results/bench-history.csv'), 'gap', 'results/bench-history.csv', 'bench history'],
@@ -914,7 +916,7 @@ function runS08(c: CheckCollector): void {
     ['B43 REPLICATION.md documents hardware, setup & tolerances', /hardware/i.test(repTxt) && /tolerance/i.test(repTxt), 'gap', 'REPLICATION.md', 'replication protocol'],
     ['B44 REPLICATION.md includes dated replication table row', /^\| *[0-9]{4}-/m.test(repTxt), 'gap', 'REPLICATION.md', 'replication log row'],
     ['B45 Red-team review present in docs/reviews/', relPathExists('docs/reviews/2026-11-25-red-team-audit.md') && readTextSafe('docs/reviews/2026-11-25-red-team-audit.md').length > 400, 'gap', 'docs/reviews/2026-11-25-red-team-audit.md', 'red-team review'],
-    ['A25 & A27 Cross-platform CI matrix + GitHub Pages deploy-pages', readTextSafe('.github/workflows/ci.yml').includes('windows-latest') && readTextSafe('.github/workflows/pages.yml').includes('deploy-pages'), 'gap', '.github/workflows/', 'CI matrix & Pages'],
+    ['A25 & A27 Cross-OS CI + 6-Kernel Lean + Playwright Browser E2E + Pages', readTextSafe('.github/workflows/ci.yml').includes('windows-latest') && readTextSafe('.github/workflows/ci.yml').includes('lake comparator') && readTextSafe('.github/workflows/ci.yml').includes('test:browser') && readTextSafe('.github/workflows/pages.yml').includes('deploy-pages'), 'gap', '.github/workflows/', 'CI matrix + E2E + Pages'],
   ]; // 30 -> 100
   for (const [title, ok, cls, target, det] of partBChecks) {
     c.add(sec, title, ok, cls, target, det);
@@ -925,7 +927,7 @@ function runS09(c: CheckCollector): void {
   const sec = 'S09';
   const leanFiles = [
     'lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/comparator.json',
-    'lean/formalization.yaml', 'lean/README.md', 'lean/ALifeProofs.lean',
+    'lean/formalization.yaml', 'lean/ALifeProofs/AdversarialTests.lean', 'lean/ALifeProofs.lean',
     'lean/ALifeProofs/LedgerConservation.lean', 'lean/ALifeProofs/Stoichiometry.lean',
     'lean/ALifeProofs/HeptarchSimplex.lean', 'lean/ALifeProofs/ContextualityWitnesses.lean',
     'lean/ALifeProofs/TensorAndCoding.lean', 'lean/ALifeProofs/RegistryAndCube.lean',
@@ -947,12 +949,15 @@ function runS09(c: CheckCollector): void {
   c.add(sec, 'lakefile.toml enables linter.unusedVariables = true', lfToml.includes('linter.unusedVariables = true'), 'issue', 'lean/lakefile.toml', 'unused vars linter');
   c.add(sec, 'lakefile.toml enables linter.deprecated = true', lfToml.includes('linter.deprecated = true'), 'issue', 'lean/lakefile.toml', 'deprecated linter');
   c.add(sec, 'lake-manifest.json has zero Mathlib packages', manifest.includes('"packages": []') || (manifest.length > 0 && !manifest.toLowerCase().includes('mathlib')), 'conflict', 'lean/lake-manifest.json', 'zero-Mathlib check');
-  c.add(sec, 'comparator.json parses & restricts permitted_axioms to [propext, Quot.sound]', (() => {
+  c.add(sec, 'comparator.json restricts axioms to [propext, Quot.sound] & locks >= 10 definition_names', (() => {
     try {
-      const cfg = JSON.parse(readTextSafe('lean/comparator.json')) as { permitted_axioms?: string[]; theorem_names?: string[] };
-      return Array.isArray(cfg.permitted_axioms) && cfg.permitted_axioms.every(a => a === 'propext' || a === 'Quot.sound') && (cfg.theorem_names?.length ?? 0) >= 6;
+      const cfg = JSON.parse(readTextSafe('lean/comparator.json')) as { permitted_axioms?: string[]; theorem_names?: string[]; definition_names?: string[] };
+      return Array.isArray(cfg.permitted_axioms)
+        && cfg.permitted_axioms.every(a => a === 'propext' || a === 'Quot.sound')
+        && (cfg.theorem_names?.length ?? 0) >= 9
+        && (cfg.definition_names?.length ?? 0) >= 10;
     } catch { return false; }
-  })(), 'error', 'lean/comparator.json', 'comparator config');
+  })(), 'hole', 'lean/comparator.json', 'comparator lock');
   c.add(sec, 'formalization.yaml declares sorry_count: 0 & Apache-2.0', readTextSafe('lean/formalization.yaml').includes('sorry_count: 0') && readTextSafe('lean/formalization.yaml').includes('Apache-2.0'), 'error', 'lean/formalization.yaml', 'formalization metadata');
   c.add(sec, 'PalomarChallenge.lean is isolated & excluded from defaultTargets', relPathExists('lean/PalomarChallenge.lean') && !/defaultTargets\s*=\s*\[[^\]]*PalomarChallenge/.test(lfToml), 'conflict', 'lean/PalomarChallenge.lean', 'Palomar separation');
   c.add(sec, 'scripts/check-readme-axioms.ts drift checker exists', relPathExists('scripts/check-readme-axioms.ts'), 'gap', 'scripts/check-readme-axioms.ts', 'axiom drift checker'); // 10 -> 30
@@ -961,8 +966,8 @@ function runS09(c: CheckCollector): void {
     'lean/ALifeProofs.lean', 'lean/ALifeProofs/LedgerConservation.lean', 'lean/ALifeProofs/Stoichiometry.lean',
     'lean/ALifeProofs/HeptarchSimplex.lean', 'lean/ALifeProofs/ContextualityWitnesses.lean',
     'lean/ALifeProofs/TensorAndCoding.lean', 'lean/ALifeProofs/RegistryAndCube.lean',
-    'lean/ALifeProofs/NonVacuity.lean', 'lean/ALifeProofs/VerifyAxioms.lean',
-    'lean/Challenge.lean', 'lean/Solution.lean', 'lean/PalomarSolution.lean',
+    'lean/ALifeProofs/NonVacuity.lean', 'lean/ALifeProofs/AdversarialTests.lean',
+    'lean/ALifeProofs/VerifyAxioms.lean', 'lean/Solution.lean', 'lean/PalomarSolution.lean',
   ]; // 12 * 5 = 60 -> 90
   for (const pf of proofFiles) {
     const raw = readTextSafe(pf);
@@ -983,7 +988,7 @@ function runS09(c: CheckCollector): void {
   const sfDoc = readTextSafe('docs/statement-fidelity.md');
   c.add(sec, 'docs/statement-fidelity.md maps all Lean modules with divergence column', sfDoc.includes('LedgerConservation') && sfDoc.includes('ContextualityWitnesses') && /divergence/i.test(sfDoc), 'gap', 'docs/statement-fidelity.md', 'statement fidelity matrix');
   const theoremCount = proofFiles.reduce((acc, f) => acc + (readTextSafe(f).match(/^\s*(public\s+)?theorem\s+/gm) ?? []).length, 0);
-  c.add(sec, 'Lean suite proves >= 50 audited theorems', theoremCount >= 50, 'gap', 'lean/ALifeProofs/', `theorems=${theoremCount}`);
+  c.add(sec, 'Lean suite proves >= 90 audited constructive theorems (incl. AdversarialTests)', theoremCount >= 90 && (readTextSafe('results/lean_axioms.txt').match(/depends on axioms:|does not depend on any axioms/g) ?? []).length >= 94, 'gap', 'lean/ALifeProofs/', `theorems=${theoremCount}`);
 
   const elanDir = join(homedir(), '.elan', 'bin');
   const lakeBin = resolveBin('lake', [elanDir]);
@@ -1028,25 +1033,25 @@ function runS10(c: CheckCollector): void {
     ['Architecture L0-L10 section present', /\\section\{.*Architecture/i.test(tex), 'gap', 'architecture section'],
     ['2026 Frontier Tensor/Quantum/HEPTARCH section present', /HEPTARCH/.test(tex) && /Hoggar/.test(tex), 'gap', 'frontier section'],
     ['FMO honest Forster/vibronic caveat disclosed in paper', /Forster/i.test(tex) || /F\\"orster/i.test(tex), 'concern', 'FMO caveat'],
-    ['Pure Lean 4.35.0 Formal Invariant section present', /Lean~4\.35\.0|Lean 4\.35\.0/.test(tex), 'gap', 'Lean section'],
+    ['Pure Lean 4.35.0 6-Kernel & AdversarialTests section present', (/Lean~4\.35\.0|Lean 4\.35\.0/.test(tex)) && tex.includes('AdversarialTests') && tex.includes('con-ron'), 'gap', '6-kernel + AdversarialTests'],
     ['Statement-Fidelity table present in paper', tex.includes('\\label{tab:fidelity}'), 'gap', 'fidelity table'],
-    ['100-Pass Crucible & 3x1000 Hardening section present', tex.includes('3{,}000') || tex.includes('3,000'), 'gap', 'hardening section'],
+    ['100-Pass Crucible, Python 60-Digit Oracle & 3x1000 Hardening present', (tex.includes('3{,}000') || tex.includes('3,000')) && /Python.*oracle|60-digit/i.test(tex) && tex.includes('DEVIATIONS.md'), 'gap', 'oracle + deviations + hardening'],
     ['Mega-Atlas cross-audit section declares 0/1,900 overarching retired', (tex.includes('0 / 1{,}900') || tex.includes('0/1{,}900')) && tex.includes('Mega-Atlas'), 'concern', 'Mega-Atlas honesty'],
     ['Real-vs-Metaphor / Limitations section present', /Limitations/i.test(tex) && /Metaphor/i.test(tex), 'gap', 'limitations'],
     ['Threats to Validity subsection present', /Threats to Validity/i.test(tex), 'gap', 'threats'],
-    ['Reproducibility & Artifacts section present', /Reproducibility/i.test(tex), 'gap', 'reproducibility'],
+    ['Reproducibility, SWHID, SLSA/Rekor & RFC 3161 provenance present', /Reproducibility/i.test(tex) && tex.includes('swh:1:snp:') && /Rekor|SLSA/i.test(tex) && /3161/.test(tex), 'gap', 'provenance receipts'],
     ['CRediT Authorship Contribution statement present', /CRediT/i.test(tex), 'gap', 'CRediT'],
     ['Transparent AI-Assistance Disclosure present', /AI[- ]Assistance/i.test(tex), 'concern', 'AI disclosure'],
     ['Conflict of Interest & Funding statement present', /Conflict of Interest/i.test(tex), 'gap', 'COI'],
     ['Zero fabricated arXiv IDs or DOIs claimed for this paper', !/arXiv:26\d\d\.\d{5}/.test(tex) && !/10\.5281\/zenodo\.\d+/.test(tex), 'conflict', 'no fabricated IDs'],
     ['Zero fake peer-review claims in paper', !/peer[- ]reviewed and accepted/i.test(tex), 'conflict', 'honest preprint status'],
-    ['Uses booktabs & microtype & hyperref typography', tex.includes('{booktabs}') && tex.includes('{microtype}') && tex.includes('{hyperref}'), 'issue', 'typography'],
+    ['Uses booktabs, microtype, hyperref & clickable bibliography DOIs', tex.includes('{booktabs}') && tex.includes('{microtype}') && tex.includes('{hyperref}') && (tex.includes('\\bibliographystyle{plainurl}') || readTextSafe('paper/build/main.bbl').includes('doi.org')), 'issue', 'clickable DOI bibliography'],
     ['References fig01_first_law_and_cn_closure.pdf', tex.includes('fig01_first_law_and_cn_closure.pdf'), 'gap', 'fig01'],
     ['References fig02_enaqt_and_cry4_physics.pdf', tex.includes('fig02_enaqt_and_cry4_physics.pdf'), 'gap', 'fig02'],
     ['References fig03_hundred_pass_improvements.pdf', tex.includes('fig03_hundred_pass_improvements.pdf'), 'gap', 'fig03'],
     ['References fig04_lineage25_strata_and_contextuality.pdf', tex.includes('fig04_lineage25_strata_and_contextuality.pdf'), 'gap', 'fig04'],
-    ['Bibliography compiled cleanly via refs.bib', tex.includes('\\bibliography{refs}'), 'gap', 'refs.bib link'],
-    ['refs.bib contains >= 12 real verified references', (bib.match(/^@\w+\{/gm) ?? []).length >= 12, 'gap', `entries=${(bib.match(/^@\w+\{/gm) ?? []).length}`],
+    ['Live Crossref/arXiv/Retraction citation audit passes 100% (0 retractions)', (() => { try { const ca = JSON.parse(readTextSafe('results/citation-audit.json')) as { targets_checked?: number; targets_passed?: number; retractions_found?: number }; return relPathExists('scripts/audit-citations.py') && (ca.targets_checked ?? 0) >= 16 && ca.targets_passed === ca.targets_checked && ca.retractions_found === 0; } catch { return false; } })(), 'hole', 'results/citation-audit.json'],
+    ['refs.bib contains >= 16 real references & current Mega-Atlas V2.7.0', (bib.match(/^@\w+\{/gm) ?? []).length >= 16 && !bib.includes('V2.4.0'), 'error', `entries=${(bib.match(/^@\w+\{/gm) ?? []).length}`],
     ['Every \\cite{...} key exists in paper/refs.bib', (() => {
       if (!tex || !bib) return false;
       const keys = new Set(Array.from(bib.matchAll(/^@\w+\{([^,\s]+)/gm), m => m[1]!));

@@ -295,6 +295,14 @@ test('Photosensitive clamp', () => {
   assert.equal(clampPhotosensitiveFlashHz(1.5), 1.5);
 });
 
+test('HEPTARCH default cap=0.48 anti-dictatorship holds without explicit cap argument (MUT-05 regression)', () => {
+  const shares = cappedSoftmaxSimplex([100, 0, 0, 0, 0, 0, 0]);
+  const maxShare = Math.max(...shares);
+  const sum = shares.reduce((a, b) => a + b, 0);
+  assert.ok(maxShare <= 0.48 + 1e-12, `default cap breached: maxShare=${maxShare}`);
+  assert.ok(Math.abs(sum - 1.0) < 1e-12, `simplex sum drift: ${sum}`);
+});
+
 test('100-pass crucible: 100/100 strict improvements, First-Law closed, hash chain deterministic', () => {
   const r1 = runHundredPassForensicCrucible(2026);
   assert.equal(r1.passes.length, 100);

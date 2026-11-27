@@ -1,5 +1,5 @@
 STATUS=PASS
 RETURN_CODE=0
-CLEAN_PDF_BYTES=325351
+CLEAN_PDF_BYTES=338646
 OVERFULL_HBOX=0
 ENTRIES=main.tex,refs.bib,main.bbl,figures/fig01_first_law_and_cn_closure.pdf,figures/fig02_enaqt_and_cry4_physics.pdf,figures/fig03_hundred_pass_improvements.pdf,figures/fig04_lineage25_strata_and_contextuality.pdf

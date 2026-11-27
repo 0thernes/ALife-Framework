@@ -63,10 +63,12 @@ export function logDet(x: number): number {
 }
 
 export function tanhDet(x: number): number {
+  if (Number.isNaN(x)) return NaN;
+  if (x === 0) return x;
   if (x > 20) return 1;
   if (x < -20) return -1;
-  const e = expDet(2 * Math.abs(x));
-  const value = (e - 1) / (e + 1);
+  const em1 = expm1Det(2 * Math.abs(x));
+  const value = em1 / (em1 + 2);
   return x < 0 ? -value : value;
 }
 

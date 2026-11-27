@@ -37,6 +37,9 @@ public theorem m6_registry_and_cube : M6_RegistryAndCube :=
 public theorem m7_nonvacuity_certificate : M7_NonVacuityCertificate :=
   ALifeProofs.Solution.m7_nonvacuity_certificate
 
+public theorem m8_adversarial_refutations : M8_AdversarialRefutations :=
+  ALifeProofs.Solution.m8_adversarial_refutations
+
 public theorem prove_all_alife_invariants : AllALifeInvariants :=
   ALifeProofs.Solution.prove_all_alife_invariants
 

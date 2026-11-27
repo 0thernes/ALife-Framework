@@ -40,6 +40,9 @@ public theorem m6_registry_and_cube : M6_RegistryAndCube := by
 public theorem m7_nonvacuity_certificate : M7_NonVacuityCertificate := by
   sorry
 
+public theorem m8_adversarial_refutations : M8_AdversarialRefutations := by
+  sorry
+
 public theorem prove_all_alife_invariants : AllALifeInvariants := by
   sorry
 

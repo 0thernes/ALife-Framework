@@ -82,9 +82,9 @@ just --list                             # Lists setup, build, test, lint, bench,
 
 ---
 
-## Lean 4.35.0 Verification (74 Theorems + 8 Contract Aliases)
+## Lean 4.35.0 Verification (87 Theorems + 9 Contract Aliases = 96 Audited Names)
 
-Zero Mathlib and zero `native_decide`. There is no `sorry` in the built targets; the 8 `sorry` stubs in `lean/PalomarChallenge.lean` are the comparator challenge statements and that file is excluded from `defaultTargets`. Each of the 82 audited names depends on at most `[propext, Quot.sound]` (27 depend on no axioms), and none uses `Classical.choice`. The 82 names are 74 theorems with distinct proofs plus 8 `ALifeProofs.Palomar.*` aliases of the `Solution` bundles.
+Zero Mathlib and zero `native_decide`. There is no `sorry` in the built targets; the 9 `sorry` stubs in `lean/PalomarChallenge.lean` are the comparator challenge statements and that file is excluded from `defaultTargets`. Each of the 96 audited names depends on at most `[propext, Quot.sound]` (35 depend on no axioms), and none uses `Classical.choice`. The 96 names are 87 theorems with distinct proofs (including 13 constructive adversarial false-variant refutations in `ALifeProofs/AdversarialTests.lean`) plus 9 `ALifeProofs.Palomar.*` aliases of the `Solution` bundles.
 
 ```bash
 cd lean
@@ -97,7 +97,7 @@ npm run audit:axioms
 ```
 
 <details>
-<summary><strong>Verbatim <code>#print axioms</code> Output (all 82 audited theorems — drift-checked against <code>results/lean_axioms.txt</code>)</strong></summary>
+<summary><strong>Verbatim <code>#print axioms</code> Output (all 96 audited theorems — drift-checked against <code>results/lean_axioms.txt</code>)</strong></summary>
 
 ```text
 'ALifeProofs.LedgerConservation.ledger_pool_count_eq_11' does not depend on any axioms
@@ -174,6 +174,19 @@ npm run audit:axioms
 'ALifeProofs.NonVacuity.nonvac_flash_clamp_cuts_14000_to_3000' does not depend on any axioms
 'ALifeProofs.NonVacuity.nonvac_custody_burn_sequence' does not depend on any axioms
 'ALifeProofs.NonVacuity.nonvac_all_hypotheses' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.AdversarialTests.AT01_refute_sink_donor_second_law' does not depend on any axioms
+'ALifeProofs.AdversarialTests.AT02_refute_unbalanced_energy_leak' does not depend on any axioms
+'ALifeProofs.AdversarialTests.AT03_refute_non_4to1_stoichiometry' does not depend on any axioms
+'ALifeProofs.AdversarialTests.AT04_refute_two_seat_capped_council' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.AdversarialTests.AT05_refute_single_seat_dictator' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.AdversarialTests.AT06_refute_unclamped_wcag_flash' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.AdversarialTests.AT07_refute_cega18_all_9_bases' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.AdversarialTests.AT08_refute_hoggar_noncontextual_bound' does not depend on any axioms
+'ALifeProofs.AdversarialTests.AT09_refute_cospectral_equal_jordan_cubic' does not depend on any axioms
+'ALifeProofs.AdversarialTests.AT10_refute_rs15_11_corrects_3_errors' does not depend on any axioms
+'ALifeProofs.AdversarialTests.AT11_refute_monarch_p2_strict_compression' does not depend on any axioms
+'ALifeProofs.AdversarialTests.AT12_refute_non_orthogonal_hodge_pythagorean' does not depend on any axioms
+'ALifeProofs.AdversarialTests.adv_all_refutations' depends on axioms: [propext, Quot.sound]
 'ALifeProofs.Palomar.m1_ledger_conservation' depends on axioms: [propext, Quot.sound]
 'ALifeProofs.Palomar.m2_stoichiometry_closure' depends on axioms: [propext, Quot.sound]
 'ALifeProofs.Palomar.m3_heptarch_and_safety' depends on axioms: [propext, Quot.sound]
@@ -181,6 +194,7 @@ npm run audit:axioms
 'ALifeProofs.Palomar.m5_tensor_and_coding' depends on axioms: [propext, Quot.sound]
 'ALifeProofs.Palomar.m6_registry_and_cube' depends on axioms: [propext, Quot.sound]
 'ALifeProofs.Palomar.m7_nonvacuity_certificate' depends on axioms: [propext, Quot.sound]
+'ALifeProofs.Palomar.m8_adversarial_refutations' depends on axioms: [propext, Quot.sound]
 'ALifeProofs.Palomar.prove_all_alife_invariants' depends on axioms: [propext, Quot.sound]
 ```
 

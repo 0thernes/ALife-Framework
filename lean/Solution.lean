@@ -22,6 +22,7 @@ open ALifeProofs.ContextualityWitnesses
 open ALifeProofs.TensorAndCoding
 open ALifeProofs.RegistryAndCube
 open ALifeProofs.NonVacuity
+open ALifeProofs.AdversarialTests
 
 @[expose] public section
 
@@ -74,6 +75,9 @@ theorem m6_registry_and_cube : M6_RegistryAndCube :=
 theorem m7_nonvacuity_certificate : M7_NonVacuityCertificate :=
   nonvac_all_hypotheses
 
+theorem m8_adversarial_refutations : M8_AdversarialRefutations :=
+  adv_all_refutations
+
 theorem prove_all_alife_invariants : AllALifeInvariants :=
   ⟨m1_ledger_conservation,
    m2_stoichiometry_closure,
@@ -81,7 +85,8 @@ theorem prove_all_alife_invariants : AllALifeInvariants :=
    m4_contextuality_witnesses,
    m5_tensor_and_coding,
    m6_registry_and_cube,
-   m7_nonvacuity_certificate⟩
+   m7_nonvacuity_certificate,
+   m8_adversarial_refutations⟩
 
 end
 

@@ -1,0 +1,81 @@
+{
+  "schema": "alife-mutation-audit/v1",
+  "generated_utc": "2026-11-27T00:07:10.792Z",
+  "killed": 8,
+  "total": 8,
+  "killRate": 1,
+  "results": [
+    {
+      "id": "MUT-01",
+      "targetFile": "src/biology/ledger.ts",
+      "testFile": "tests/biology-ledger.test.ts",
+      "description": "Disable Second-Law sink donor guard (allow HEAT/DISS to donate energy)",
+      "killed": true,
+      "exitCode": 1,
+      "durationMs": 330.1
+    },
+    {
+      "id": "MUT-02",
+      "targetFile": "src/biology/ledger.ts",
+      "testFile": "tests/biology-ledger.test.ts",
+      "description": "Disable Kahan-Neumaier compensation accumulation in EnergyLedger.add",
+      "killed": true,
+      "exitCode": 1,
+      "durationMs": 374.8
+    },
+    {
+      "id": "MUT-03",
+      "targetFile": "src/core/philox.ts",
+      "testFile": "tests/core-philox.test.ts",
+      "description": "Corrupt Philox4x32-10 primary multiplier constant M0 by 1 LSB",
+      "killed": true,
+      "exitCode": 1,
+      "durationMs": 355.7
+    },
+    {
+      "id": "MUT-04",
+      "targetFile": "src/core/math.ts",
+      "testFile": "tests/core-math.test.ts",
+      "description": "Truncate expDet Taylor series from 18 terms to 3 terms",
+      "killed": true,
+      "exitCode": 1,
+      "durationMs": 309.9
+    },
+    {
+      "id": "MUT-05",
+      "targetFile": "src/neural/heptarch-council.ts",
+      "testFile": "tests/frontier-2026-and-100passes.test.ts",
+      "description": "Raise HEPTARCH anti-dictatorship capped-simplex default cap from 0.48 to 0.95",
+      "killed": true,
+      "exitCode": 1,
+      "durationMs": 2096.3
+    },
+    {
+      "id": "MUT-06",
+      "targetFile": "src/biology/quantum-contextuality-2026.ts",
+      "testFile": "tests/frontier-2026-and-100passes.test.ts",
+      "description": "Break Cryptochrome-4 lesion isotropic collapse (0.25 -> 0.75)",
+      "killed": true,
+      "exitCode": 1,
+      "durationMs": 2511.4
+    },
+    {
+      "id": "MUT-07",
+      "targetFile": "src/biology/quantum-contextuality-2026.ts",
+      "testFile": "tests/frontier-2026-and-100passes.test.ts",
+      "description": "Disable FMO reaction-center trapping rate (kTrap = 0.95 -> 0.0)",
+      "killed": true,
+      "exitCode": 1,
+      "durationMs": 1557.8
+    },
+    {
+      "id": "MUT-08",
+      "targetFile": "src/ecology/lineage-25-omni-dome.ts",
+      "testFile": "tests/frontier-2026-and-100passes.test.ts",
+      "description": "Remove WCAG <= 3.0 Hz photosensitive flash ceiling in clampPhotosensitiveFlashHz",
+      "killed": true,
+      "exitCode": 1,
+      "durationMs": 1308.8
+    }
+  ]
+}

@@ -106,18 +106,30 @@ test('B08 golden: deterministic HeadlessSimulatedWorld seed 442 matches tests/go
   assert.equal(c.stateHash(), golden.stateHash);
 });
 
+test('B07 regression E005: tanhDet near-zero catastrophic cancellation eliminated (<1e-14 rel err at 1e-7)', () => {
+  const x = 1e-7;
+  const approx = tanhDet(x);
+  // Taylor expansion: tanh(x) = x - x^3/3 + ... -> at 1e-7, x^3/3 = 3.33e-22
+  const relErr = Math.abs(approx - x) / x;
+  assert.ok(relErr < 1e-14, `tanhDet(1e-7) relErr=${relErr}`);
+  assert.ok(Object.is(tanhDet(-0), -0), 'tanhDet(-0) must preserve signed zero');
+});
+
 // ==================== B09: CONTRACT & SCHEMA TESTS ====================
 
-test('B09 contract: canonical manifests (package.json, .zenodo.json, lean/comparator.json, VERSION) agree on v3.0.0', () => {
+test('B09 contract: canonical manifests (package.json, .zenodo.json, codemeta.json, lean/comparator.json, VERSION) agree on v3.1.0', () => {
   const version = readFileSync(resolve(ROOT, 'VERSION'), 'utf8').trim();
   const pkg = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8')) as { version: string; license: string };
   const zenodo = JSON.parse(readFileSync(resolve(ROOT, '.zenodo.json'), 'utf8')) as { version: string; license: string };
-  const comp = JSON.parse(readFileSync(resolve(ROOT, 'lean/comparator.json'), 'utf8')) as { permitted_axioms: string[]; theorem_names: string[] };
-  assert.equal(version, '3.0.0');
+  const codemeta = JSON.parse(readFileSync(resolve(ROOT, 'codemeta.json'), 'utf8')) as { version: string };
+  const comp = JSON.parse(readFileSync(resolve(ROOT, 'lean/comparator.json'), 'utf8')) as { permitted_axioms: string[]; theorem_names: string[]; definition_names: string[] };
+  assert.equal(version, '3.1.0');
   assert.equal(pkg.version, version);
   assert.equal(pkg.license, 'Apache-2.0');
   assert.equal(zenodo.version, version);
-  assert.equal(comp.theorem_names.length, 8);
+  assert.equal(codemeta.version, version);
+  assert.equal(comp.theorem_names.length, 9);
+  assert.equal(comp.definition_names.length, 14);
   assert.deepEqual(comp.permitted_axioms, ['propext', 'Quot.sound']);
 });
 

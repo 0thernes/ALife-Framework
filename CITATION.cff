@@ -1,13 +1,17 @@
 cff-version: 1.2.0
-title: "ALife Framework v3.0.0: Deterministic Fixed-Arena Artificial-Life Architecture, Pure Lean 4.35.0 Formal Kernel Invariants, and Multi-Stratum Scientific Integrity Verification"
-abstract: "Deterministic fixed-arena artificial-life simulation in TypeScript and Rust/WebAssembly, with a zero-Mathlib Lean 4.35.0 suite of 74 theorems (plus 8 contract aliases) about a separate, hand-written integer model of the kernel: First-Law residual invariance over finite ledger traces, C/N conservation, and capped-simplex bounds, plus arithmetic checks on hard-coded constants. No proof links the Lean model to the runtime code. No open problem is solved."
+title: "ALife Framework v3.1.0: Deterministic Fixed-Arena Artificial-Life Architecture, Pure Lean 4.35.0 Formal Kernel Invariants, and Multi-Stratum Scientific Integrity Verification"
+abstract: "Deterministic fixed-arena artificial-life simulation in TypeScript and Rust/WebAssembly, verified against a 60-digit Python oracle, 8/8 real source mutations, 17/17 live citations, and a zero-Mathlib Lean 4.35.0 suite of 87 distinct theorems (plus 9 contract aliases, 96 audited names) about a separate, hand-written integer model of the kernel: First-Law residual invariance over finite ledger traces, C/N conservation, capped-simplex bounds, and 12 constructive false-variant refutations, plus arithmetic checks on hard-coded constants. No proof links the Lean model to the runtime code. No open problem is solved."
 message: "If you use this software, formal proof suite, or companion white paper, please cite it using the metadata below."
 type: software
-version: "3.0.0"
-date-released: "2026-11-25"
+version: "3.1.0"
+date-released: "2026-11-26"
 license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/ALife-Framework"
 url: "https://0thernes.github.io/ALife-Framework/"
+identifiers:
+  - type: swh
+    value: "swh:1:snp:b641740a773cbd94992f7a25a150680e741c1e8f"
+    description: "Software Heritage archival snapshot"
 authors:
   - family-names: "Donahue"
     given-names: "Alexander Stephen"
