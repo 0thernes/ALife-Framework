@@ -13,13 +13,14 @@ const ROOT = resolve(import.meta.dirname, '..');
 const withComparator = process.argv.includes('--with-comparator');
 
 function resolveLake(): string {
+  const leanDir = join(ROOT, 'lean');
   const candidates = [
     join(homedir(), '.elan', 'bin', process.platform === 'win32' ? 'lake.exe' : 'lake'),
     'lake',
   ];
   for (const cand of candidates) {
     if (cand === 'lake' || existsSync(cand)) {
-      const probe = spawnSync(cand, ['--version'], { encoding: 'utf8' });
+      const probe = spawnSync(cand, ['--version'], { cwd: leanDir, encoding: 'utf8' });
       if (probe.status === 0) return cand;
     }
   }
